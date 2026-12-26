@@ -1,205 +1,204 @@
-amends "../../vendor/schema/schema/RuleSets.pkl"
-import "../../vendor/schema/schema/Types.pkl"
-import "../../vendor/schema/schema/Values.pkl"
-import "../../vendor/schema/schema/Selectors.pkl"
-import "../../vendor/schema/schema/RuleSets.pkl"
-import "../../vendor/schema/schema/Citations.pkl"
-local function text(en: String, de: String): Types.LocalizedText = new Types.LocalizedText { default = en; translations { ["de"] = de } }
-local function policyCitation(citationId: String, section: String): Citations.Citation = new Citations.Citation { id = citationId; sourceId = "axioval:openings.project-policy"; locators { new Citations.Locator { kind = "section"; value = section } }; note = text("Editable example project policy; not a statutory value.", "Bearbeitbare beispielhafte Projektvorgabe; kein gesetzlicher Wert.") }
-local function ifcCitation(citationId: String, item: String): Citations.Citation = new Citations.Citation { id = citationId; sourceId = "urn:buildingsmart:ifc:IFC4-ADD2-TC1"; locators { new Citations.Locator { kind = "item"; value = item } } }
-local function classified(classificationCode: String): Selectors.ClassificationSelector = new Selectors.ClassificationSelector { system = "Axioval opening coordination / Schlitz- und Durchbruchsplanung"; code = classificationCode }
-local isOpening = new Selectors.EntityTypeSelector { objectType = "axioval:ifc4.opening-element" }
-local isPenetratingElement = new Selectors.EntityTypeSelector { objectType = "axioval:ifc4.distribution-element" }
-local isPenetratedElement = new Selectors.AnyOfSelector { operands {
-  new Selectors.EntityTypeSelector { objectType = "axioval:ifc4.wall" }
-  new Selectors.EntityTypeSelector { objectType = "axioval:ifc4.slab" }
-} }
-local function allOf(first: Selectors.Selector, second: Selectors.Selector): Selectors.AllOfSelector = new Selectors.AllOfSelector { operands { first; second } }
-local function openingSelector(classificationCode: String): Selectors.AllOfSelector = allOf(isOpening, classified(classificationCode))
-local function targetGroup(groupId: String, en: String, de: String, targetSelector: Selectors.Selector): RuleSets.TargetGroup = new RuleSets.TargetGroup { id = groupId; name = text(en, de); selector = targetSelector }
-local function openingGroup(classificationCode: String): RuleSets.TargetGroup = targetGroup("openings", "Openings", "Öffnungen", openingSelector(classificationCode))
-local penetratedGroup = targetGroup("penetrated-elements", "Penetrated elements", "Durchdrungene Bauteile", isPenetratedElement)
-local fireBoundaryGroup = targetGroup("penetrated-elements", "Penetrated fire boundaries", "Durchdrungene Brandabschnittsgrenzen", allOf(isPenetratedElement, classified("fire-compartment-boundary")))
-local penetratingGroup = targetGroup("penetrating-elements", "Penetrating elements", "Durchdringende Bauteile", allOf(isPenetratingElement, classified("service-penetration")))
-local fillingGroup = targetGroup("filling-elements", "Filling elements", "Füllelemente", classified("opening-fill"))
-local function openingsOnly(classificationCode: String): RuleSets.Applicability = new RuleSets.Applicability { groups { ["openings"] = openingGroup(classificationCode) } }
-local hostAndOpenings = new RuleSets.Applicability { groups { ["penetrated-elements"] = penetratedGroup; ["openings"] = openingGroup("reserved-opening") } }
-local serviceAndOpenings = new RuleSets.Applicability { groups { ["penetrating-elements"] = penetratingGroup; ["openings"] = openingGroup("service-penetration") } }
-local coordinationGroups = new RuleSets.Applicability { groups { ["penetrated-elements"] = penetratedGroup; ["penetrating-elements"] = penetratingGroup; ["openings"] = openingGroup("service-penetration") } }
-local openingAssociationGroups = new RuleSets.Applicability { groups { ["penetrating-elements"] = penetratingGroup; ["filling-elements"] = fillingGroup; ["openings"] = openingGroup("reserved-opening") } }
-local fireGroups = new RuleSets.Applicability { groups { ["penetrated-elements"] = fireBoundaryGroup; ["openings"] = openingGroup("fire-compartment-penetration") } }
-local coordinationImage = new RuleSets.ExplanatoryImage {
-  id = "opening-coordination-groups"
-  path = "assets/opening-coordination-groups.svg"
-  mediaType = "image/svg+xml"
-  alternativeText = text("A penetrated wall or slab, a penetrating service, and the opening that reserves clear space.", "Ein durchdrungenes Wand- oder Deckenbauteil, ein durchdringendes TGA-Element und die Öffnung, die den Freiraum reserviert.")
-  caption = text("Requirements target the independently selected groups by ID.", "Anforderungen adressieren die unabhängig ausgewählten Gruppen über ihre ID.")
+/// Building services and the openings made for them.
+amends "@mcs/RuleSets.pkl"
+
+import "@mcs/Citations.pkl"
+import "@mcs/Expressions.pkl"
+import "@mcs/RuleSets.pkl"
+import "@mcs/Selectors.pkl"
+import "@mcs/SelectorValues.pkl"
+import "@mcs/Values.pkl"
+
+import "../Common.pkl"
+
+schemaVersion = "0.2.0"
+
+local policy = "axioval:opening-coordination.project-policy"
+
+package {
+  id = "axioval:specification.openings-penetrations"
+  version = Common.version
+  name = Common.text("Openings and penetrations", "Schlitz- und Durchbruchsplanung")
+  description = Common.text(
+    "Services pass walls and slabs through openings, with room around them.",
+    "Haustechnik durchdringt Wände und Decken in Öffnungen, mit Platz ringsum."
+  )
+  repository = Common.repository
+  license = Common.license
+  authors { "Axioval contributors" }
 }
-package = new Types.PackageMetadata { id = "axioval:specification.openings-penetrations"; version = "0.1.1"; name = text("Openings and penetrations", "Schlitz- und Durchbruchsplanung"); description = text("Opening and penetration coordination rules.", "Regeln für die Schlitz- und Durchbruchskoordination."); repository = "https://github.com/axioval/libary"; license = "AGPL-3.0-or-later"; authors { "Axioval contributors" } }
+
 sources {
-  ["axioval:openings.project-policy"] = new Citations.Source { id = "axioval:openings.project-policy"; kind = "projectPolicy"; designation = "Axioval openings example project policy"; title = text("Openings example project policy", "Beispielhafte Projektvorgabe für Schlitze und Durchbrüche"); publisher = "Axioval" }
-  ["urn:buildingsmart:ifc:IFC4-ADD2-TC1"] = new Citations.Source { id = "urn:buildingsmart:ifc:IFC4-ADD2-TC1"; kind = "technicalSpecification"; designation = "IFC4 ADD2 TC1"; title = text("Industry Foundation Classes IFC4 ADD2 TC1", "Industry Foundation Classes IFC4 ADD2 TC1"); publisher = "buildingSMART International"; url = "https://technical.buildingsmart.org/standards/ifc/ifc-schema-specifications/" }
+  [policy] {
+    kind = "projectPolicy"
+    designation = "Axioval opening coordination example policy"
+    title = Common.text(
+      "Opening coordination example policy", "Beispielvorgabe zur Durchbruchsplanung"
+    )
+    publisher = "Axioval"
+  }
 }
-definitionPackages { "axioval:specification.openings-penetrations.definitions" }
-root = new RuleSets.RuleFolder {
+
+definitionPackages {
+  "axioval:specification.openings-penetrations.definitions"
+  Common.templates
+}
+
+local service = Common.type("axioval:openings.service")
+local opening = Common.type("axioval:openings.opening")
+local host = Common.either(Common.type("axioval:openings.wall"), Common.type("axioval:openings.slab"))
+
+local function example(section: String): Citations.Citation = Common.cited(
+  "example", policy,
+  new Listing { new Citations.Locator { kind = "section"; value = section } },
+  Common.text(
+    "The value is an editable example of this policy.",
+    "Der Wert ist ein bearbeitbares Beispiel dieser Vorgabe."
+  )
+)
+local function some(source: Expressions.AggregateSource): Expressions.Expression =
+  new Expressions.CompareExpression {
+    left = new Expressions.AggregateExpression {
+      `function` = "count"
+      over = source
+    }
+    operator = "greaterThanOrEquals"
+    right = new Expressions.LiteralExpression { value = new Values.IntegerValue { value = 1 } }
+  }
+
+root {
   id = "openings-penetrations"
-  name = text("Openings and penetrations", "Schlitz- und Durchbruchsplanung")
-  description = text("Geometry and relationship coordination checks.", "Geometrie- und Beziehungsprüfungen für die Koordination.")
+  name = Common.text("Openings and penetrations", "Schlitz- und Durchbruchsplanung")
   rules {
-    new RuleSets.RuleInstance {
-      id = "opening-cuts-host"
-      definitionId = "axioval:template.opening-fully-cuts-host"
-      name = text("Opening fully cuts its host", "Öffnung durchdringt ihr Bauteil vollständig")
-      message = text("Reserved opening does not fully cut the associated host.", "Die reservierte Öffnung durchdringt das zugeordnete Bauteil nicht vollständig.")
-      applicability = hostAndOpenings
-      requirements {
-        new RuleSets.Requirement {
-          id = "opening-cuts-penetrated-element"
-          statement = text("Each opening fully cuts its associated penetrated element.", "Jede Öffnung durchdringt das zugeordnete durchdrungene Bauteil vollständig.")
-          targetGroups { "openings"; "penetrated-elements" }
-          citations { policyCitation("opening-cuts-penetrated-element-policy", "Host cutting") }
-        }
-      }
-      explanatoryImages { coordinationImage }
-      tags { "geometry"; "host" }
-    }
-    new RuleSets.RuleInstance {
-      id = "service-fits-with-25mm-allowance"
-      definitionId = "axioval:template.service-contained-in-opening"
-      name = text("Service fits with 25 mm allowance", "TGA-Element passt mit 25 mm Montagezugabe")
-      message = text("Service envelope plus project allowance is not contained in the opening.", "TGA-Hüllkörper zuzüglich Projektzugabe liegt nicht vollständig in der Öffnung.")
+    new {
+      id = "service-clear-of-host"
+      definitionId = "axioval:template.clash"
+      name = Common.text(
+        "Services keep 25 mm clear of walls and slabs",
+        "Haustechnik hält 25 mm Abstand zu Wänden und Decken"
+      )
+      description = Common.text(
+        "A service passes a wall or slab only through an opening, and has room for insulation and sealing in it.",
+        "Haustechnik durchdringt eine Wand oder Decke nur in einer Öffnung und hat darin Platz für Dämmung und Abdichtung."
+      )
       parameters {
-        ["side_clearance_metres"] = new Values.NumberValue { value = 0.025 }
-        ["end_clearance_metres"] = new Values.NumberValue { value = 0.025 }
+        ["counterparts"] = new SelectorValues.SelectorValue { value = host }
+        ["penetration_tolerance_metres"] = Common.number(0.005)
+        ["clearance_metres"] = Common.number(0.025)
       }
-      applicability = serviceAndOpenings
+      applicability = new RuleSets.Applicability {
+        groups {
+          ["penetrating-elements"] {
+            name = Common.text("Penetrating elements", "Durchdringende Bauteile")
+            selector = service
+          }
+        }
+      }
+      requirements {
+        new {
+          id = "clearance"
+          statement = Common.text(
+            "Each service lies at least 25 mm from every wall and slab.",
+            "Jedes Haustechnikelement liegt mindestens 25 mm von jeder Wand und Decke entfernt."
+          )
+          targetGroups { "penetrating-elements" }
+        }
+      }
       parameterCitations {
-        new Citations.ParameterCitation {
-          parameterIds { "side_clearance_metres" }
-          citation = policyCitation("side-clearance-policy", "Installation allowance")
-        }
-        new Citations.ParameterCitation {
-          parameterIds { "end_clearance_metres" }
-          citation = policyCitation("end-clearance-policy", "Installation allowance")
+        new {
+          parameterIds { "penetration_tolerance_metres"; "clearance_metres" }
+          citation = example("Installation clearance")
         }
       }
-      requirements {
-        new RuleSets.Requirement {
-          id = "service-envelope-fits-opening"
-          statement = text("Each penetrating element and its project allowances fit within its associated opening.", "Jedes durchdringende Bauteil passt mit den Projektzugaben in die zugeordnete Öffnung.")
-          targetGroups { "penetrating-elements"; "openings" }
-          citations { policyCitation("service-envelope-fits-opening-policy", "Installation allowance") }
+      explanatoryImages {
+        new {
+          id = "coordination-groups"
+          path = "assets/opening-coordination-groups.svg"
+          mediaType = "image/svg+xml"
+          alternativeText = Common.text(
+            "A wall or slab is penetrated, a pipe penetrates it, and an opening reserves the clear space around the pipe.",
+            "Eine Wand oder Decke wird durchdrungen, ein Rohr durchdringt sie, und eine Öffnung hält den Platz um das Rohr frei."
+          )
         }
       }
-      explanatoryImages { coordinationImage }
-      tags { "geometry"; "allowance"; "project-policy" }
+      tags { "coordination"; "geometry" }
     }
-    new RuleSets.RuleInstance {
-      id = "no-host-clash-outside-opening"
-      definitionId = "axioval:template.no-host-clash-outside-opening"
-      name = text("No host clash outside opening", "Keine Bauteilkollision außerhalb der Öffnung")
-      message = text("Service intersects the host outside the reserved opening.", "Das TGA-Element schneidet das Bauteil außerhalb der reservierten Öffnung.")
-      applicability = coordinationGroups
-      requirements {
-        new RuleSets.Requirement {
-          id = "penetration-intersection-contained"
-          statement = text("Penetrating elements intersect penetrated elements only inside associated openings.", "Durchdringende Bauteile schneiden durchdrungene Bauteile nur innerhalb zugeordneter Öffnungen.")
-          targetGroups { "penetrating-elements"; "penetrated-elements"; "openings" }
-          citations { policyCitation("penetration-intersection-contained-policy", "Clash containment") }
-        }
-      }
-      explanatoryImages { coordinationImage }
-      tags { "geometry"; "clash" }
-    }
-    new RuleSets.RuleInstance {
-      id = "opening-quantities-match-geometry"
-      definitionId = "axioval:template.opening-quantities-match-geometry"
-      name = text("Opening quantities match geometry", "Öffnungsmengen stimmen mit Geometrie überein")
-      message = text("Published IFC4 opening dimensions differ from exact geometry by more than 5 mm.", "Veröffentlichte IFC4-Öffnungsmaße weichen um mehr als 5 mm von der exakten Geometrie ab.")
-      parameters {
-        ["width"] = new Values.PropertyReferenceValue { property = "axioval:ifc4.opening.width"; propertySet = "axioval:ifc4.qto-opening-base" }
-        ["height"] = new Values.PropertyReferenceValue { property = "axioval:ifc4.opening.height"; propertySet = "axioval:ifc4.qto-opening-base" }
-        ["depth"] = new Values.PropertyReferenceValue { property = "axioval:ifc4.opening.depth"; propertySet = "axioval:ifc4.qto-opening-base" }
-        ["tolerance_metres"] = new Values.NumberValue { value = 0.005 }
-      }
-      applicability = openingsOnly("reserved-opening")
-      parameterCitations {
-        new Citations.ParameterCitation {
-          parameterIds { "width" }
-          citation = ifcCitation("opening-width-ifc", "Qto_OpeningElementBaseQuantities.Width")
-        }
-        new Citations.ParameterCitation {
-          parameterIds { "height" }
-          citation = ifcCitation("opening-height-ifc", "Qto_OpeningElementBaseQuantities.Height")
-        }
-        new Citations.ParameterCitation {
-          parameterIds { "depth" }
-          citation = ifcCitation("opening-depth-ifc", "Qto_OpeningElementBaseQuantities.Depth")
-        }
-        new Citations.ParameterCitation {
-          parameterIds { "tolerance_metres" }
-          citation = policyCitation("quantity-tolerance-policy", "Quantity tolerance")
-        }
-      }
-      requirements {
-        new RuleSets.Requirement {
-          id = "opening-quantities-match"
-          statement = text("Each opening's published dimensions match its exact geometry within 5 mm.", "Die veröffentlichten Maße jeder Öffnung stimmen innerhalb von 5 mm mit ihrer exakten Geometrie überein.")
-          targetGroups { "openings" }
-          citations { policyCitation("opening-quantities-match-policy", "Quantity tolerance") }
-        }
-      }
-      explanatoryImages { coordinationImage }
-      tags { "geometry"; "qto" }
-    }
-    new RuleSets.RuleInstance {
+    new {
       id = "opening-has-service-or-fill"
-      definitionId = "axioval:template.opening-has-service-or-fill"
-      name = text("Opening has service or filling", "Öffnung hat TGA-Element oder Füllung")
-      message = text("Reserved opening has neither an associated service nor a filling element.", "Die reservierte Öffnung hat weder ein zugeordnetes TGA-Element noch ein Füllelement.")
-      applicability = openingAssociationGroups
-      requirements {
-        new RuleSets.Requirement {
-          id = "opening-has-associated-content"
-          statement = text("Each opening has an associated penetrating element or filling element.", "Jede Öffnung hat ein zugeordnetes durchdringendes Bauteil oder Füllelement.")
-          targetGroups { "openings"; "penetrating-elements"; "filling-elements" }
-          citations { policyCitation("opening-has-associated-content-policy", "Opening associations") }
-        }
-      }
-      explanatoryImages { coordinationImage }
-      tags { "relationship"; "orphan" }
-    }
-    new RuleSets.RuleInstance {
-      id = "fire-boundary-opening-protected"
-      definitionId = "axioval:template.boolean-property-equals"
-      name = text("Fire-boundary opening marked protected", "Öffnung in Brandabschnittsgrenze als geschützt gekennzeichnet")
-      message = text("Fire-boundary opening is not marked ProtectedOpening=true.", "Öffnung in der Brandabschnittsgrenze ist nicht mit ProtectedOpening=true gekennzeichnet.")
+      definitionId = "axioval:template.expression"
+      name = Common.text("An opening is used", "Eine Öffnung wird genutzt")
+      description = Common.text(
+        "Something fills the opening, such as a door, or a service passes through it.",
+        "Etwas füllt die Öffnung, etwa eine Tür, oder ein Haustechnikelement führt hindurch."
+      )
       parameters {
-        ["property"] = new Values.PropertyReferenceValue { property = "axioval:ifc4.opening.protected"; propertySet = "axioval:ifc4.pset-opening-common" }
-        ["expected"] = new Values.BooleanValue { value = true }
+        ["requirement"] = new Expressions.ExpressionValue {
+          value = new Expressions.OrExpression {
+            operands {
+              some(new Expressions.PathSource { path { "IfcRelFillsElement" } })
+              new Expressions.CompareExpression {
+                left = Common.measured("count_within;to=IfcDistributionElement;radius=0.001")
+                operator = "greaterThanOrEquals"
+                right = new Expressions.LiteralExpression {
+                  value = new Values.IntegerValue { value = 1 }
+                }
+                label = "a service passes through"
+              }
+            }
+          }
+        }
       }
-      applicability = fireGroups
+      applicability = opening
+      tags { "coordination"; "geometry" }
+    }
+    new {
+      id = "opening-area-matches-geometry"
+      definitionId = "axioval:template.expression"
+      name = Common.text(
+        "An opening's stated area is what it takes from the wall",
+        "Die angegebene Fläche einer Öffnung ist die, die sie der Wand nimmt"
+      )
+      description = Common.text(
+        "Compared to one percent in the middle of a wall extruded upwards, where the model states an area.",
+        "Auf ein Prozent in der Mitte einer nach oben extrudierten Wand verglichen, wo das Modell eine Fläche angibt."
+      )
+      local stated = new Expressions.PropertyExpression {
+        property = "axioval:openings.area"
+        propertySet = "axioval:openings.quantities"
+      }
+      local function times(factor: Number): Expressions.Expression = new Expressions.MultiplyExpression {
+        left = Common.measured("opening_section_area;host_path=IfcRelVoidsElement:backward;length_axis=profile-x;height_axis=extrusion")
+        right = new Expressions.LiteralExpression { value = Common.number(factor) }
+      }
+      parameters {
+        ["requirement"] = new Expressions.ExpressionValue {
+          value = new Expressions.BetweenExpression {
+            operand = stated
+            low = times(0.99)
+            high = times(1.01)
+          }
+        }
+      }
+      applicability = new Selectors.AllOfSelector {
+        operands {
+          opening
+          new Selectors.PropertySelector {
+            property = "axioval:openings.area"
+            propertySet = "axioval:openings.quantities"
+            operator = "exists"
+          }
+          new Selectors.RelatedSelector {
+            path { "IfcRelVoidsElement:backward" }
+            selector = Common.type("axioval:openings.wall")
+          }
+        }
+      }
       parameterCitations {
-        new Citations.ParameterCitation {
-          parameterIds { "property" }
-          citation = ifcCitation("protected-opening-ifc", "Pset_OpeningElementCommon.ProtectedOpening")
-        }
-        new Citations.ParameterCitation {
-          parameterIds { "expected" }
-          citation = policyCitation("protected-opening-policy", "Protected fire-boundary openings")
+        new {
+          parameterIds { "requirement" }
+          citation = example("Quantities")
         }
       }
-      requirements {
-        new RuleSets.Requirement {
-          id = "fire-boundary-opening-is-protected"
-          statement = text("Each opening in a penetrated fire boundary is marked as protected.", "Jede Öffnung in einer durchdrungenen Brandabschnittsgrenze ist als geschützt gekennzeichnet.")
-          targetGroups { "openings"; "penetrated-elements" }
-          citations { policyCitation("fire-boundary-opening-is-protected-policy", "Protected fire-boundary openings") }
-        }
-      }
-      explanatoryImages { coordinationImage }
-      severity = "error"
-      tags { "fire-safety"; "property" }
+      tags { "quantities"; "geometry" }
     }
   }
 }

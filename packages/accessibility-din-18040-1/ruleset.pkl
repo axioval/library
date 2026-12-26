@@ -1,303 +1,245 @@
-amends "../../vendor/schema/schema/RuleSets.pkl"
+/// Movement areas, widths and doors after DIN 18040-1.
+///
+/// The rules look at what a model marks as accessible (`HandicapAccessible`),
+/// and at what a project assigns to a case by classification.
+amends "@mcs/RuleSets.pkl"
 
-import "../../vendor/schema/schema/Types.pkl"
-import "../../vendor/schema/schema/Values.pkl"
-import "../../vendor/schema/schema/Selectors.pkl"
-import "../../vendor/schema/schema/RuleSets.pkl"
-import "../../vendor/schema/schema/Citations.pkl"
+import "@mcs/Citations.pkl"
+import "@mcs/Selectors.pkl"
+import "@mcs/Values.pkl"
 
-local function text(en: String, de: String): Types.LocalizedText = new Types.LocalizedText {
-  default = en
-  translations { ["de"] = de }
-}
-local function classified(classificationCode: String): Selectors.ClassificationSelector = new Selectors.ClassificationSelector {
-  system = "DIN 18040-1:2010-10 / Axioval applicability profile"
-  code = classificationCode
-}
-local isSpace = new Selectors.EntityTypeSelector { objectType = "axioval:ifc4.space" }
-local isDoor = new Selectors.EntityTypeSelector { objectType = "axioval:ifc4.door" }
-local isRoute = new Selectors.AnyOfSelector {
-  operands {
-    isSpace
-    new Selectors.EntityTypeSelector { objectType = "axioval:ifc4.ramp" }
-  }
-}
-local function scoped(typeSelector: Selectors.Selector, code: String): Selectors.AllOfSelector = new Selectors.AllOfSelector {
-  operands { typeSelector; classified(code) }
-}
+import "../Common.pkl"
 
-package = new Types.PackageMetadata {
+schemaVersion = "0.2.0"
+
+local din = "urn:din:18040-1:2010-10"
+local profile = "axioval:accessibility.project-profile"
+
+package {
   id = "axioval:specification.accessibility-din-18040-1"
-  version = "0.1.1"
-  name = text("Accessibility — DIN 18040-1", "Barrierefreiheit — DIN 18040-1")
-  description = text("DIN 18040-1 focused geometric accessibility requirements.", "Geometrische Anforderungen an die Barrierefreiheit mit Schwerpunkt DIN 18040-1.")
-  repository = "https://github.com/axioval/libary"
-  license = "AGPL-3.0-or-later"
+  version = Common.version
+  name = Common.text("Accessibility, DIN 18040-1", "Barrierefreiheit, DIN 18040-1")
+  description = Common.text(
+    "Movement areas, clear widths and doors after DIN 18040-1.",
+    "Bewegungsflächen, lichte Breiten und Türen nach DIN 18040-1."
+  )
+  repository = Common.repository
+  license = Common.license
   authors { "Axioval contributors" }
 }
 
 sources {
-  ["urn:din:18040-1:2010-10"] = new Citations.Source {
-    id = "urn:din:18040-1:2010-10"
+  [din] {
     kind = "standard"
     designation = "DIN 18040-1:2010-10"
-    title = text("Accessible building — Part 1: Publicly accessible buildings", "Barrierefreies Bauen — Teil 1: Öffentlich zugängliche Gebäude")
+    title = Common.text(
+      "Accessible building, part 1: Publicly accessible buildings",
+      "Barrierefreies Bauen, Teil 1: Öffentlich zugängliche Gebäude"
+    )
     publisher = "DIN"
     edition = "2010-10"
     publicationDate = "2010-10"
     url = "https://www.dinmedia.de/en/standard/din-18040-1/133692028"
   }
-  ["axioval:accessibility.project-profile"] = new Citations.Source {
-    id = "axioval:accessibility.project-profile"
+  [profile] {
     kind = "projectPolicy"
     designation = "Axioval accessibility example project profile"
-    title = text("Accessibility example project profile", "Beispielhaftes Projektprofil Barrierefreiheit")
+    title = Common.text(
+      "Accessibility example project profile",
+      "Beispielhaftes Projektprofil Barrierefreiheit"
+    )
     publisher = "Axioval"
   }
 }
 
-definitionPackages { "axioval:specification.accessibility-din-18040-1.definitions" }
+definitionPackages {
+  "axioval:specification.accessibility-din-18040-1.definitions"
+  Common.templates
+}
 
-root = new RuleSets.RuleFolder {
+local space = Common.type("axioval:accessibility.space")
+local door = Common.type("axioval:accessibility.door")
+local accessible = Common.marked("axioval:accessibility.handicap-accessible")
+local function assigned(code: String): Selectors.Selector =
+  Common.classified("DIN 18040-1:2010-10 / Axioval applicability profile", code)
+
+local fromDin = Common.text(
+  "The value is the dimension the clause states.",
+  "Der Wert ist das Maß, das der Abschnitt nennt."
+)
+local function clause(id: String, number: String): Citations.Citation =
+  Common.cited(id, din, new Listing { new Citations.Locator { kind = "clause"; value = number } }, fromDin)
+
+/// A free square on the floor, which may lie at any angle.
+local function square(side: Number): Mapping<String, Values.ParameterValue> = new {
+  ["width_metres"] = Common.number(side)
+  ["length_metres"] = Common.number(side)
+  ["height_metres"] = Common.number(2.0)
+  ["orientation"] = new Values.StringValue { value = "any" }
+}
+local squareCitations = new Listing<Citations.ParameterCitation> {
+  new {
+    parameterIds { "width_metres"; "length_metres" }
+    citation = clause("size", "4.3.2")
+  }
+  new {
+    parameterIds { "height_metres"; "orientation" }
+    citation = Common.cited(
+      "evaluation", profile,
+      new Listing { new Citations.Locator { kind = "section"; value = "Evaluation" } },
+      Common.text(
+        "The height of 2.00 m and any orientation are how the profile evaluates the area, not dimensions of the standard.",
+        "Die Höhe von 2,00 m und die beliebige Ausrichtung legen fest, wie das Profil die Fläche auswertet; es sind keine Maße der Norm."
+      )
+    )
+  }
+}
+
+root {
   id = "accessibility-din-18040-1"
-  name = text("Accessibility", "Barrierefreiheit")
-  description = text("DIN 18040-1 focused movement and opening checks.", "Prüfungen für Bewegungsflächen und Öffnungen mit Schwerpunkt DIN 18040-1.")
+  name = Common.text("Accessibility", "Barrierefreiheit")
   folders {
-    new RuleSets.RuleFolder {
+    new {
       id = "movement-areas"
-      name = text("Movement areas", "Bewegungsflächen")
-      description = text("Encounter, turning, and maneuvering cases from DIN 18040-1 clause 4.3.2.", "Begegnungs-, Richtungswechsel- und Rangiervorgänge nach DIN 18040-1 Abschnitt 4.3.2.")
+      name = Common.text("Movement areas", "Bewegungsflächen")
       rules {
-        new RuleSets.RuleInstance {
-          id = "meeting-two-wheelchairs-1800"
-          definitionId = "axioval:definition.free-floor-rectangle"
-          name = text("Two wheelchair users can meet", "Begegnung zweier Rollstuhlnutzer")
-          description = text("Require a 1.80 m by 1.80 m unobstructed movement area where this encounter case is assigned.", "Fordert eine hindernisfreie Bewegungsfläche von 1,80 m × 1,80 m, wenn dieser Begegnungsfall zugewiesen ist.")
-          message = text("No exact 1.80 m × 1.80 m free movement area was proven.", "Eine freie Bewegungsfläche von 1,80 m × 1,80 m wurde nicht exakt nachgewiesen.")
-          parameters {
-            ["width_metres"] = new Values.NumberValue { value = 1.8 }
-            ["length_metres"] = new Values.NumberValue { value = 1.8 }
-            ["height_metres"] = new Values.NumberValue { value = 2.0 }
-            ["orientation"] = new Values.StringValue { value = "any" }
-          }
-          applicability = scoped(isSpace, "movement-area.meeting-two-wheelchairs")
-          parameterCitations {
-            new Citations.ParameterCitation {
-              parameterIds { "width_metres"; "length_metres" }
-              citation = new Citations.Citation {
-                id = "meeting-dimensions"
-                sourceId = "urn:din:18040-1:2010-10"
-                locators {
-              new Citations.Locator { kind = "clause"; value = "4.3.2" }
-                }
-                note = text("The cited parameters reproduce the identified DIN dimensions.", "Die zitierten Parameter geben die angegebenen DIN-Abmessungen wieder.")
-              }
-            }
-            new Citations.ParameterCitation {
-              parameterIds { "height_metres" }
-              citation = new Citations.Citation {
-                id = "meeting-dimensions-height"
-                sourceId = "axioval:accessibility.project-profile"
-                locators {
-              new Citations.Locator { kind = "section"; value = "Conservative execution envelope" }
-                }
-                note = text("The 2.00 m height is a conservative Axioval evaluation envelope, not a DIN threshold.", "Die Höhe von 2,00 m ist eine konservative Axioval-Auswertungshülle und kein DIN-Grenzwert.")
-              }
-            }
-            new Citations.ParameterCitation {
-              parameterIds { "orientation" }
-              citation = new Citations.Citation {
-                id = "meeting-orientation"
-                sourceId = "axioval:accessibility.project-profile"
-                locators {
-              new Citations.Locator { kind = "section"; value = "Movement area orientation" }
-                }
-                note = text("The movement area may lie at any rotation; the cited clause fixes its size, not its alignment.", "Die Bewegungsfläche darf beliebig gedreht liegen; die zitierte Ziffer legt ihre Größe fest, nicht ihre Ausrichtung.")
-              }
-            }
-          }
-          tags { "din-18040-1"; "4.3.2"; "geometry" }
-        }
-        new RuleSets.RuleInstance {
-          id = "meeting-wheelchair-person-1500"
-          definitionId = "axioval:definition.free-floor-rectangle"
-          name = text("Wheelchair user and another person can meet", "Begegnung eines Rollstuhlnutzers mit einer anderen Person")
-          description = text("Require a 1.50 m by 1.50 m unobstructed movement area where this encounter case is assigned.", "Fordert eine hindernisfreie Bewegungsfläche von 1,50 m × 1,50 m, wenn dieser Begegnungsfall zugewiesen ist.")
-          message = text("No exact 1.50 m × 1.50 m free encounter area was proven.", "Eine freie Begegnungsfläche von 1,50 m × 1,50 m wurde nicht exakt nachgewiesen.")
-          parameters {
-            ["width_metres"] = new Values.NumberValue { value = 1.5 }
-            ["length_metres"] = new Values.NumberValue { value = 1.5 }
-            ["height_metres"] = new Values.NumberValue { value = 2.0 }
-            ["orientation"] = new Values.StringValue { value = "any" }
-          }
-          applicability = scoped(isSpace, "movement-area.meeting-wheelchair-person")
-          parameterCitations {
-            new Citations.ParameterCitation {
-              parameterIds { "width_metres"; "length_metres" }
-              citation = new Citations.Citation {
-                id = "encounter-dimensions"
-                sourceId = "urn:din:18040-1:2010-10"
-                locators {
-              new Citations.Locator { kind = "clause"; value = "4.3.2" }
-                }
-                note = text("The cited parameters reproduce the identified DIN dimensions.", "Die zitierten Parameter geben die angegebenen DIN-Abmessungen wieder.")
-              }
-            }
-            new Citations.ParameterCitation {
-              parameterIds { "height_metres" }
-              citation = new Citations.Citation {
-                id = "encounter-dimensions-height"
-                sourceId = "axioval:accessibility.project-profile"
-                locators {
-              new Citations.Locator { kind = "section"; value = "Conservative execution envelope" }
-                }
-                note = text("The 2.00 m height is a conservative Axioval evaluation envelope, not a DIN threshold.", "Die Höhe von 2,00 m ist eine konservative Axioval-Auswertungshülle und kein DIN-Grenzwert.")
-              }
-            }
-            new Citations.ParameterCitation {
-              parameterIds { "orientation" }
-              citation = new Citations.Citation {
-                id = "encounter-orientation"
-                sourceId = "axioval:accessibility.project-profile"
-                locators {
-              new Citations.Locator { kind = "section"; value = "Movement area orientation" }
-                }
-                note = text("The movement area may lie at any rotation; the cited clause fixes its size, not its alignment.", "Die Bewegungsfläche darf beliebig gedreht liegen; die zitierte Ziffer legt ihre Größe fest, nicht ihre Ausrichtung.")
-              }
-            }
-          }
-          tags { "din-18040-1"; "4.3.2"; "geometry" }
-        }
-        new RuleSets.RuleInstance {
+        new {
           id = "turning-maneuvering-1500"
-          definitionId = "axioval:definition.free-floor-rectangle"
-          name = text("Wheelchair turning and maneuvering", "Richtungswechsel und Rangiervorgänge")
-          description = text("Require a 1.50 m by 1.50 m unobstructed movement area where turning or maneuvering is assigned.", "Fordert eine hindernisfreie Bewegungsfläche von 1,50 m × 1,50 m, wenn Richtungswechsel oder Rangiervorgänge zugewiesen sind.")
-          message = text("No exact 1.50 m × 1.50 m turning area was proven.", "Eine freie Wendefläche von 1,50 m × 1,50 m wurde nicht exakt nachgewiesen.")
-          parameters {
-            ["width_metres"] = new Values.NumberValue { value = 1.5 }
-            ["length_metres"] = new Values.NumberValue { value = 1.5 }
-            ["height_metres"] = new Values.NumberValue { value = 2.0 }
-            ["orientation"] = new Values.StringValue { value = "any" }
-          }
-          applicability = scoped(isSpace, "movement-area.turning-maneuvering")
-          parameterCitations {
-            new Citations.ParameterCitation {
-              parameterIds { "width_metres"; "length_metres" }
-              citation = new Citations.Citation {
-                id = "turning-dimensions"
-                sourceId = "urn:din:18040-1:2010-10"
-                locators {
-              new Citations.Locator { kind = "clause"; value = "4.3.2" }
-                }
-                note = text("The cited parameters reproduce the identified DIN dimensions.", "Die zitierten Parameter geben die angegebenen DIN-Abmessungen wieder.")
-              }
-            }
-            new Citations.ParameterCitation {
-              parameterIds { "height_metres" }
-              citation = new Citations.Citation {
-                id = "turning-dimensions-height"
-                sourceId = "axioval:accessibility.project-profile"
-                locators {
-              new Citations.Locator { kind = "section"; value = "Conservative execution envelope" }
-                }
-                note = text("The 2.00 m height is a conservative Axioval evaluation envelope, not a DIN threshold.", "Die Höhe von 2,00 m ist eine konservative Axioval-Auswertungshülle und kein DIN-Grenzwert.")
-              }
-            }
-            new Citations.ParameterCitation {
-              parameterIds { "orientation" }
-              citation = new Citations.Citation {
-                id = "turning-orientation"
-                sourceId = "axioval:accessibility.project-profile"
-                locators {
-              new Citations.Locator { kind = "section"; value = "Movement area orientation" }
-                }
-                note = text("The movement area may lie at any rotation; the cited clause fixes its size, not its alignment.", "Die Bewegungsfläche darf beliebig gedreht liegen; die zitierte Ziffer legt ihre Größe fest, nicht ihre Ausrichtung.")
-              }
-            }
-          }
+          definitionId = "axioval:template.free-floor-rectangle"
+          name = Common.text("Room to turn a wheelchair", "Platz zum Wenden mit dem Rollstuhl")
+          description = Common.text(
+            "An accessible space holds a free area of 1.50 m by 1.50 m.",
+            "Ein barrierefreier Raum enthält eine freie Fläche von 1,50 m × 1,50 m."
+          )
+          parameters = square(1.5)
+          applicability = Common.both(
+            space, Common.either(accessible, assigned("movement-area.turning-maneuvering"))
+          )
+          parameterCitations = squareCitations
+          tags { "din-18040-1"; "4.3.2"; "geometry" }
+        }
+        new {
+          id = "meeting-wheelchair-person-1500"
+          definitionId = "axioval:template.free-floor-rectangle"
+          name = Common.text(
+            "A wheelchair user and another person can meet",
+            "Begegnung eines Rollstuhlnutzers mit einer anderen Person"
+          )
+          description = Common.text(
+            "A free area of 1.50 m by 1.50 m where a project assigns this case.",
+            "Eine freie Fläche von 1,50 m × 1,50 m, wo ein Projekt diesen Fall zuordnet."
+          )
+          parameters = square(1.5)
+          applicability = Common.both(space, assigned("movement-area.meeting-wheelchair-person"))
+          parameterCitations = squareCitations
+          tags { "din-18040-1"; "4.3.2"; "geometry" }
+        }
+        new {
+          id = "meeting-two-wheelchairs-1800"
+          definitionId = "axioval:template.free-floor-rectangle"
+          name = Common.text("Two wheelchair users can meet", "Begegnung zweier Rollstuhlnutzer")
+          description = Common.text(
+            "A free area of 1.80 m by 1.80 m where a project assigns this case.",
+            "Eine freie Fläche von 1,80 m × 1,80 m, wo ein Projekt diesen Fall zuordnet."
+          )
+          parameters = square(1.8)
+          applicability = Common.both(space, assigned("movement-area.meeting-two-wheelchairs"))
+          parameterCitations = squareCitations
           tags { "din-18040-1"; "4.3.2"; "geometry" }
         }
       }
     }
-    new RuleSets.RuleFolder {
+    new {
       id = "routes-and-openings"
-      name = text("Routes and openings", "Wege und Öffnungen")
-      description = text("Straight route segments and accessible door apertures.", "Geradlinige Wegabschnitte und barrierefreie Türöffnungen.")
+      name = Common.text("Routes and openings", "Wege und Öffnungen")
       rules {
-        new RuleSets.RuleInstance {
+        new {
           id = "straight-route-1200"
-          definitionId = "axioval:definition.minimum-clear-route"
-          name = text("Straight route segment has 1.20 m clear width", "Geradliniger Wegabschnitt hat 1,20 m lichte Breite")
-          description = text("Apply only where neither a direction change nor an encounter is expected.", "Nur anwenden, wenn weder ein Richtungswechsel noch eine Begegnung zu erwarten ist.")
-          message = text("A continuous exact clear route width of 1.20 m was not proven.", "Eine durchgehend exakt lichte Wegbreite von 1,20 m wurde nicht nachgewiesen.")
-          parameters { ["width_metres"] = new Values.NumberValue { value = 1.2 } }
-          applicability = scoped(isRoute, "route.straight-no-direction-change-or-encounter")
+          definitionId = "axioval:template.expression"
+          name = Common.text(
+            "A straight route is 1.20 m wide", "Ein geradliniger Weg ist 1,20 m breit"
+          )
+          description = Common.text(
+            "The shorter side of the space, for routes where nobody turns or meets. It measures the space, not what stands in it.",
+            "Die kürzere Seite des Raums, für Wege ohne Richtungswechsel und Begegnung. Gemessen wird der Raum, nicht was darin steht."
+          )
+          parameters {
+            ["requirement"] =
+              Common.atLeast(Common.measured("rectangle_side;side=width"), Common.length(1.2))
+          }
+          applicability =
+            Common.both(space, assigned("route.straight-no-direction-change-or-encounter"))
           parameterCitations {
-            new Citations.ParameterCitation {
-              parameterIds { "width_metres" }
-              citation = new Citations.Citation {
-                id = "straight-route-width"
-                sourceId = "urn:din:18040-1:2010-10"
-                locators {
-              new Citations.Locator { kind = "clause"; value = "4.3.2" }
-                }
-                note = text("The cited parameters reproduce the identified DIN dimensions.", "Die zitierten Parameter geben die angegebenen DIN-Abmessungen wieder.")
-              }
+            new {
+              parameterIds { "requirement" }
+              citation = clause("width", "4.3.2")
             }
           }
-          tags { "din-18040-1"; "4.3.2"; "routing" }
+          tags { "din-18040-1"; "4.3.2"; "geometry" }
         }
-        new RuleSets.RuleInstance {
+        new {
           id = "accessible-door-clear-opening-900"
-          definitionId = "axioval:definition.minimum-clear-opening"
-          name = text("Accessible door has 0.90 m clear opening", "Barrierefreie Tür hat 0,90 m lichte Öffnung")
-          description = text("Check the passable aperture, not Qto_DoorBaseQuantities.Width or nominal leaf width.", "Prüft die passierbare Öffnung und nicht Qto_DoorBaseQuantities.Width oder die Nennbreite des Türblatts.")
-          message = text("An exact clear door opening of 0.90 m was not proven.", "Eine exakt lichte Türöffnung von 0,90 m wurde nicht nachgewiesen.")
-          parameters { ["width_metres"] = new Values.NumberValue { value = 0.9 } }
-          applicability = scoped(isDoor, "accessible-door")
+          definitionId = "axioval:template.expression"
+          name = Common.text(
+            "An accessible door opens 0.90 m wide", "Eine barrierefreie Tür öffnet 0,90 m breit"
+          )
+          description = Common.text(
+            "The clear width through the open leaves, or without them the overall width less 0.10 m for the frame.",
+            "Die lichte Breite durch die offenen Türblätter, ohne sie die Gesamtbreite abzüglich 0,10 m für die Zarge."
+          )
+          parameters {
+            ["requirement"] = Common.atLeast(
+              Common.measured(
+                "door_clear_width;from_leaves=passage;overall=axioval:attributes/axioval:accessibility.overall-width;deduction=0.1"
+              ),
+              Common.length(0.9)
+            )
+          }
+          applicability = Common.both(door, Common.either(accessible, assigned("accessible-door")))
+          citations {
+            Common.cited(
+              "frame", profile,
+              new Listing { new Citations.Locator { kind = "section"; value = "Door frames" } },
+              Common.text(
+                "The deduction of 0.10 m is a value of the profile.",
+                "Der Abzug von 0,10 m ist ein Wert des Profils."
+              )
+            )
+          }
           parameterCitations {
-            new Citations.ParameterCitation {
-              parameterIds { "width_metres" }
-              citation = new Citations.Citation {
-                id = "accessible-door-clear-width"
-                sourceId = "urn:din:18040-1:2010-10"
-                locators {
-              new Citations.Locator { kind = "clause"; value = "4.3.3.2" }
-              new Citations.Locator { kind = "table"; value = "1" }
-              new Citations.Locator { kind = "item"; value = "row 1" }
-                }
-                note = text("The cited parameters reproduce the identified DIN dimensions.", "Die zitierten Parameter geben die angegebenen DIN-Abmessungen wieder.")
-              }
+            new {
+              parameterIds { "requirement" }
+              citation = Common.cited(
+                "width", din,
+                new Listing {
+                  new Citations.Locator { kind = "clause"; value = "4.3.3.2" }
+                  new Citations.Locator { kind = "table"; value = "1" }
+                  new Citations.Locator { kind = "item"; value = "row 1" }
+                },
+                fromDin
+              )
             }
           }
           tags { "din-18040-1"; "4.3.3.2"; "opening" }
         }
-        new RuleSets.RuleInstance {
+        new {
           id = "accessible-door-intent"
-          definitionId = "axioval:definition.boolean-property-equals"
-          name = text("Accessible door carries accessibility intent", "Barrierefreie Tür trägt die Barrierefreiheitskennzeichnung")
-          description = text("Require Pset_DoorCommon.HandicapAccessible = TRUE on doors assigned to the accessible route.", "Fordert Pset_DoorCommon.HandicapAccessible = TRUE für Türen des barrierefreien Wegs.")
-          message = text("The exact accessible-door property was missing, conflicting, or false.", "Die exakte Eigenschaft für eine barrierefreie Tür fehlte, war widersprüchlich oder falsch.")
+          definitionId = "axioval:template.property-value-equals"
+          name = Common.text(
+            "An accessible door says so", "Eine barrierefreie Tür ist gekennzeichnet"
+          )
+          description = Common.text(
+            "A door a project assigns to an accessible route states HandicapAccessible.",
+            "Eine Tür, die ein Projekt einem barrierefreien Weg zuordnet, gibt HandicapAccessible an."
+          )
           parameters {
-            ["property"] = new Values.PropertyReferenceValue { property = "axioval:ifc4.handicap-accessible"; propertySet = "axioval:ifc4.pset-door-common" }
+            ["property"] = new Values.PropertyReferenceValue {
+              property = "axioval:accessibility.handicap-accessible"
+            }
             ["expected"] = new Values.BooleanValue { value = true }
           }
-          applicability = scoped(isDoor, "accessible-door")
-          parameterCitations {
-            new Citations.ParameterCitation {
-              parameterIds { "property"; "expected" }
-              citation = new Citations.Citation {
-                id = "accessible-door-intent-policy"
-                sourceId = "axioval:accessibility.project-profile"
-                locators {
-              new Citations.Locator { kind = "section"; value = "Accessible-door modeling intent" }
-                }
-                note = text("This parameter binding is an Axioval example modeling convention.", "Diese Parameterbindung ist eine beispielhafte Axioval-Modellierungskonvention.")
-              }
-            }
-          }
-          tags { "ifc4"; "property"; "accessibility" }
+          applicability = Common.both(door, assigned("accessible-door"))
+          tags { "property" }
         }
       }
     }

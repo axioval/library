@@ -1,0 +1,24 @@
+/// Three pipes: with room, in a tight opening, and through the wall itself.
+amends "@mcs/Tests.pkl"
+
+id = "services"
+name { default = "Pipes through a wall" }
+models { new { path = "models/services.ifc" } }
+expect {
+  ["service-clear-of-host"] {
+    failed {
+      "3H_jWyuxoHSOoRyfU4hGJZ"  // Pipe in a tight opening
+      "06TeaMPHR0kMbu0v22BhqA"  // Pipe through the wall itself
+    }
+  }
+  ["opening-has-service-or-fill"] {
+    failed {
+      "2becXm7vw25pIXEyu1WbMF"  // Unused opening
+    }
+  }
+  ["opening-area-matches-geometry"] {
+    failed {
+      "02_RF8nV$XW8tjDV5wFKJd"  // Tight opening
+    }
+  }
+}

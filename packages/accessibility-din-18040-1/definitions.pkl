@@ -1,136 +1,44 @@
-amends "../../vendor/schema/schema/Definitions.pkl"
+/// The words the accessibility rules use.
+amends "@mcs/Definitions.pkl"
 
-import "@ifc/versions/Ifc4.pkl" as ifc4
+import "../Common.pkl"
 
-import "../../vendor/schema/schema/Types.pkl"
-import "../../vendor/schema/schema/Definitions.pkl"
-import "../../vendor/schema/schema/Citations.pkl"
-import "../../vendor/schema/schema/adapters/Ifc.pkl" as ifcAdapter
+schemaVersion = "0.1.0"
 
-local function text(en: String, de: String): Types.LocalizedText = new Types.LocalizedText {
-  default = en
-  translations { ["de"] = de }
-}
-local ifc4Source = ifc4.release.sourceUri
-// IFC PSD/QTO occurrences are not bundled by openbim.ifc 0.2.1 yet. Keep
-// these template names explicit instead of pretending they are package-backed.
-local ifc4TemplateTypeSystem = "urn:buildingsmart:ifc:IFC4-ADD2-TC1"
-
-package = new Types.PackageMetadata {
+package {
   id = "axioval:specification.accessibility-din-18040-1.definitions"
-  version = "0.1.1"
-  name = text("Accessibility definitions — DIN 18040-1", "Definitionen zur Barrierefreiheit — DIN 18040-1")
-  description = text("Reusable accessibility rule definitions.", "Wiederverwendbare Regeldefinitionen zur Barrierefreiheit.")
-  repository = "https://github.com/axioval/libary"
-  license = "AGPL-3.0-or-later"
+  version = Common.version
+  name = Common.text("Accessibility terms", "Begriffe zur Barrierefreiheit")
+  repository = Common.repository
+  license = Common.license
   authors { "Axioval contributors" }
 }
 
-local function ifcCitation(citationId: String, item: String): Citations.Citation = new Citations.Citation {
-  id = citationId
-  sourceId = ifc4Source
-  locators { new Citations.Locator { kind = "item"; value = item } }
-}
-
-sources {
-  [ifc4Source] = new Citations.Source {
-    id = ifc4Source
-    kind = "technicalSpecification"
-    designation = ifc4.release.label
-    title = text("Industry Foundation Classes \(ifc4.release.label)", "Industry Foundation Classes \(ifc4.release.label)")
-    publisher = "buildingSMART International"
-    url = ifc4.release.sourceUri
-  }
-}
-
 objectTypes {
-  ["axioval:ifc4.space"] = new Definitions.ObjectTypeDefinition {
-    id = "axioval:ifc4.space"
-    name = text("Space", "Raum")
-    description = text("An IFC spatial area.", "Ein räumlicher IFC-Bereich.")
-    externalNames { ifcAdapter.entityExternalName(ifc4.entity("IfcSpace")) }
-    citations { ifcCitation("ifc-space", "IfcSpace") }
+  ["axioval:accessibility.space"] {
+    name = Common.text("Space", "Raum")
+    externalNames = Common.entity("IfcSpace")
   }
-  ["axioval:ifc4.door"] = new Definitions.ObjectTypeDefinition {
-    id = "axioval:ifc4.door"
-    name = text("Door", "Tür")
-    description = text("An IFC door occurrence.", "Ein IFC-Türvorkommen.")
-    externalNames { ifcAdapter.entityExternalName(ifc4.entity("IfcDoor")) }
-    citations { ifcCitation("ifc-door", "IfcDoor") }
-  }
-  ["axioval:ifc4.ramp"] = new Definitions.ObjectTypeDefinition {
-    id = "axioval:ifc4.ramp"
-    name = text("Ramp", "Rampe")
-    description = text("An IFC ramp occurrence.", "Ein IFC-Rampenvorkommen.")
-    externalNames { ifcAdapter.entityExternalName(ifc4.entity("IfcRamp")) }
-    citations { ifcCitation("ifc-ramp", "IfcRamp") }
+  ["axioval:accessibility.door"] {
+    name = Common.text("Door", "Tür")
+    externalNames = Common.entity("IfcDoor")
   }
 }
 
 properties {
-  ["axioval:ifc4.handicap-accessible"] = new Definitions.PropertyDefinition {
-    id = "axioval:ifc4.handicap-accessible"
-    name = text("Accessible", "Barrierefrei")
-    description = text("IFC accessibility intent flag.", "IFC-Kennzeichen für die vorgesehene Barrierefreiheit.")
+  ["axioval:accessibility.handicap-accessible"] {
+    name = Common.text("Accessible", "Barrierefrei")
+    description = Common.text(
+      "Whether the object is meant to be accessible.",
+      "Ob das Objekt barrierefrei sein soll."
+    )
     valueKind = "boolean"
-    externalNames { new Definitions.ExternalName { typeSystem = ifc4TemplateTypeSystem; name = "HandicapAccessible" } }
-    citations { ifcCitation("ifc-handicap-accessible", "HandicapAccessible") }
+    externalNames = Common.named("HandicapAccessible")
   }
-}
-
-propertySets {
-  ["axioval:ifc4.pset-door-common"] = new Definitions.PropertySetDefinition {
-    id = "axioval:ifc4.pset-door-common"
-    name = text("Door common properties", "Allgemeine Türeigenschaften")
-    description = text("IFC4 Pset_DoorCommon.", "IFC4 Pset_DoorCommon.")
-    externalNames { new Definitions.ExternalName { typeSystem = ifc4TemplateTypeSystem; name = "Pset_DoorCommon" } }
-    citations { ifcCitation("ifc-pset-door-common", "Pset_DoorCommon") }
-  }
-}
-
-definitions {
-  ["axioval:definition.free-floor-rectangle"] = new Definitions.RuleDefinition {
-    id = "axioval:definition.free-floor-rectangle"
-    name = text("Free rectangular movement area", "Freie rechteckige Bewegungsfläche")
-    description = text("Require an exact unobstructed floor rectangle inside each selected spatial scope.", "Fordert in jedem ausgewählten räumlichen Bereich eine exakt nachgewiesene, hindernisfreie rechteckige Bodenfläche.")
-    capability = "axioval:capability.free-floor-rectangle"
-    tags { "geometry"; "accessibility"; "fail-closed" }
-    parameters {
-      ["width_metres"] = new Definitions.ParameterDefinition { id = "width_metres"; name = text("Width in metres", "Breite in Metern"); kind = "number" }
-      ["length_metres"] = new Definitions.ParameterDefinition { id = "length_metres"; name = text("Length in metres", "Länge in Metern"); kind = "number" }
-      ["height_metres"] = new Definitions.ParameterDefinition { id = "height_metres"; name = text("Conservative evaluation height in metres", "Konservative Prüfhöhe in Metern"); kind = "number" }
-      ["orientation"] = new Definitions.ParameterDefinition { id = "orientation"; name = text("Rectangle orientation", "Ausrichtung des Rechtecks"); description = text("Which rotations of the rectangle count as a fit; `any` accepts every rotation.", "Welche Drehungen des Rechtecks als passend gelten; `any` lässt jede Drehung zu."); kind = "string" }
-    }
-  }
-  ["axioval:definition.minimum-clear-route"] = new Definitions.RuleDefinition {
-    id = "axioval:definition.minimum-clear-route"
-    name = text("Minimum continuous clear route", "Durchgehend freie Mindestwegbreite")
-    description = text("Require an exact continuous route with the configured clear width.", "Fordert einen exakt nachgewiesenen durchgehenden Weg mit der festgelegten lichten Breite.")
-    capability = "axioval:capability.minimum-clear-route"
-    tags { "geometry"; "routing"; "fail-closed" }
-    parameters {
-      ["width_metres"] = new Definitions.ParameterDefinition { id = "width_metres"; name = text("Clear width in metres", "Lichte Breite in Metern"); kind = "number" }
-    }
-  }
-  ["axioval:definition.minimum-clear-opening"] = new Definitions.RuleDefinition {
-    id = "axioval:definition.minimum-clear-opening"
-    name = text("Minimum clear opening", "Lichte Mindestöffnung")
-    description = text("Require the exact passable aperture, not the nominal element width, to meet the threshold.", "Fordert, dass die exakt passierbare Öffnung und nicht die Nennbreite des Bauteils den Grenzwert erfüllt.")
-    capability = "axioval:capability.minimum-clear-opening"
-    tags { "geometry"; "opening"; "fail-closed" }
-    parameters {
-      ["width_metres"] = new Definitions.ParameterDefinition { id = "width_metres"; name = text("Clear width in metres", "Lichte Breite in Metern"); kind = "number" }
-    }
-  }
-  ["axioval:definition.boolean-property-equals"] = new Definitions.RuleDefinition {
-    id = "axioval:definition.boolean-property-equals"
-    name = text("Boolean property equals", "Boolesche Eigenschaft entspricht")
-    description = text("Require an exact canonical boolean property value.", "Fordert einen exakt aufgelösten kanonischen booleschen Eigenschaftswert.")
-    capability = "axioval:capability.property-value-equals"
-    tags { "property"; "fail-closed" }
-    parameters {
-      ["property"] = new Definitions.ParameterDefinition { id = "property"; name = text("Property", "Eigenschaft"); kind = "propertyReference"; referencedValueKind = "boolean" }
-      ["expected"] = new Definitions.ParameterDefinition { id = "expected"; name = text("Expected value", "Erwarteter Wert"); kind = "boolean" }
-    }
+  ["axioval:accessibility.overall-width"] {
+    name = Common.text("Overall width", "Gesamtbreite")
+    valueKind = "quantity"
+    unitDimension = "length"
+    externalNames = Common.named("OverallWidth")
   }
 }

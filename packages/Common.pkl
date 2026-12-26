@@ -1,0 +1,96 @@
+/// What the rulebooks share: texts in two languages, names in IFC, and the
+/// pinned template library.
+module axioval.library.Common
+
+import "@ifc/versions/Ifc4.pkl" as ifc4
+import "@ifc/versions/Ifc4x3.pkl" as ifc4x3
+import "@mcs/adapters/Ifc.pkl" as ifc
+import "@mcs/Citations.pkl"
+import "@mcs/Definitions.pkl"
+import "@mcs/Expressions.pkl"
+import "@mcs/RuleSets.pkl"
+import "@mcs/Selectors.pkl"
+import "@mcs/Types.pkl"
+import "@mcs/Values.pkl"
+
+/// The version of every package here.
+version = "0.2.0"
+
+repository = "https://github.com/axioval/library"
+license = "AGPL-3.0-or-later"
+
+/// The template library as it was when the rules were written. `scripts/build.sh`
+/// fails when it is another one.
+templates = new RuleSets.PinnedDefinitions {
+  id = "axioval:library.templates"
+  version = module.version
+  digest = "sha256:e9a413e6cfd2f5649507d4954aabf824b0925b6d5e094c43d35df13a48813848"
+}
+
+function text(en: String, de: String): Types.LocalizedText = new {
+  default = en
+  translations { ["de"] = de }
+}
+
+/// An entity as IFC4 and IFC4.3 name it.
+function entity(name: String): Listing<Definitions.ExternalName> = new {
+  ifc.entityExternalName(ifc4.entity(name))
+  ifc.entityExternalName(ifc4x3.entity(name))
+}
+
+/// A property, property set or attribute as IFC4 and IFC4.3 name it.
+function named(name: String): Listing<Definitions.ExternalName> = new {
+  ifc.name(ifc4.release, name)
+  ifc.name(ifc4x3.release, name)
+}
+
+/// A place in a source, with a note.
+function cited(id_: String, source: String, places: Listing<Citations.Locator>, note_: Types.LocalizedText): Citations.Citation = new {
+  id = id_
+  sourceId = source
+  locators = places
+  note = note_
+}
+
+function type(id: String): Selectors.EntityTypeSelector = new { objectType = id }
+
+function both(first: Selectors.Selector, second: Selectors.Selector): Selectors.AllOfSelector = new {
+  operands { first; second }
+}
+
+function either(first: Selectors.Selector, second: Selectors.Selector): Selectors.AnyOfSelector = new {
+  operands { first; second }
+}
+
+/// Objects whose property is true.
+function marked(property_: String): Selectors.PropertySelector = new {
+  property = property_
+  operator = "equals"
+  value = new Values.BooleanValue { value = true }
+}
+
+function classified(system_: String, code_: String): Selectors.ClassificationSelector = new {
+  system = system_
+  code = code_
+}
+
+function number(value_: Number): Values.NumberValue = new { value = value_ }
+
+function reads(property_: String): Expressions.PropertyExpression = new { property = property_ }
+
+function measured(call: String): Expressions.PropertyExpression = new {
+  propertySet = "axioval:measured"
+  property = call
+}
+
+function length(metres: Number): Expressions.LiteralExpression = new {
+  value = new Values.QuantityValue { value = metres; unit = "m" }
+}
+
+function atLeast(value_: Expressions.Expression, limit: Expressions.Expression): Expressions.ExpressionValue = new {
+  value = new Expressions.CompareExpression {
+    left = value_
+    operator = "greaterThanOrEquals"
+    right = limit
+  }
+}

@@ -1,55 +1,31 @@
-# Accessibility / Barrierefreiheit
+# Accessibility, DIN 18040-1 / Barrierefreiheit, DIN 18040-1
 
-Bilingual DIN 18040-1 focused templates and concrete rules for movement areas, encounters, turning, straight route segments, and accessible openings.
+| Rule | Looks at | Requires |
+| --- | --- | --- |
+| `turning-maneuvering-1500` | spaces marked accessible, or assigned | a free area of 1.50 m by 1.50 m |
+| `meeting-wheelchair-person-1500` | spaces assigned to this case | a free area of 1.50 m by 1.50 m |
+| `meeting-two-wheelchairs-1800` | spaces assigned to this case | a free area of 1.80 m by 1.80 m |
+| `straight-route-1200` | spaces assigned to this case | a width of 1.20 m |
+| `accessible-door-clear-opening-900` | doors marked accessible, or assigned | a clear width of 0.90 m |
+| `accessible-door-intent` | doors assigned to an accessible route | `HandicapAccessible` |
 
-## Model prerequisites
+Marked accessible means `HandicapAccessible` in the model. Whether people meet or
+turn somewhere is not in a model, so those cases are assigned by a classification
+in the system `DIN 18040-1:2010-10 / Axioval applicability profile`:
+`movement-area.turning-maneuvering`, `movement-area.meeting-wheelchair-person`,
+`movement-area.meeting-two-wheelchairs`,
+`route.straight-no-direction-change-or-encounter` and `accessible-door`.
 
-Assign the documented classification codes to the spaces, route segments, and doors for which each use case is expected. This is deliberate: IFC geometry alone cannot prove whether encounters or changes of direction are expected.
-
-Applications must provide exact free-space, route, and opening evidence. Missing geometry, incomplete obstacle coverage, or unsupported capabilities are **not evaluated**, never passed.
-
-## Release-bound IFC entities
-
-Import the exact IFC release and lower its typed entity reference through the
-pinned MCS adapter:
-
-```pkl
-import "@ifc/versions/Ifc4.pkl" as ifc4
-import "../../vendor/schema/schema/adapters/Ifc.pkl" as ifcAdapter
-
-externalNames {
-  ifcAdapter.entityExternalName(ifc4.entity("IfcDoor"))
-}
-```
-
-The project-level `PklProject` owns the `@ifc` dependency and its checksum lock.
-Do not substitute the package transport URI for the semantic IFC type-system
-identity; the adapter preserves `reference.externalTypeSystem`.
-
-The three movement-area rules evaluate a conservative 2.00 m-high box. DIN 18040-1 clause 4.3.2 supplies the horizontal dimensions only; 2.00 m is an Axioval execution envelope, not a DIN threshold. It may over-report overhead obstructions but cannot create a false geometric pass.
-
-## Structured provenance
-
-- DIN 18040-1:2010-10 is declared in the ruleset source catalog. Horizontal
-  movement dimensions cite clause 4.3.2 at the exact parameters.
-- The 0.90 m clear door width cites clause 4.3.3.2, Table 1, row 1. The former
-  informal `4.6` tag was incorrect and has been removed.
-- Each 2.00 m evaluation height cites the Axioval example project profile, not
-  DIN. The accessible-door property convention is project-profile provenance.
-- IFC object mappings cite the release provenance from `openbim.ifc@0.2.1` and
-  lower its typed IFC4 entity references through the pinned MCS adapter.
-- `Pset_DoorCommon` and `HandicapAccessible` remain explicit authored template
-  names because `openbim.ifc@0.2.1` deliberately does not bundle PSD/QTO
-  occurrences. They must not be presented as package-validated references.
-
-Citations are declarative provenance only. They neither execute checks nor
-assert legal force, statutory applicability, conformance, or compliance.
-Normative wording is not reproduced.
+The dimensions cite clauses 4.3.2 and 4.3.3.2 of DIN 18040-1:2010-10. The height
+of 2.00 m in which a movement area must be free, and the 0.10 m taken off a door's
+overall width where the model does not describe its leaves, are values of this
+profile. The route rule measures the space and not what stands in it.
 
 ## Deutsch
 
-Die horizontalen Bewegungsmaße verweisen parameterbezogen auf Abschnitt 4.3.2.
-Die lichte Türbreite verweist auf Abschnitt 4.3.3.2, Tabelle 1, Zeile 1. Die
-Prüfhöhe von 2,00 m und die IFC-Modellierungskonventionen stammen dagegen aus
-dem bearbeitbaren Axioval-Beispielprofil. Zitate sind reine Herkunftsangaben;
-sie führen keine Prüfung aus und begründen keine Rechts- oder Normkonformität.
+Als barrierefrei gilt, was im Modell `HandicapAccessible` trägt. Ob sich Menschen
+begegnen oder wenden, steht in keinem Modell; diese Fälle ordnet ein Projekt über
+die oben genannten Klassifikationscodes zu. Die Maße verweisen auf die Abschnitte
+4.3.2 und 4.3.3.2 der DIN 18040-1:2010-10. Die Höhe von 2,00 m und der Abzug von
+0,10 m für die Türzarge sind Werte dieses Profils. Die Wegregel misst den Raum,
+nicht was darin steht. Das Paket ersetzt keine Prüfung der Norm.

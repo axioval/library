@@ -1,186 +1,224 @@
-amends "../../vendor/schema/schema/RuleSets.pkl"
+/// What a model states about fire compartments, the doors and openings in them,
+/// and exits. An editable example policy, not a statement of any regulation.
+amends "@mcs/RuleSets.pkl"
 
-import "../../vendor/schema/schema/Types.pkl"
-import "../../vendor/schema/schema/Values.pkl"
-import "../../vendor/schema/schema/Selectors.pkl"
-import "../../vendor/schema/schema/RuleSets.pkl"
-import "../../vendor/schema/schema/Citations.pkl"
+import "@mcs/Citations.pkl"
+import "@mcs/Expressions.pkl"
+import "@mcs/Selectors.pkl"
+import "@mcs/Values.pkl"
 
-local function text(en: String, de: String): Types.LocalizedText = new Types.LocalizedText { default = en; translations { ["de"] = de } }
-local function classified(classificationCode: String): Selectors.ClassificationSelector = new Selectors.ClassificationSelector { system = "Axioval fire-safety applicability profile"; code = classificationCode }
-local isWall = new Selectors.EntityTypeSelector { objectType = "axioval:fire.ifc4.wall" }
-local isSlab = new Selectors.EntityTypeSelector { objectType = "axioval:fire.ifc4.slab" }
-local isDoor = new Selectors.EntityTypeSelector { objectType = "axioval:fire.ifc4.door" }
-local isOpening = new Selectors.EntityTypeSelector { objectType = "axioval:fire.ifc4.opening" }
-local function scoped(typeSelector: Selectors.Selector, classificationCode: String): Selectors.AllOfSelector = new Selectors.AllOfSelector { operands { typeSelector; classified(classificationCode) } }
-local function projectCitation(citationId: String, section: String): Citations.Citation = new Citations.Citation {
-  id = citationId
-  sourceId = "axioval:fire-safety.project-policy"
-  locators { new Citations.Locator { kind = "section"; value = section } }
-  note = text("This is an editable example project requirement, not a regulatory compliance claim.", "Dies ist eine bearbeitbare beispielhafte Projektanforderung und keine Aussage zur Rechtskonformität.")
-}
+import "../Common.pkl"
 
-package = new Types.PackageMetadata {
+schemaVersion = "0.2.0"
+
+local policy = "axioval:fire-safety.project-policy"
+
+package {
   id = "axioval:specification.fire-safety"
-  version = "0.1.1"
-  name = text("Fire safety", "Brandschutz")
-  description = text("Fire-safety coordination and geometry rules.", "Regeln für Brandschutzkoordination und Geometrie.")
-  repository = "https://github.com/axioval/libary"
-  license = "AGPL-3.0-or-later"
+  version = Common.version
+  name = Common.text("Fire safety", "Brandschutz")
+  description = Common.text(
+    "Fire ratings of compartment elements, and the doors and openings in them.",
+    "Feuerwiderstand brandabschnittsbildender Bauteile sowie der Türen und Öffnungen darin."
+  )
+  repository = Common.repository
+  license = Common.license
   authors { "Axioval contributors" }
 }
 
 sources {
-  ["axioval:fire-safety.project-policy"] = new Citations.Source {
-    id = "axioval:fire-safety.project-policy"
+  [policy] {
     kind = "projectPolicy"
     designation = "Axioval fire-safety example project policy"
-    title = text("Fire-safety example project policy", "Beispielhafte Projektvorgabe Brandschutz")
+    title = Common.text(
+      "Fire-safety example project policy", "Beispielhafte Projektvorgabe Brandschutz"
+    )
     publisher = "Axioval"
   }
 }
 
-definitionPackages { "axioval:specification.fire-safety.definitions" }
+definitionPackages {
+  "axioval:specification.fire-safety.definitions"
+  Common.templates
+}
 
-root = new RuleSets.RuleFolder {
+local rating = "axioval:fire.fire-rating"
+local boundary = Common.both(
+  Common.either(Common.type("axioval:fire.wall"), Common.type("axioval:fire.slab")),
+  Common.marked("axioval:fire.compartmentation")
+)
+local door = Common.type("axioval:fire.door")
+local opening = Common.type("axioval:fire.opening")
+
+/// From a door to the opening it fills, and on to the element that has it.
+local doorToHost = new Listing { "IfcRelFillsElement:backward"; "IfcRelVoidsElement:backward" }
+local function within(path_: Listing<String>): Selectors.RelatedSelector = new {
+  path = path_
+  selector = boundary
+}
+local boundaryDoor = Common.both(door, within(doorToHost))
+
+/// The minutes a rating such as `EI 90` or `T30` states.
+local minutes = new Expressions.ToNumberExpression {
+  operand = new Expressions.ExtractExpression {
+    operand = Common.reads(rating)
+    pattern = "[^0-9]*([0-9]+).*"
+  }
+  label = "minutes"
+}
+
+local function example(section: String): Citations.Citation = Common.cited(
+  "example", policy,
+  new Listing { new Citations.Locator { kind = "section"; value = section } },
+  Common.text(
+    "An editable example requirement, not a statement of any regulation.",
+    "Eine bearbeitbare Beispielanforderung, keine Aussage zu einer Vorschrift."
+  )
+)
+local function states(property_: String): Mapping<String, Values.ParameterValue> = new {
+  ["property"] = new Values.PropertyReferenceValue { property = property_ }
+}
+local function isTrue(property_: String): Mapping<String, Values.ParameterValue> =
+  (states(property_)) {
+    ["expected"] = new Values.BooleanValue { value = true }
+  }
+
+root {
   id = "fire-safety"
-  name = text("Fire safety", "Brandschutz")
-  description = text("Model coordination rules; project law and the approved fire-safety concept remain authoritative.", "Regeln zur Modellkoordination; Projektbaurecht und genehmigtes Brandschutzkonzept bleiben maßgeblich.")
+  name = Common.text("Fire safety", "Brandschutz")
   folders {
-    new RuleSets.RuleFolder {
+    new {
       id = "compartment-boundaries"
-      name = text("Compartment boundaries", "Brandabschnittsgrenzen")
-      description = text("Continuity and declared compartmentation of assigned walls and slabs.", "Durchgängigkeit und ausgewiesene Brandabschnittsbildung zugewiesener Wände und Decken.")
+      name = Common.text("Compartment boundaries", "Brandabschnittsgrenzen")
       rules {
-        new RuleSets.RuleInstance {
-          id = "wall-boundary-continuity"
-          definitionId = "axioval:fire.definition.continuous-separation-surface"
-          name = text("Fire-compartment walls form a continuous boundary", "Brandabschnittswände bilden eine durchgängige Grenze")
-          description = text("Require exact surface continuity; protected openings are handled explicitly.", "Fordert exakte Flächendurchgängigkeit; geschützte Öffnungen werden ausdrücklich berücksichtigt.")
-          message = text("The wall boundary contains an unprotected gap or lacks complete geometry evidence.", "Die Wandgrenze enthält eine ungeschützte Lücke oder besitzt keinen vollständigen Geometrienachweis.")
-          applicability = scoped(isWall, "fire-compartment-boundary")
-          citations { projectCitation("wall-boundary-continuity-policy", "Compartment boundary continuity") }
-          tags { "fire-safety"; "geometry"; "compartment" }
-        }
-        new RuleSets.RuleInstance {
-          id = "slab-boundary-continuity"
-          definitionId = "axioval:fire.definition.continuous-separation-surface"
-          name = text("Fire-compartment slabs form a continuous boundary", "Brandabschnittsdecken bilden eine durchgängige Grenze")
-          description = text("Require exact surface continuity across the assigned slab boundary.", "Fordert exakte Flächendurchgängigkeit über die zugewiesene Deckengrenze.")
-          message = text("The slab boundary contains an unprotected gap or lacks complete geometry evidence.", "Die Deckengrenze enthält eine ungeschützte Lücke oder besitzt keinen vollständigen Geometrienachweis.")
-          applicability = scoped(isSlab, "fire-compartment-boundary")
-          citations { projectCitation("slab-boundary-continuity-policy", "Compartment boundary continuity") }
-          tags { "fire-safety"; "geometry"; "compartment" }
-        }
-        new RuleSets.RuleInstance {
-          id = "wall-declared-compartmentation"
-          definitionId = "axioval:fire.definition.boolean-property-equals"
-          name = text("Compartment walls declare compartmentation", "Brandabschnittswände sind als brandabschnittsbildend gekennzeichnet")
-          message = text("Pset_WallCommon.Compartmentation is missing, conflicting, or false.", "Pset_WallCommon.Compartmentation fehlt, ist widersprüchlich oder falsch.")
-          parameters { ["property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.compartmentation"; propertySet = "axioval:fire.ifc4.pset-wall-common" }; ["expected"] = new Values.BooleanValue { value = true } }
-          applicability = scoped(isWall, "fire-compartment-boundary")
-          citations { projectCitation("wall-declared-compartmentation-policy", "Declared compartmentation") }
-          tags { "ifc4"; "fire-safety"; "property" }
-        }
-        new RuleSets.RuleInstance {
-          id = "slab-declared-compartmentation"
-          definitionId = "axioval:fire.definition.boolean-property-equals"
-          name = text("Compartment slabs declare compartmentation", "Brandabschnittsdecken sind als brandabschnittsbildend gekennzeichnet")
-          message = text("Pset_SlabCommon.Compartmentation is missing, conflicting, or false.", "Pset_SlabCommon.Compartmentation fehlt, ist widersprüchlich oder falsch.")
-          parameters { ["property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.compartmentation"; propertySet = "axioval:fire.ifc4.pset-slab-common" }; ["expected"] = new Values.BooleanValue { value = true } }
-          applicability = scoped(isSlab, "fire-compartment-boundary")
-          citations { projectCitation("slab-declared-compartmentation-policy", "Declared compartmentation") }
-          tags { "ifc4"; "fire-safety"; "property" }
+        new {
+          id = "boundary-has-fire-rating"
+          definitionId = "axioval:template.property-exists"
+          name = Common.text(
+            "A compartment element states its fire rating",
+            "Ein brandabschnittsbildendes Bauteil nennt seinen Feuerwiderstand"
+          )
+          parameters = states(rating)
+          applicability = boundary
+          citations { example("Compartment boundaries") }
+          tags { "property" }
         }
       }
     }
-    new RuleSets.RuleFolder {
+    new {
       id = "doors-and-penetrations"
-      name = text("Doors and penetrations", "Türen und Durchführungen")
-      description = text("Rated doors and protected compartment penetrations.", "Feuerwiderstandsfähige Türen und geschützte Brandabschnittsdurchführungen.")
+      name = Common.text("Doors and penetrations", "Türen und Durchdringungen")
       rules {
-        new RuleSets.RuleInstance {
-          id = "rated-door-has-fire-rating"
-          definitionId = "axioval:fire.definition.property-exists"
-          name = text("Rated door has an exact fire rating", "Feuerschutztür besitzt einen exakten Feuerwiderstandsnachweis")
-          message = text("Pset_DoorCommon.FireRating is missing or conflicting.", "Pset_DoorCommon.FireRating fehlt oder ist widersprüchlich.")
-          parameters { ["property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.fire-rating"; propertySet = "axioval:fire.ifc4.pset-door-common" } }
-          applicability = scoped(isDoor, "rated-fire-door")
-          citations { projectCitation("rated-door-has-fire-rating-policy", "Rated doors") }
-          tags { "ifc4"; "fire-door"; "property" }
+        new {
+          id = "boundary-door-has-fire-rating"
+          definitionId = "axioval:template.property-exists"
+          name = Common.text(
+            "A door in a compartment element states its fire rating",
+            "Eine Tür in einem brandabschnittsbildenden Bauteil nennt ihren Feuerwiderstand"
+          )
+          parameters = states(rating)
+          applicability = boundaryDoor
+          citations { example("Doors") }
+          tags { "property" }
         }
-        new RuleSets.RuleInstance {
-          id = "fire-exit-door-marked"
-          definitionId = "axioval:fire.definition.boolean-property-equals"
-          name = text("Fire-exit door is marked as a fire exit", "Notausgangstür ist als Notausgang gekennzeichnet")
-          message = text("Pset_DoorCommon.FireExit is missing, conflicting, or false.", "Pset_DoorCommon.FireExit fehlt, ist widersprüchlich oder falsch.")
-          parameters { ["property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.fire-exit"; propertySet = "axioval:fire.ifc4.pset-door-common" }; ["expected"] = new Values.BooleanValue { value = true } }
-          applicability = scoped(isDoor, "fire-exit-door")
-          citations { projectCitation("fire-exit-door-marked-policy", "Fire-exit doors") }
-          tags { "ifc4"; "fire-exit"; "property" }
+        new {
+          id = "boundary-door-rating"
+          definitionId = "axioval:template.expression"
+          name = Common.text(
+            "A door resists fire for at least half as long as its wall",
+            "Eine Tür widersteht dem Feuer mindestens halb so lange wie ihre Wand"
+          )
+          description = Common.text(
+            "The minutes in both ratings are compared, such as 45 against 90. The factor of one half is a value of the example policy.",
+            "Verglichen werden die Minuten beider Klassen, etwa 45 mit 90. Der Faktor ein halb ist ein Wert der Beispielvorgabe."
+          )
+          parameters {
+            ["requirement"] = Common.atLeast(
+              minutes,
+              new Expressions.MultiplyExpression {
+                left = new Expressions.AggregateExpression {
+                  `function` = "max"
+                  over = new Expressions.PathSource { path = doorToHost }
+                  value = minutes
+                  label = "minutes of the wall"
+                }
+                right = new Expressions.LiteralExpression { value = Common.number(0.5) }
+              }
+            )
+          }
+          applicability = Common.both(
+            boundaryDoor, new Selectors.PropertySelector { property = rating; operator = "isNotEmpty" }
+          )
+          citations { example("Doors") }
+          tags { "property" }
         }
-        new RuleSets.RuleInstance {
-          id = "fire-door-self-closing"
-          definitionId = "axioval:fire.definition.boolean-property-equals"
-          name = text("Assigned fire door is self-closing", "Zugewiesene Feuerschutztür ist selbstschließend")
-          message = text("Pset_DoorCommon.SelfClosing is missing, conflicting, or false.", "Pset_DoorCommon.SelfClosing fehlt, ist widersprüchlich oder falsch.")
-          parameters { ["property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.self-closing"; propertySet = "axioval:fire.ifc4.pset-door-common" }; ["expected"] = new Values.BooleanValue { value = true } }
-          applicability = scoped(isDoor, "self-closing-fire-door")
-          citations { projectCitation("fire-door-self-closing-policy", "Self-closing fire doors") }
-          tags { "ifc4"; "fire-door"; "property" }
+        new {
+          id = "boundary-door-self-closing"
+          definitionId = "axioval:template.property-value-equals"
+          name = Common.text(
+            "A door in a compartment element closes by itself",
+            "Eine Tür in einem brandabschnittsbildenden Bauteil schließt selbst"
+          )
+          parameters = isTrue("axioval:fire.self-closing")
+          applicability = boundaryDoor
+          citations { example("Doors") }
+          tags { "property" }
         }
-        new RuleSets.RuleInstance {
-          id = "smoke-control-door-marked"
-          definitionId = "axioval:fire.definition.boolean-property-equals"
-          name = text("Assigned smoke-control door declares smoke stop", "Zugewiesene Rauchschutztür ist als Rauchschutz gekennzeichnet")
-          message = text("Pset_DoorCommon.SmokeStop is missing, conflicting, or false.", "Pset_DoorCommon.SmokeStop fehlt, ist widersprüchlich oder falsch.")
-          parameters { ["property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.smoke-stop"; propertySet = "axioval:fire.ifc4.pset-door-common" }; ["expected"] = new Values.BooleanValue { value = true } }
-          applicability = scoped(isDoor, "smoke-control-door")
-          citations { projectCitation("smoke-control-door-marked-policy", "Smoke-control doors") }
-          tags { "ifc4"; "smoke-control"; "property" }
+        new {
+          id = "smoke-door-self-closing"
+          definitionId = "axioval:template.property-value-equals"
+          name = Common.text("A smoke door closes by itself", "Eine Rauchschutztür schließt selbst")
+          parameters = isTrue("axioval:fire.self-closing")
+          applicability = Common.both(door, Common.marked("axioval:fire.smoke-stop"))
+          citations { example("Doors") }
+          tags { "property" }
         }
-        new RuleSets.RuleInstance {
-          id = "compartment-opening-protected"
-          definitionId = "axioval:fire.definition.boolean-property-equals"
-          name = text("Compartment penetration is protected", "Brandabschnittsdurchführung ist geschützt")
-          message = text("Pset_OpeningElementCommon.ProtectedOpening is missing, conflicting, or false.", "Pset_OpeningElementCommon.ProtectedOpening fehlt, ist widersprüchlich oder falsch.")
-          parameters { ["property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.protected-opening"; propertySet = "axioval:fire.ifc4.pset-opening-common" }; ["expected"] = new Values.BooleanValue { value = true } }
-          applicability = scoped(isOpening, "fire-compartment-penetration")
-          citations { projectCitation("compartment-opening-protected-policy", "Protected penetrations") }
-          tags { "ifc4"; "penetration"; "property" }
-        }
-        new RuleSets.RuleInstance {
-          id = "penetration-rating-matches-host"
-          definitionId = "axioval:fire.definition.rating-not-less-than-host"
-          name = text("Penetration rating is not less than its host", "Feuerwiderstand der Durchführung ist nicht geringer als der des Bauteils")
-          message = text("The penetration-to-host relation or compatible parsed ratings could not be proven.", "Die Beziehung zwischen Durchführung und Bauteil oder kompatible aufgelöste Feuerwiderstände konnten nicht nachgewiesen werden.")
-          parameters { ["element_property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.fire-rating" }; ["host_property"] = new Values.PropertyReferenceValue { property = "axioval:fire.ifc4.fire-rating" } }
-          applicability = scoped(isOpening, "rated-fire-compartment-penetration")
-          citations { projectCitation("penetration-rating-matches-host-policy", "Penetration ratings") }
-          tags { "fire-rating"; "relation"; "fail-closed" }
+        new {
+          id = "boundary-opening-protected"
+          definitionId = "axioval:template.property-value-equals"
+          name = Common.text(
+            "An opening without a door in a compartment element is protected",
+            "Eine Öffnung ohne Tür in einem brandabschnittsbildenden Bauteil ist geschützt"
+          )
+          parameters = isTrue("axioval:fire.protected-opening")
+          applicability = Common.both(
+            Common.both(opening, within(new Listing { "IfcRelVoidsElement:backward" })),
+            new Selectors.RelatedSelector {
+              path { "IfcRelFillsElement" }
+              selector = door
+              quantifier = "none"
+            }
+          )
+          citations { example("Penetrations") }
+          tags { "property" }
         }
       }
     }
-    new RuleSets.RuleFolder {
-      id = "example-project-policy"
-      name = text("Example project policy", "Beispielhafte Projektvorgabe")
-      description = text("Values must be replaced when the applicable regulation or approved concept differs.", "Werte müssen ersetzt werden, wenn die anzuwendende Vorschrift oder das genehmigte Konzept abweicht.")
+    new {
+      id = "exits"
+      name = Common.text("Exits", "Ausgänge")
       rules {
-        new RuleSets.RuleInstance {
-          id = "example-escape-route-1200x2000"
-          definitionId = "axioval:fire.definition.minimum-clear-route-envelope"
-          name = text("Example escape-route envelope 1.20 m × 2.00 m", "Beispielhafter Rettungswegquerschnitt 1,20 m × 2,00 m")
-          description = text("Example project value, not a universal German legal threshold.", "Beispielhafte Projektvorgabe, kein allgemeingültiger deutscher Rechtsgrenzwert.")
-          message = text("The configured 1.20 m × 2.00 m continuous route envelope was not proven.", "Der konfigurierte durchgehend freie Wegquerschnitt von 1,20 m × 2,00 m wurde nicht nachgewiesen.")
-          parameters { ["width_metres"] = new Values.NumberValue { value = 1.2 }; ["height_metres"] = new Values.NumberValue { value = 2.0 } }
-          applicability = classified("project-policy.escape-route-1200x2000")
-          parameterCitations {
-            new Citations.ParameterCitation {
-              parameterIds { "width_metres"; "height_metres" }
-              citation = projectCitation("example-escape-route-1200x2000-policy", "Example escape-route envelope")
-            }
+        new {
+          id = "example-exit-width-900"
+          definitionId = "axioval:template.expression"
+          name = Common.text(
+            "Example: a fire exit is 0.90 m wide", "Beispiel: Ein Notausgang ist 0,90 m breit"
+          )
+          description = Common.text(
+            "The clear width through the open leaves, or without them the overall width less 0.10 m for the frame.",
+            "Die lichte Breite durch die offenen Türblätter, ohne sie die Gesamtbreite abzüglich 0,10 m für die Zarge."
+          )
+          parameters {
+            ["requirement"] = Common.atLeast(
+              Common.measured(
+                "door_clear_width;from_leaves=passage;overall=axioval:attributes/axioval:fire.overall-width;deduction=0.1"
+              ),
+              Common.length(0.9)
+            )
           }
-          tags { "example-policy"; "escape-route"; "geometry" }
+          applicability = Common.both(door, Common.marked("axioval:fire.fire-exit"))
+          citations { example("Exits") }
+          tags { "opening" }
         }
       }
     }

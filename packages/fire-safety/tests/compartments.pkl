@@ -1,0 +1,44 @@
+/// A compartment wall and a partition, with doors and penetrations as they should be
+/// and as they should not.
+amends "@mcs/Tests.pkl"
+
+id = "compartments"
+name { default = "A compartment wall with doors and penetrations" }
+models { new { path = "models/compartments.ifc" } }
+expect {
+  ["boundary-has-fire-rating"] {
+    failed {
+      "3i$fmMCnBdFWGmWVQqcT75"  // Compartment wall without a rating
+    }
+  }
+  ["boundary-door-has-fire-rating"] {
+    failed {
+      "00rTJzWTCvIH7yeUdcMIN_"  // Door that states nothing
+    }
+  }
+  ["boundary-door-rating"] {
+    failed {
+      "3OIQ3lQ2a51pFGWtSrSdor"  // Door with too low a rating
+    }
+  }
+  ["boundary-door-self-closing"] {
+    failed {
+      "00rTJzWTCvIH7yeUdcMIN_"  // Door that states nothing
+    }
+  }
+  ["smoke-door-self-closing"] {
+    failed {
+      "0N3IUfkm9rhUD$d9jH13cf"  // Smoke door that stays open
+    }
+  }
+  ["boundary-opening-protected"] {
+    failed {
+      "0TSGWymqEZc9XeZ5DTaU6y"  // Unprotected penetration
+    }
+  }
+  ["example-exit-width-900"] {
+    failed {
+      "1T6KxZEq1Lebm5k8Mpd8DE"  // Narrow fire exit
+    }
+  }
+}

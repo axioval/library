@@ -1,34 +1,48 @@
-# Axioval Specifications
+# Axioval library
 
-Bilingual, vendor-neutral validation templates and rulesets for the Axioval ecosystem.
+Rule packages for the Axioval engine, in the format of the
+[Model Checking Specification](https://axioval.github.io/mcs/) (MCS).
 
-## Included disciplines
+| Package | Holds |
+| --- | --- |
+| [`templates`](packages/templates/) | one rule template for every check of the engine, in English and German |
+| [`accessibility-din-18040-1`](packages/accessibility-din-18040-1/) | movement areas, clear widths and doors after DIN 18040-1 |
+| [`fire-safety`](packages/fire-safety/) | fire ratings of compartment elements, and the doors and openings in them |
+| [`openings-penetrations`](packages/openings-penetrations/) | building services and the openings made for them |
 
-- **Accessibility:** DIN 18040-1 focused movement, encounter, turning, route, and door-clearance requirements.
-- **Fire safety:** compartment boundaries, protected penetrations, fire-door metadata, and escape-route geometry contracts.
-- **Openings and penetrations:** service/opening association, installation clearance, host cuts, clashes, and fire-protection coordination.
-
-The packages contain concrete policy data, not executable code. Geometric checks reference trusted Axioval capability IDs and fail closed when an application cannot provide exact evidence. Rules may also name targetable applicability groups, bind localized requirements to those groups, and reference localized package-contained explanatory images.
+The three rulebooks are examples to start from. Each carries a small model with
+the objects its rules must find, and pins the template library by version and
+digest. None is a statement of what any law requires.
 
 ## Use
 
+Take the archives from a [release](https://github.com/axioval/library/releases):
+
 ```bash
-git clone --recurse-submodules https://github.com/axioval/libary.git
-PATH="$HOME/.local/bin:$PATH" ./scripts/check.sh
-python3 scripts/build_mcs.py
+axioval check --model building.ifc \
+  --ruleset fire-safety-0.2.0.mcs --definitions templates-0.2.0.mcs
+axioval test fire-safety-0.2.0.mcs --definitions templates-0.2.0.mcs
 ```
 
-The project lock resolves `openbim.ifc@0.2.1`; package authors can import a
-release view such as `@ifc/versions/Ifc4.pkl` and lower typed entity references
-through `vendor/schema/schema/adapters/Ifc.pkl`. IFC PSD/QTO occurrences are not
-bundled yet, so property and property-set names remain explicit authored data.
+They need an engine that reads MCS 0.2.0.
 
-The builder writes one deterministic, verified `.mcs` archive per package plus
-`dist/SHA256SUMS`. CI keeps these as short-lived artifacts. A release tag must be
-exactly `v<SemVer>`, and that version must equal every package manifest version.
-The release workflow creates or resumes a draft, uploads the complete asset set,
-attests the listed checksums, and only then publishes the immutable
-[GitHub Release](https://github.com/axioval/libary/releases). Generated archives
-are never committed.
+## Work on them
 
-See each package README for scope, model prerequisites, and standards references.
+```bash
+./scripts/build.sh
+```
+
+This writes the archives to `dist/`, after the engine has compiled every package
+and run its tests. It needs [Pkl](https://pkl-lang.org/) and the engine's program
+`axioval`, on the `PATH` or named by `AXIOVAL`.
+
+`packages/templates/definitions.json` is written from the specification:
+`scripts/templates.py .tools/checks.json VERSION`. After a change to it, its new
+digest goes into `packages/Common.pkl`.
+
+A tag `v<version>` publishes the archives, where the version is that of every
+package.
+
+## Licence
+
+AGPL-3.0-or-later; see [LICENSE](LICENSE).

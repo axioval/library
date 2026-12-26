@@ -1,12 +1,6 @@
 {
-  "$schema": "../../vendor/schema/schema/registry-manifest.schema.json",
-  "manifestVersion": "0.1.0",
-  "kind": "ruleset",
-  "id": "axioval:specification.openings-penetrations",
-  "version": "0.1.1",
-  "schemaVersion": "0.1.0",
-  "entrypoint": "ruleset.pkl",
-  "definitionEntrypoints": ["definitions.pkl"],
-  "description": "Bilingual opening and penetration coordination rules.",
-  "license": "AGPL-3.0-or-later"
+  "$schema": "https://axioval.github.io/mcs/contract/0.2.0/manifest.schema.json",
+  "manifestVersion": "0.2.0",
+  "ruleset": "ruleset.pkl",
+  "definitions": ["definitions.pkl"]
 }

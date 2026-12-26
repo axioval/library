@@ -1,0 +1,38 @@
+/// For every rule one object that is wide enough and one that is not.
+amends "@mcs/Tests.pkl"
+
+id = "accessible"
+name { default = "Spaces and doors on an accessible route" }
+models { new { path = "models/accessible.ifc" } }
+expect {
+  ["turning-maneuvering-1500"] {
+    failed {
+      "0rD4N0vKaS9H5bNxB_R2fV"  // Accessible WC, too narrow
+    }
+  }
+  ["meeting-wheelchair-person-1500"] {
+    failed {
+      "3LV1Cy_C72OnNecuOW6Q1R"  // Encounter place, too narrow
+    }
+  }
+  ["meeting-two-wheelchairs-1800"] {
+    failed {
+      "2pBMYbeWFyYcrJewg9kRoh"  // Passing place, too short
+    }
+  }
+  ["straight-route-1200"] {
+    failed {
+      "3K_4YacHuMJn65RoaqTAp_"  // Straight corridor, too narrow
+    }
+  }
+  ["accessible-door-clear-opening-900"] {
+    failed {
+      "0fVf$Uuug1Vy0crOXoDDFK"  // Accessible door, too narrow
+    }
+  }
+  ["accessible-door-intent"] {
+    failed {
+      "3$CUeLEcS4ZLq3tJZizqbe"  // Door on the accessible route that does not say so
+    }
+  }
+}

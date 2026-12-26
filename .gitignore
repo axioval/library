@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 *.mcs
 /dist/
+
+.tools/

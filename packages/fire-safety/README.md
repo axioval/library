@@ -1,30 +1,26 @@
 # Fire safety / Brandschutz
 
-Bilingual fire-safety templates and concrete coordination rules for compartment boundaries, rated doors, protected penetrations, and escape routes.
+An editable example policy. It is no building code and does not replace a fire
+safety concept.
 
-## Scope
+| Rule | Looks at | Requires |
+| --- | --- | --- |
+| `boundary-has-fire-rating` | walls and slabs with `Compartmentation` | a `FireRating` |
+| `boundary-door-has-fire-rating` | doors in them | a `FireRating` |
+| `boundary-door-rating` | doors in them that state a rating | at least half the minutes of the wall |
+| `boundary-door-self-closing` | doors in them | `SelfClosing` |
+| `smoke-door-self-closing` | doors with `SmokeStop` | `SelfClosing` |
+| `boundary-opening-protected` | openings in them without a door | `ProtectedOpening` |
+| `example-exit-width-900` | doors with `FireExit` | a clear width of 0.90 m |
 
-The package checks model evidence and coordination invariants. It is not a complete building-code ruleset. Building class, occupancy, state building regulations, special-building regulations, and an approved fire-safety concept remain project inputs.
-
-The included 1.20 m × 2.00 m escape-route envelope is an **example project policy** selected by an explicit classification code. Replace it where the applicable regulation or fire-safety concept requires another value.
-
-## Structured provenance
-
-- Every coordination rule cites the document-owned Axioval example
-  `projectPolicy` source. The 1.20 m × 2.00 m envelope is cited at its exact
-  width and height parameters.
-- IFC object, property, and property-set mappings cite the document-owned
-  buildingSMART IFC4 ADD2 TC1 source in `definitions.pkl`.
-- Replace the example policy source and values with the approved project
-  fire-safety concept and applicable requirements before project use.
-
-The citations record provenance only. They do not turn the package into a
-building-code ruleset and do not assert regulatory compliance.
+Ratings are compared by the minutes they state, such as 30 in `T 30` and 90 in
+`REI 90`. The package reads what the model states of compartments. It does not
+check that their walls and slabs close without a gap.
 
 ## Deutsch
 
-Jede Koordinationsregel verweist auf die bearbeitbare beispielhafte
-Projektvorgabe. Die Fluchtwegbreite und -höhe sind ihren Parametern direkt
-zugeordnet. IFC-Zuordnungen verweisen in `definitions.pkl` auf buildingSMART.
-Diese Herkunftsangaben ersetzen weder Brandschutzkonzept noch Rechtsprüfung und
-begründen keine Konformitätsaussage.
+Eine bearbeitbare Beispielvorgabe, keine Bauvorschrift und kein Ersatz für ein
+Brandschutzkonzept. Feuerwiderstandsklassen werden nach ihren Minuten verglichen,
+etwa 30 in `T 30` und 90 in `REI 90`. Das Paket liest, was das Modell über
+Brandabschnitte angibt. Ob ihre Wände und Decken lückenlos schließen, prüft es
+nicht.
