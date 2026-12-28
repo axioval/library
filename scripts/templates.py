@@ -78,7 +78,7 @@ def library(checks: list[dict[str, Any]], version: str) -> dict[str, Any]:
                 "translations": {"de": "Eine Regelvorlage für jede Prüfung der Axioval-Engine."},
             },
             "repository": "https://github.com/axioval/library",
-            "license": "AGPL-3.0-or-later",
+            "license": "Apache-2.0",
             "authors": ["Axioval contributors"],
         },
         "definitions": definitions,

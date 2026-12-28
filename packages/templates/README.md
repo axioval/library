@@ -15,7 +15,11 @@ the library by id, version and digest:
 ```pkl
 new RuleSets.PinnedDefinitions {
   id = "axioval:library.templates"
-  version = "0.2.0"
+  version = "0.2.1"
   digest = "sha256:..."  // printed by `mcs.pyz check`
 }
 ```
+
+Licensed under Apache-2.0. A rule set that uses a template, or copies one, may
+have any licence. / Lizenziert unter Apache-2.0. Ein Regelsatz, der eine Vorlage
+verwendet oder kopiert, darf unter jeder Lizenz stehen.

@@ -8,7 +8,7 @@
         "de": "Axioval-Vorlagenbibliothek"
       }
     },
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": {
       "default": "One rule template for every check of the Axioval engine.",
       "translations": {
@@ -16,7 +16,7 @@
       }
     },
     "repository": "https://github.com/axioval/library",
-    "license": "AGPL-3.0-or-later",
+    "license": "Apache-2.0",
     "authors": [
       "Axioval contributors"
     ]

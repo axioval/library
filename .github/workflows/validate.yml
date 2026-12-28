@@ -29,7 +29,7 @@ jobs:
           source scripts/tools.env
           rustup toolchain install stable --profile minimal
           cargo +stable install --locked --root ~/engine \
-            --git https://github.com/axioval/engine --rev "$ENGINE_REVISION" axioval-cli
+            axioval-cli --version "$ENGINE_VERSION"
       - run: AXIOVAL=~/engine/bin/axioval ./scripts/build.sh
       - name: Upload the archives
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

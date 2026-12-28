@@ -34,7 +34,7 @@ jobs:
           source scripts/tools.env
           rustup toolchain install stable --profile minimal
           cargo +stable install --locked --root ~/engine \
-            --git https://github.com/axioval/engine --rev "$ENGINE_REVISION" axioval-cli
+            axioval-cli --version "$ENGINE_VERSION"
       - name: Build version-bound MCS assets
         run: AXIOVAL=~/engine/bin/axioval ./scripts/build.sh "${GITHUB_REF_NAME#v}"
       - name: Prepare draft and upload assets

@@ -20,11 +20,11 @@ Take the archives from a [release](https://github.com/axioval/library/releases):
 
 ```bash
 axioval check --model building.ifc \
-  --ruleset fire-safety-0.2.0.mcs --definitions templates-0.2.0.mcs
-axioval test fire-safety-0.2.0.mcs --definitions templates-0.2.0.mcs
+  --ruleset fire-safety-0.2.1.mcs --definitions templates-0.2.1.mcs
+axioval test fire-safety-0.2.1.mcs --definitions templates-0.2.1.mcs
 ```
 
-They need an engine that reads MCS 0.2.0.
+They need the engine 0.12.0 or later: `cargo install axioval-cli`.
 
 ## Work on them
 
@@ -45,4 +45,7 @@ package.
 
 ## Licence
 
+The template library in `packages/templates` is licensed under
+[Apache-2.0](packages/templates/LICENSE), like the format, so that any rule set
+can use, copy and change its templates. Everything else is licensed under
 AGPL-3.0-or-later; see [LICENSE](LICENSE).
