@@ -82,10 +82,223 @@
         }
       },
       {
+        "id": "spacing-along-line-2",
+        "definitionId": "axioval:template.spacing-along-line",
+        "name": {
+          "default": "spacing-along-line-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "beam with *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAggregates"
+            ]
+          },
+          "members": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "stirrup *"
+              }
+            }
+          },
+          "most": {
+            "type": "quantity",
+            "value": 0.31,
+            "unit": "m"
+          },
+          "zone": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          },
+          "closer": {
+            "type": "quantity",
+            "value": 0.11,
+            "unit": "m"
+          }
+        }
+      },
+      {
         "id": "grid-and-module-1",
         "definitionId": "axioval:template.grid-and-module",
         "name": {
           "default": "grid-and-module-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "wall along the axis"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "wall across the axis"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "tolerance": {
+            "type": "quantity",
+            "value": 0.01,
+            "unit": "m"
+          },
+          "turn": {
+            "type": "quantity",
+            "value": 1,
+            "unit": "deg"
+          }
+        }
+      },
+      {
+        "id": "direction-of-object-1",
+        "definitionId": "axioval:template.direction-of-object",
+        "name": {
+          "default": "direction-of-object-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "wall to the north"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "wall to the east"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "direction": {
+            "type": "quantity",
+            "value": 0,
+            "unit": "deg"
+          }
+        }
+      },
+      {
+        "id": "direction-of-object-2",
+        "definitionId": "axioval:template.direction-of-object",
+        "name": {
+          "default": "direction-of-object-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "wall to the *"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "wall slightly turned"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "least_turn": {
+            "type": "quantity",
+            "value": 1,
+            "unit": "deg"
+          }
+        }
+      },
+      {
+        "id": "direction-of-object-3",
+        "definitionId": "axioval:template.direction-of-object",
+        "name": {
+          "default": "direction-of-object-3"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "upright cable"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "slanting cable"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "upright": {
+            "type": "boolean",
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "grid-and-module-2",
+        "definitionId": "axioval:template.grid-and-module",
+        "name": {
+          "default": "grid-and-module-2"
         },
         "applicability": {
           "kind": "property",
@@ -479,6 +692,67 @@
             "type": "quantity",
             "value": 0.115,
             "unit": "m"
+          },
+          "width": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "rectangle_side;side=width"
+          }
+        }
+      },
+      {
+        "id": "bearing-length-2",
+        "definitionId": "axioval:template.bearing-length",
+        "name": {
+          "default": "bearing-length-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "lintel *"
+          }
+        },
+        "parameters": {
+          "supports": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "left of *"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "right of *"
+                  }
+                }
+              ]
+            }
+          },
+          "length": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "share": {
+            "type": "number",
+            "value": 0.5
           },
           "width": {
             "type": "propertyReference",

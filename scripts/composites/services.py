@@ -27,6 +27,7 @@ from kit import (
     own,
     path,
     picked,
+    power,
     prop,
     q,
     quantity,
@@ -90,6 +91,8 @@ COMPOSITES = [
             "direction": DIRECTION,
             "length_of": prop("Length of a part", "Länge eines Teils", "The length each part states or measures.", "Die Länge, die jedes Teil angibt oder misst.", optional=True),
             "length": length("Greatest length", "Größte Länge", "Along one route.", "Entlang einer Strecke.", optional=True),
+            "size": prop("Size of the run", "Größe der Leitung", "The size the element states, where the length is a multiple of it.", "Die Größe, die das Element angibt, wo die Länge ein Vielfaches davon ist.", optional=True),
+            "factor": factor("Length by size", "Länge nach Größe", "How many times that size the route may be long, as a dead leg.", "Das Wievielfache dieser Größe die Strecke lang sein darf, wie eine Stichleitung.", optional=True),
             "volume_of": prop("Volume of a part", "Volumen eines Teils", "The volume each part states.", "Das Volumen, das jedes Teil angibt.", optional=True),
             "volume": volume("Greatest volume", "Größtes Volumen", "Along one route.", "Entlang einer Strecke.", optional=True),
             "number_of": prop("Number of a part", "Zahl eines Teils", "The number each part states, such as a loss of pressure.", "Die Zahl, die jedes Teil angibt, etwa ein Druckverlust.", optional=True),
@@ -97,6 +100,7 @@ COMPOSITES = [
             "count": whole("Greatest count", "Größte Anzahl", "How many such parts one route may pass.", "Wie viele solche Teile eine Strecke durchlaufen darf.", optional=True),
         },
         implies(defined(P("length")), m(f"network_length;{ROUTE};value=@length_of").called("length") <= P("length"))
+        & implies(defined(P("factor")), m(f"network_length;{ROUTE};value=@length_of") <= stated("size") * P("factor"))
         & implies(defined(P("volume")), m(f"network_volume;{ROUTE};value=@volume_of").called("volume") <= P("volume"))
         & implies(defined(P("number")), m(f"network_sum;{ROUTE};value=@number_of").called("sum") <= P("number"))
         & implies(defined(P("count")), m(f"network_count;{ROUTE}").called("count") <= P("count")),
@@ -224,10 +228,17 @@ COMPOSITES = [
             "flow": prop("Flow", "Volumenstrom", "The volume in each unit of time it states.", "Das Volumen je Zeiteinheit, das es angibt."),
             "diameter": prop("Inner diameter", "Innendurchmesser", "Of a round one.", "Eines runden.", optional=True),
             "section": prop("Section", "Querschnitt", "The free area of any other.", "Die freie Fläche jedes anderen.", optional=True),
+            "fall": prop("Fall", "Gefälle", "Rise over run, measured such as `fall_in_flow`, or stated.", "Höhe je Länge, gemessen wie `fall_in_flow` oder angegeben.", optional=True),
+            "roughness": factor("Roughness", "Rauheit", "The coefficient of the Manning-Strickler formula, such as 75: a full round pipe takes no more flow than its fall lets through.", "Der Beiwert der Formel nach Manning-Strickler, etwa 75: Ein volles rundes Rohr nimmt nicht mehr auf, als sein Gefälle durchlässt.", optional=True),
             "least": quantity("Least speed", "Kleinste Geschwindigkeit", "Such as to keep it clean.", "Etwa zur Selbstreinigung.", optional=True),
             "most": quantity("Greatest speed", "Größte Geschwindigkeit", "Such as for noise.", "Etwa wegen des Geräuschs.", optional=True),
         },
-        implies(defined(P("least")), stated("flow") / SECTION >= P("least")) & implies(defined(P("most")), (stated("flow") / SECTION).called("speed") <= P("most")),
+        implies(defined(P("least")), stated("flow") / SECTION >= P("least")) & implies(defined(P("most")), (stated("flow") / SECTION).called("speed") <= P("most"))
+        & implies(
+            defined(P("roughness")),
+            (stated("flow") / unit(1, "m3/s")).called("flow")
+            <= (P("roughness") * (SECTION / unit(1, "m2")) * power(stated("diameter") / unit(4, "m"), 0.6666666666666666) * call("sqrt", stated("fall"))).called("what the fall lets through"),
+        ),
     ),
     Composite(
         "network-device-between",
@@ -412,7 +423,7 @@ COMPOSITES = [
 
 SCENE = Scene("services")
 PROPERTIES = {
-    "long": ("quantity", "length"), "size": ("quantity", "length"), "load": ("number", None), "section": ("quantity", "area"),
+    "long": ("quantity", "length"), "fall": ("number", None), "bore": ("quantity", "length"), "size": ("quantity", "length"), "load": ("number", None), "section": ("quantity", "area"),
     "flow": ("quantity", "volumetric_flow_rate"), "filling": ("quantity", "area"),
 }
 s = SCENE
@@ -483,6 +494,11 @@ for name, runs in (("quiet duct", 0.3), ("loud duct", 0.9)):
     s.token("IfcDuctSegment", name)
     s.states(name, section=(AREA, 0.1), flow=("IFCVOLUMETRICFLOWRATEMEASURE", runs))
 
+# Pipes of 0.1 m that fall by 1 % and carry 3 l/s and 9 l/s.
+for name, runs in (("half-full drain", 0.003), ("overloaded drain", 0.009)):
+    s.token("IfcPipeSegment", name)
+    s.states(name, bore=(LENGTH, 0.1), fall=0.01, flow=("IFCVOLUMETRICFLOWRATEMEASURE", runs))
+
 # Pipes through walls: with a large opening, with a tight one, and without.
 for name, x, hole in (("pipe in a large opening", 0, 0.2), ("pipe in a tight opening", 5, 0.12), ("pipe without an opening", 10, 0.0)):
     s.put("IfcWall", f"wall passed by {name}", s.box((x, x + 3), (90, 90.3), (0, 3)))
@@ -523,6 +539,8 @@ CASES = [
     Case("device-at-high-point", ["vented top", "stuck top", "vented pipe 1"], {"devices": names("vent"), "reach": q(0.5, "m")}, fails=["stuck top"]),
     Case("fall-limit", ["near pipe 1", "far pipe 1"], {"size": reads("size"), "falls": rows({"size": q(0.1, "m"), "fall": 0.015}, {"fall": 0.01})}, fails=["far pipe 1"]),
     Case("flow-in-section", ["quiet duct", "loud duct"], {"flow": reads("flow"), "section": reads("section"), "most": q(5, "m/s")}, fails=["loud duct"]),
+    Case("flow-in-section", ["half-full drain", "overloaded drain"], {"flow": reads("flow"), "diameter": reads("bore"), "fall": reads("fall"), "roughness": N(75.0)}, fails=["overloaded drain"]),
+    Case("network-limit", ["near pipe 1", "far pipe 1"], {"ends": TAPS, "elements": PIPES, "length_of": reads("long"), "size": reads("size"), "factor": N(200.0)}, fails=["far pipe 1"]),
     Case("network-device-between", HEATERS, {"ends": TAPS, "elements": names("* valve"), "least": I(1)}, fails=["near heater"]),
     Case("network-reaches", HEATERS, {"targets": names("far tap")}, fails=["near heater"]),
     Case("network-reaches", HEATERS, {"targets": TAPS, "forbidden": names("* valve")}, fails=["far heater"]),

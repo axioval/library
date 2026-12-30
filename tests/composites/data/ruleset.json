@@ -85,6 +85,29 @@
           }
         },
         "parameters": {
+          "view": {
+            "type": "string",
+            "value": "ReferenceView"
+          }
+        }
+      },
+      {
+        "id": "file-facts-4",
+        "definitionId": "axioval:template.file-facts",
+        "name": {
+          "default": "file-facts-4"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "any object"
+          }
+        },
+        "parameters": {
           "system": {
             "type": "string",
             "value": "EPSG:25832"
@@ -154,6 +177,43 @@
           "least": {
             "type": "integer",
             "value": 800
+          }
+        }
+      },
+      {
+        "id": "date-interval-3",
+        "definitionId": "axioval:template.date-interval",
+        "name": {
+          "default": "date-interval-3"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "extinguisher *"
+          }
+        },
+        "parameters": {
+          "first": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.last"
+          },
+          "second": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.next"
+          },
+          "earliest": {
+            "type": "date",
+            "value": "2024-01-01"
+          },
+          "latest": {
+            "type": "date",
+            "value": "2026-12-31"
           }
         }
       },

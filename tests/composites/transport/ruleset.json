@@ -157,6 +157,312 @@
         }
       },
       {
+        "id": "alignment-value-limit-2",
+        "definitionId": "axioval:template.alignment-value-limit",
+        "name": {
+          "default": "alignment-value-limit-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "canted road"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "gentle line"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "limits": {
+            "type": "table",
+            "value": [
+              {
+                "cant_rate": {
+                  "type": "number",
+                  "value": 0.001
+                },
+                "straight_most": {
+                  "type": "quantity",
+                  "value": 80,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "alignment-value-limit-3",
+        "definitionId": "axioval:template.alignment-value-limit",
+        "name": {
+          "default": "alignment-value-limit-3"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "canted road"
+          }
+        },
+        "parameters": {
+          "limits": {
+            "type": "table",
+            "value": [
+              {
+                "cant_rate": {
+                  "type": "number",
+                  "value": 0.002
+                },
+                "straight_least": {
+                  "type": "quantity",
+                  "value": 40,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "combined-alignment-3",
+        "definitionId": "axioval:template.combined-alignment",
+        "name": {
+          "default": "combined-alignment-3"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "hidden bend"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "open bend"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "speed": {
+            "type": "quantity",
+            "value": 20,
+            "unit": "m/s"
+          },
+          "deficiency": {
+            "type": "number",
+            "value": 0.2
+          },
+          "hidden": {
+            "type": "boolean",
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "place-along-alignment-1",
+        "definitionId": "axioval:template.place-along-alignment",
+        "name": {
+          "default": "place-along-alignment-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "points *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToProduct:backward"
+            ]
+          },
+          "radius": {
+            "type": "quantity",
+            "value": 400,
+            "unit": "m"
+          },
+          "constant": {
+            "type": "boolean",
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "place-along-alignment-2",
+        "definitionId": "axioval:template.place-along-alignment",
+        "name": {
+          "default": "place-along-alignment-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "points *"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "joint at *"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToProduct:backward"
+            ]
+          },
+          "least": {
+            "type": "number",
+            "value": 0.005
+          }
+        }
+      },
+      {
+        "id": "alignment-element-sequence-1",
+        "definitionId": "axioval:template.alignment-element-sequence",
+        "name": {
+          "default": "alignment-element-sequence-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "even bends"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "uneven bends"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "jump": {
+            "type": "number",
+            "value": 0.1
+          },
+          "ratio": {
+            "type": "number",
+            "value": 1.5
+          }
+        }
+      },
+      {
+        "id": "offset-from-alignment-1",
+        "definitionId": "axioval:template.offset-from-alignment",
+        "name": {
+          "default": "offset-from-alignment-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "signal *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToProduct:backward"
+            ]
+          },
+          "bends": {
+            "type": "table",
+            "value": [
+              {
+                "radius": {
+                  "type": "quantity",
+                  "value": 250,
+                  "unit": "m"
+                },
+                "distance": {
+                  "type": "quantity",
+                  "value": 2.8,
+                  "unit": "m"
+                }
+              },
+              {
+                "radius": {
+                  "type": "quantity",
+                  "value": 1000,
+                  "unit": "m"
+                },
+                "distance": {
+                  "type": "quantity",
+                  "value": 2.5,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
         "id": "interval-along-alignment-1",
         "definitionId": "axioval:template.interval-along-alignment",
         "name": {
@@ -295,6 +601,43 @@
           "thickness": {
             "type": "quantity",
             "value": 0.15,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "width-along-alignment-2",
+        "definitionId": "axioval:template.width-along-alignment",
+        "name": {
+          "default": "width-along-alignment-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "full lane"
+          }
+        },
+        "parameters": {
+          "line": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "street"
+              }
+            }
+          },
+          "low": {
+            "type": "quantity",
+            "value": -0.1,
             "unit": "m"
           }
         }
@@ -449,10 +792,10 @@
         }
       },
       {
-        "id": "offset-from-alignment-1",
+        "id": "offset-from-alignment-2",
         "definitionId": "axioval:template.offset-from-alignment",
         "name": {
-          "default": "offset-from-alignment-1"
+          "default": "offset-from-alignment-2"
         },
         "applicability": {
           "kind": "property",
@@ -680,10 +1023,10 @@
         }
       },
       {
-        "id": "alignment-element-sequence-1",
+        "id": "alignment-element-sequence-2",
         "definitionId": "axioval:template.alignment-element-sequence",
         "name": {
-          "default": "alignment-element-sequence-1"
+          "default": "alignment-element-sequence-2"
         },
         "applicability": {
           "kind": "anyOf",

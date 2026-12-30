@@ -44,6 +44,41 @@
       ],
       "unitDimension": "length"
     },
+    "axioval:test.fall": {
+      "id": "axioval:test.fall",
+      "name": {
+        "default": "fall"
+      },
+      "valueKind": "number",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "fall"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "fall"
+        }
+      ]
+    },
+    "axioval:test.bore": {
+      "id": "axioval:test.bore",
+      "name": {
+        "default": "bore"
+      },
+      "valueKind": "quantity",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "bore"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "bore"
+        }
+      ],
+      "unitDimension": "length"
+    },
     "axioval:test.size": {
       "id": "axioval:test.size",
       "name": {

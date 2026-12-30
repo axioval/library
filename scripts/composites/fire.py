@@ -15,6 +15,7 @@ from kit import (
     defined,
     f,
     factor,
+    flag,
     how_many,
     implies,
     length,
@@ -56,7 +57,7 @@ def rated(property_, least: str = "minutes"):
 
 
 #: Where the class, the height and the value asked for meet in the table.
-ROW = {"class": coalesce(stated("class"), ""), "up_to": stated("height")}
+ROW = {"class": coalesce(stated("class"), ""), "up_to": coalesce(stated("height"), unit(0, "m"))}
 STEP = {"up_to": "upTo"}
 FAR = unit(1_000_000, "m")
 LAYER = coalesce(f("layer_category"), f("layer_name"), f("material"), "")
@@ -117,11 +118,13 @@ COMPOSITES = [
         {
             "hosts": objects("Parts", "Bauteile", "The walls and slabs it passes.", "Die Wände und Decken, die es durchquert."),
             "inside": length("Length inside", "Länge im Bauteil", "The least length within the part.", "Die kleinste Länge im Bauteil.", optional=True),
+            "needed": flag("Has to lie in one", "Muss in einem liegen", "Whether it has to lie in one of the parts at all, as a pile in the ground that bears it.", "Ob es überhaupt in einem der Bauteile liegen muss, wie ein Pfahl im tragenden Boden.", default={"type": "boolean", "value": False}),
             "beside": length("Length on either side", "Länge auf beiden Seiten", "How far the run goes on beyond the part.", "Wie weit die Leitung über das Bauteil hinausreicht.", optional=True),
             "property": prop("Property", "Merkmal", "The quality the run states, such as its insulation.", "Die Eigenschaft, die die Leitung angibt, etwa ihre Dämmung.", optional=True),
             "value": words("Value", "Wert", "What it has to state.", "Was sie angeben muss.", optional=True),
         },
         implies(defined(P("inside")), over("none", "embedded_stretches;in=@hosts", f("inside") & (f("length") < P("inside")))).called("long enough inside")
+        & (~P("needed") | over("any", "embedded_stretches;in=@hosts", f("inside"))).called("inside one of them")
         & implies(defined(P("beside")), over("none", "embedded_stretches;in=@hosts", f("inside") & ((f("before") < P("beside")) | (f("after") < P("beside"))))).called("long enough on either side")
         & implies(defined(P("value")), over("none", "embedded_stretches;in=@hosts", f("inside")) | has(stated("property"))).called("of the quality asked for"),
     ),
@@ -149,7 +152,7 @@ COMPOSITES = [
         ),
         {
             "class": prop("Building class", "Gebäudeklasse", "The class, stated on the part or derived for it.", "Die Klasse, am Bauteil angegeben oder dafür abgeleitet.", optional=True),
-            "height": prop("Height", "Höhe", "The height of the storey, measured or stated.", "Die Höhe des Geschosses, gemessen oder angegeben."),
+            "height": prop("Height", "Höhe", "The height of the storey, measured or stated.", "Die Höhe des Geschosses, gemessen oder angegeben.", optional=True),
             "property": RATING,
             "requirements": table(
                 "Requirements",
@@ -196,12 +199,13 @@ COMPOSITES = [
             "way": steps("Path", "Weg", "The relationship steps from the checked object to them; all of them without it.", "Die Beziehungsschritte vom geprüften Objekt dorthin; ohne Angabe alle.", optional=True),
             "length": length("Greatest length", "Größte Länge", "The longer side.", "Die längere Seite.", optional=True),
             "width": length("Greatest width", "Größte Breite", "The shorter side.", "Die kürzere Seite.", optional=True),
+            "height": length("Greatest height", "Größte Höhe", "From the lowest to the highest point.", "Vom tiefsten bis zum höchsten Punkt.", optional=True),
             "area": area("Greatest area", "Größte Fläche", "The area within the outline.", "Die Fläche innerhalb des Umrisses.", optional=True),
         },
         over(
             "all",
             "joined_outline;of=@of;path=@way",
-            coalesce(f("length") <= P("length"), True) & coalesce(f("width") <= P("width"), True) & coalesce(f("outer_area") <= P("area"), True),
+            coalesce(f("length") <= P("length"), True) & coalesce(f("width") <= P("width"), True) & coalesce(f("height") <= P("height"), True) & coalesce(f("outer_area") <= P("area"), True),
         ),
     ),
     Composite(
@@ -474,6 +478,8 @@ CASES = [
     ),
     Case("run-length-in-and-beside-host", ["pipe *"], {"hosts": HOSTS, "inside": q(0.2, "m")}, fails=["pipe through a thin wall"]),
     Case("run-length-in-and-beside-host", ["pipe *"], {"hosts": HOSTS, "beside": q(1.0, "m"), "property": reads("lining"), "value": T("wool")}, fails=["pipe ending at the wall"]),
+    Case("run-length-in-and-beside-host", ["pipe *"], {"hosts": names("wall of pipe through *"), "needed": {"type": "boolean", "value": True}}, fails=["pipe ending at the wall"]),
+    Case("extent-of-group", ["short row", "long row"], {"of": names("house *"), "way": path("IfcRelAssignsToGroup"), "height": q(6, "m")}, fails=["short row", "long row"]),
     Case("joint-width", ["leaf *"], {"others": names("frame *"), "least": q(0.005, "m"), "most": q(0.02, "m"), "reach": q(0.1, "m")}, fails=["leaf with a wide joint"]),
     Case(
         "requirement-by-building-class",

@@ -1,11 +1,14 @@
 """Composites for roads and railways along a line (axioval/library#17)."""
 
+import math
+
 from kit import (
     NOTHING,
     Case,
     Composite,
     P,
     Scene,
+    along,
     angle,
     before,
     call,
@@ -33,6 +36,7 @@ from kit import (
     steps,
     table,
     unit,
+    when,
     words,
 )
 
@@ -42,14 +46,23 @@ FROM = length("From", "Von", "The station it begins at; the start of the line wi
 TO = length("To", "Bis", "The station it ends at; the end of the line without it.", "Die Station, an der es endet; ohne Angabe das Ende der Achse.", optional=True)
 #: The line an object belongs to.
 ITS_LINE = "alignment=IfcAlignment;path=@way"
+PIECES_ALL = "alignment_pieces"
 PIECES = "alignment_pieces;from=@from;to=@to;step=@step"
 #: What the speed asks of the cant: v^2 / (g r), over the gauge.
 NEEDED = P("speed") / unit(1, "m/s") * (P("speed") / unit(1, "m/s")) * call("abs", f("curvature")) / 9.81
 CANT = coalesce(f("cant_ratio"), 0.0)
 STATION = m("station;" + ITS_LINE)
+#: The curvature of the line where the object stands, per metre.
+BENT = call("abs", m("alignment_curvature;" + ITS_LINE))
 LIMIT = {"class": coalesce(stated("class"), "")}
 ELEMENTS = "alignment_elements;layout=horizontal"
 SHARPEST = call("max", call("abs", f("start_curvature")), call("abs", f("end_curvature")))
+
+
+def apart(one, other):
+    """Whether two bends have radii too far from one another; never where either is straight."""
+    first, second = call("abs", one), call("abs", other)
+    return coalesce((call("min", first, second) > 0.0) & (call("max", first, second) > call("min", first, second) * P("ratio")), False)
 
 
 def limit(column: str):
@@ -81,11 +94,53 @@ COMPOSITES = [
             "excess": factor("Greatest excess", "Größter Überschuss", "By how much the cant may be more than needed.", "Um wie viel die Querneigung größer als nötig sein darf.", optional=True),
             "most": factor("Greatest slope", "Größte Schrägneigung", "Of gradient and cant together.", "Aus Längs- und Querneigung zusammen.", optional=True),
             "least": factor("Least slope", "Kleinste Schrägneigung", "The same, so that water runs off.", "Ebenso, damit Wasser abläuft.", optional=True),
+            "hidden": flag("Bends behind crests", "Bögen hinter Kuppen", "Whether a bend may begin on a crest, where it is not seen.", "Ob ein Bogen auf einer Kuppe beginnen darf, wo man ihn nicht sieht.", default={"type": "boolean", "value": True}),
         },
         over("none", PIECES, NEEDED - CANT > P("deficiency")).called("enough cant for the speed")
         & implies(defined(P("excess")), over("none", PIECES, CANT - NEEDED > P("excess"))).called("no more cant than needed")
         & implies(defined(P("most")), over("none", PIECES, f("gradient") * f("gradient") + CANT * CANT > P("most") * P("most"))).called("not too steep")
-        & implies(defined(P("least")), over("none", PIECES, f("gradient") * f("gradient") + CANT * CANT < P("least") * P("least"))).called("steep enough to drain"),
+        & implies(defined(P("least")), over("none", PIECES, f("gradient") * f("gradient") + CANT * CANT < P("least") * P("least"))).called("steep enough to drain")
+        & (
+            P("hidden")
+            | pairs(
+                "none",
+                PIECES,
+                f("index"),
+                before(f("curvature")).eq(0.0) & (f("curvature_end").ne(0.0)) & (before(f("vertical_curvature_end")) < 0.0) & (f("vertical_curvature_start") < 0.0),
+            )
+        ).called("no bend hidden by a crest"),
+    ),
+    Composite(
+        "place-along-alignment",
+        ("Place on a line", "Lage auf einer Achse"),
+        (
+            "An object such as a set of points, a joint or a stop lies where its line is straight, level or steep enough, and not in a transition where asked.",
+            "Ein Objekt wie eine Weiche, eine Fuge oder eine Haltestelle liegt, wo seine Achse gerade, eben oder steil genug ist, und, wo verlangt, nicht in einem Übergangsbogen.",
+        ),
+        {
+            "way": TO_LINE,
+            "radius": length("Least radius", "Kleinster Radius", "Of the bend it lies in; none on a straight.", "Des Bogens, in dem es liegt; auf einer Geraden keiner.", optional=True),
+            "least": factor("Least gradient", "Kleinste Längsneigung", "Rise over run, up or down, such as for a joint off the lowest point.", "Höhe je Länge, auf- oder abwärts, etwa für eine Fuge abseits des Tiefpunkts.", optional=True),
+            "most": factor("Greatest gradient", "Größte Längsneigung", "Rise over run, up or down.", "Höhe je Länge, auf- oder abwärts.", optional=True),
+            "constant": flag("Constant curvature", "Gleichbleibende Krümmung", "Whether it must lie off transitions and vertical curves over all of its length.", "Ob es auf ganzer Länge außerhalb von Übergangsbögen und Ausrundungen liegen muss.", default={"type": "boolean", "value": False}),
+        },
+        coalesce(BENT * (P("radius") / unit(1, "m")) <= 1.0, True).called("in a wide enough bend")
+        & implies(defined(P("least")), call("abs", m("alignment_gradient;" + ITS_LINE)) >= P("least")).called("steep enough")
+        & implies(defined(P("most")), call("abs", m("alignment_gradient;" + ITS_LINE)) <= P("most")).called("level enough")
+        & (
+            ~P("constant")
+            | over(
+                "none",
+                along("@way"),
+                over(
+                    "any",
+                    PIECES_ALL,
+                    (f("curvature_start").ne(f("curvature_end")) | f("vertical_curvature").ne(0.0))
+                    & (f("from") < m("body_station;" + ITS_LINE + ";end=high", of_subject=True))
+                    & (f("to") > m("body_station;" + ITS_LINE + ";end=low", of_subject=True)),
+                ),
+            )
+        ).called("off transitions"),
     ),
     Composite(
         "alignment-value-limit",
@@ -104,13 +159,22 @@ COMPOSITES = [
                 ("crest", "number", False, "Least crest radius in metres", "Kleinster Kuppenhalbmesser in Metern"),
                 ("sag", "number", False, "Least sag radius in metres", "Kleinster Wannenhalbmesser in Metern"),
                 ("cant", "quantity", False, "Greatest cant", "Größte Überhöhung"),
+                ("cant_rate", "number", False, "Greatest change of cant, metre by metre", "Größte Änderung der Überhöhung, je Meter"),
+                ("straight_least", "quantity", False, "Shortest straight", "Kürzeste Gerade"),
+                ("straight_most", "quantity", False, "Longest straight", "Längste Gerade"),
             ),
         },
         coalesce(call("max", extreme("max", "curvature"), extreme("min", "curvature") * -1.0) * limit("radius") <= 1.0, True).called("bends wide enough")
         & coalesce(call("max", extreme("max", "gradient"), extreme("min", "gradient") * -1.0) <= limit("gradient"), True).called("gradients flat enough")
         & coalesce(extreme("min", "vertical_curvature") * -1.0 * limit("crest") <= 1.0, True).called("crests round enough")
         & coalesce(extreme("max", "vertical_curvature") * limit("sag") <= 1.0, True).called("sags round enough")
-        & coalesce(extreme("max", "cant") <= limit("cant"), True).called("cant low enough"),
+        & coalesce(extreme("max", "cant") <= limit("cant"), True).called("cant low enough")
+        & coalesce(call("max", m("max_along;of=cant;rate=true"), m("min_along;of=cant;rate=true") * -1.0) <= limit("cant_rate"), True).called("cant changing slowly enough")
+        & over(
+            "none",
+            ELEMENTS,
+            f("kind").eq("straight") & (coalesce(f("length") < limit("straight_least"), False) | coalesce(f("length") > limit("straight_most"), False)),
+        ).called("straights of a good length"),
     ),
     Composite(
         "interval-along-alignment",
@@ -146,11 +210,13 @@ COMPOSITES = [
             "least": length("Least width", "Kleinste Breite", "In every section.", "In jedem Schnitt.", optional=True),
             "most": length("Greatest width", "Größte Breite", "In every section.", "In jedem Schnitt.", optional=True),
             "thickness": length("Least thickness", "Kleinste Dicke", "From the underside to the top.", "Von der Unterseite bis zur Oberseite.", optional=True),
+            "low": length("Lowest above the line", "Tiefste Lage über der Achse", "How low its underside may lie, as of a contact wire.", "Wie tief seine Unterseite liegen darf, etwa eines Fahrdrahts.", optional=True),
+            "high": length("Highest above the line", "Höchste Lage über der Achse", "How high its underside may lie.", "Wie hoch seine Unterseite liegen darf.", optional=True),
         },
         over(
             "all",
             "sections_along;alignment=@line;from=@from;to=@to",
-            coalesce(f("least_width") >= P("least"), True) & coalesce(f("greatest_width") <= P("most"), True) & coalesce(f("least_height") >= P("thickness"), True),
+            coalesce(f("least_width") >= P("least"), True) & coalesce(f("greatest_width") <= P("most"), True) & coalesce(f("least_height") >= P("thickness"), True) & coalesce(f("least_underside") >= P("low"), True) & coalesce(f("greatest_underside") <= P("high"), True),
         ),
     ),
     Composite(
@@ -198,11 +264,13 @@ COMPOSITES = [
             "way": TO_LINE,
             "least": length("Side distance at least", "Seitenabstand mindestens", "To either side.", "Zu jeder Seite.", optional=True),
             "most": length("Side distance at most", "Seitenabstand höchstens", "To either side.", "Zu jeder Seite.", optional=True),
+            "bends": table("By radius", "Nach Radius", "The least side distance in bends up to each radius; the wider the bend, the less is needed.", "Der kleinste Seitenabstand in Bögen bis zu jedem Radius; je weiter der Bogen, desto weniger ist nötig.", ("radius", "quantity", True, "Radius up to", "Radius bis"), ("distance", "quantity", True, "Least side distance", "Kleinster Seitenabstand"), optional=True),
             "low": length("Height at least", "Höhe mindestens", "Above the gradient line.", "Über der Gradiente.", optional=True),
             "high": length("Height at most", "Höhe höchstens", "Above the gradient line.", "Über der Gradiente.", optional=True),
         },
         implies(defined(P("least")), call("abs", m("offset;" + ITS_LINE)) >= P("least")).called("far enough")
         & implies(defined(P("most")), call("abs", m("offset;" + ITS_LINE)) <= P("most")).called("near enough")
+        & coalesce(call("abs", m("offset;" + ITS_LINE)) >= lookup("bends", "distance", {"radius": "upTo"}, radius=when(BENT > 1e-9, unit(1, "m") / BENT, None)), True).called("far enough for the bend")
         & implies(defined(P("low")), m("height_above_gradient;" + ITS_LINE) >= P("low")).called("high enough")
         & implies(defined(P("high")), m("height_above_gradient;" + ITS_LINE) <= P("high")).called("low enough"),
     ),
@@ -271,10 +339,14 @@ COMPOSITES = [
         ),
         {
             "jump": factor("Greatest jump", "Größter Sprung", "Of the curvature, per metre: 0.001 from a straight to a radius of 1000 m.", "Der Krümmung, je Meter: 0,001 von einer Geraden zu einem Radius von 1000 m."),
+            "ratio": factor("Greatest ratio of radii", "Größtes Verhältnis der Radien", "Of two bends that touch or that one transition joins.", "Zweier Bögen, die sich berühren oder die ein Übergangsbogen verbindet.", optional=True),
             "least": factor("Least parameter", "Kleinster Parameter", "Of a clothoid, as a share of the radius, such as 0.333.", "Einer Klothoide, als Anteil des Radius, etwa 0,333.", optional=True),
             "most": factor("Greatest parameter", "Größter Parameter", "The same.", "Ebenso.", optional=True),
         },
         pairs("none", ELEMENTS, f("index"), call("abs", f("start_curvature") - before(f("end_curvature"))) > P("jump") + 1e-9).called("no jump")
+        & (
+            pairs("none", ELEMENTS, f("index"), apart(f("start_curvature"), before(f("end_curvature")))) & over("none", ELEMENTS, apart(f("start_curvature"), f("end_curvature")))
+        ).called("radii that suit each other")
         & implies(defined(P("least")), over("none", ELEMENTS, coalesce(f("clothoid_parameter") / unit(1, "m") * SHARPEST < P("least"), False))).called("transitions long enough")
         & implies(defined(P("most")), over("none", ELEMENTS, coalesce(f("clothoid_parameter") / unit(1, "m") * SHARPEST > P("most"), False))).called("transitions short enough"),
     ),
@@ -359,6 +431,23 @@ s.alignment("level road", (0, 1900, 0), [(300.0, 0.0, 0.0)])
 for name, y in (("track one", 2000), ("track two", 2004), ("track three", 2007)):
     s.alignment(name, (0, y, 0), [(100.0, 0.0, 0.0)])
 
+# Points in a straight, in a transition, and a joint at the lowest point of a sag.
+s.alignment("sagging line", (0, 2200, 0), [(60.0, 0.0, 0.0), (40.0, 0.0, 1 / 300), (100.0, 1 / 300, 1 / 300)], [(30.0, -0.02, -0.02), (20.0, -0.02, 0.02), (150.0, 0.02, 0.02)])
+for name, x, long in (("points in the straight", 5.0, 15.0), ("points in the transition", 55.0, 15.0), ("joint at the lowest point", 40.0, 0.1)):
+    s.put("IfcRail", name, s.box((0, long), (-0.7, 0.7), (0, 0.2)), place=s.placed(x, 2200, 0))
+    belongs("sagging line", name)
+# A bend that begins behind a crest.
+s.alignment("hidden bend", (0, 2400, 0), [(100.0, 0.0, 0.0), (100.0, 1 / 500, 1 / 500)], [(80.0, 0.02, 0.02), (40.0, 0.02, -0.02), (80.0, -0.02, -0.02)])
+s.alignment("open bend", (0, 2600, 0), [(100.0, 0.0, 0.0), (100.0, 1 / 500, 1 / 500)], [(120.0, 0.02, 0.02), (40.0, 0.02, -0.02), (40.0, -0.02, -0.02)])
+# Bends of 500 m and 400 m that follow one another, and of 500 m and 100 m.
+s.alignment("even bends", (0, 2800, 0), [(50.0, 1 / 500, 1 / 500), (50.0, 1 / 400, 1 / 400)])
+s.alignment("uneven bends", (0, 3000, 0), [(50.0, 1 / 500, 1 / 500), (50.0, 1 / 100, 1 / 100)])
+# Signals beside a bend of 200 m, 2 m and 3 m from the line at its middle.
+s.alignment("siding", (0, 3200, 0), [(100.0, 1 / 200, 1 / 200)])
+for name, radius in (("signal in the clear", 203.0), ("signal too near", 202.0)):
+    s.put("IfcSignal", name, s.box((-0.1, 0.1), (-0.1, 0.1), (0, 3)), place=s.placed(round(radius * math.sin(0.25), 6), round(3200 + 200 - radius * math.cos(0.25), 6), 0))
+    belongs("siding", name)
+
 SQUARE = {"lines": names("main road")}
 FIELD = SQUARE | {"bodies": names("hoarding"), "back": q(20, "m"), "reach": q(40, "m"), "low": q(0.8, "m"), "high": q(2.5, "m")}
 PROFILE = {"bodies": names("sign post"), "profile": T("-2:0,2:0,2:4.5,-2:4.5"), "from": q(0, "m"), "to": q(200, "m")}
@@ -366,9 +455,17 @@ CASES = [
     Case("combined-alignment", ["canted road", "flat road"], {"speed": q(25, "m/s"), "deficiency": N(0.08)}, fails=["flat road"]),
     Case("combined-alignment", ["canted road"], {"speed": q(25, "m/s"), "deficiency": N(0.2), "most": N(0.05)}, fails=["canted road"]),
     Case("alignment-value-limit", ["gentle line", "tight line", "bumpy line"], {"limits": rows({"radius": 400.0, "gradient": 0.035, "crest": 1000.0})}, fails=["tight line", "bumpy line"]),
+    Case("alignment-value-limit", ["canted road", "gentle line"], {"limits": rows({"cant_rate": 0.001, "straight_most": q(80, "m")})}, fails=["canted road", "gentle line"]),
+    Case("alignment-value-limit", ["canted road"], {"limits": rows({"cant_rate": 0.002, "straight_least": q(40, "m")})}),
+    Case("combined-alignment", ["hidden bend", "open bend"], {"speed": q(20, "m/s"), "deficiency": N(0.2), "hidden": {"type": "boolean", "value": False}}, fails=["hidden bend"]),
+    Case("place-along-alignment", ["points *"], {"way": ALONG, "radius": q(400, "m"), "constant": {"type": "boolean", "value": True}}, fails=["points in the transition"]),
+    Case("place-along-alignment", ["points *", "joint at *"], {"way": ALONG, "least": N(0.005)}, fails=["joint at the lowest point"]),
+    Case("alignment-element-sequence", ["even bends", "uneven bends"], {"jump": N(0.1), "ratio": N(1.5)}, fails=["uneven bends"]),
+    Case("offset-from-alignment", ["signal *"], {"way": ALONG, "bends": rows({"radius": q(250, "m"), "distance": q(2.8, "m")}, {"radius": q(1000, "m"), "distance": q(2.5, "m")})}, fails=["signal too near"]),
     Case("interval-along-alignment", ["tunnel with exits"], {"objects": names("exit * of tunnel with exits"), "way": ALONG, "most": q(60, "m")}),
     Case("interval-along-alignment", ["tunnel with a gap"], {"objects": names("exit * of tunnel with a gap"), "way": ALONG, "most": q(60, "m")}, fails=["tunnel with a gap"]),
     Case("width-along-alignment", ["full lane", "narrowed lane"], {"line": names("street"), "least": q(3.4, "m"), "thickness": q(0.15, "m")}, fails=["narrowed lane"]),
+    Case("width-along-alignment", ["full lane"], {"line": names("street"), "low": q(-0.1, "m")}, fails=["full lane"]),
     Case("clearance-gauge", ["street", "free street"], PROFILE, fails=["street"]),
     Case("length-along-alignment", ["works", "truck *"], {"way": ALONG, "length": q(20, "m")}, fails=["truck far ahead", "truck close ahead"]),
     Case("length-along-alignment", ["truck *"], {"way": ALONG, "others": names("works"), "ahead": q(50, "m")}, fails=["truck close ahead"]),

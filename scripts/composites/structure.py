@@ -6,17 +6,21 @@ from kit import (
     P,
     Scene,
     along,
+    angle,
     before,
+    between_axes,
     call,
     chosen,
     coalesce,
     defined,
     f,
     factor,
+    flag,
     implies,
     length,
     lookup,
     m,
+    member,
     names,
     objects,
     over,
@@ -63,6 +67,10 @@ def offset(axis: str):
 
 
 SCAN = "direction=@direction;side=@side;reach=@reach;spacing=@spacing;coverage=@coverage"
+#: How far the longer side turns from the direction asked for, and from the nearer axis of the plan.
+TURNED = between_axes(m("bearing;axis=long"), P("direction"))
+OFF_AXES = call("min", between_axes(m("bearing;axis=long"), unit(0, "deg")), between_axes(m("bearing;axis=long"), unit(90, "deg")))
+STEEP = call("abs", f("slope"))
 MASS = m("volume") * P("density")
 
 COMPOSITES = [
@@ -82,11 +90,14 @@ COMPOSITES = [
             "least": length("At least", "Mindestens", "The least spacing.", "Der kleinste Abstand.", optional=True),
             "most": length("At most", "Höchstens", "The greatest spacing.", "Der größte Abstand.", optional=True),
             "end": length("At the ends", "An den Enden", "The greatest distance of the first and last from an end.", "Der größte Abstand des ersten und letzten von einem Ende.", optional=True),
+            "zone": length("Closer near the ends", "Enger nah an den Enden", "How far from the beginning and the end members stand closer, as stirrups by a support.", "Wie weit von Anfang und Ende Teile enger stehen, wie Bügel am Auflager.", optional=True),
+            "closer": length("Closer spacing", "Engerer Abstand", "The greatest spacing there.", "Der größte Abstand dort.", optional=True),
         },
         over(
             "all",
             SPACING,
-            coalesce(f("gap") >= P("least"), True) & coalesce(f("gap") <= P("most"), True) & coalesce(f("start_gap") <= P("end"), True) & coalesce(f("end_gap") <= P("end"), True),
+            coalesce(f("gap") >= P("least"), True) & coalesce(f("gap") <= P("most"), True) & coalesce(f("start_gap") <= P("end"), True) & coalesce(f("end_gap") <= P("end"), True)
+            & coalesce(~((f("station") <= P("zone")) | (f("station") - f("gap") >= m("rectangle_side;side=length") - P("zone"))) | (f("gap") <= P("closer")), True),
         ),
     ),
     Composite(
@@ -99,12 +110,14 @@ COMPOSITES = [
         {
             "to": words("On", "Auf", "`axis` or `crossing`.", "`axis` (Achse) oder `crossing` (Kreuzungspunkt).", default=word("axis")),
             "tolerance": TOLERANCE,
+            "turn": angle("Greatest turn", "Größte Verdrehung", "How far its longer side may turn from an axis it stands on.", "Wie weit seine längere Seite von einer Achse abweichen darf, auf der es steht.", optional=True),
             "size": prop("Size", "Größe", "The size that follows the module.", "Die Größe, die dem Modul folgt.", optional=True),
             "module": length("Module", "Modul", "The size is a multiple of it.", "Die Größe ist ein Vielfaches davon.", optional=True),
             "below": objects("Below", "Darunter", "The members it stands over.", "Die Bauteile, über denen es steht.", optional=True),
             "share": factor("Share over them", "Anteil darüber", "The least share of its plan over one of them.", "Der kleinste Anteil seines Grundrisses über einem davon.", default={"type": "number", "value": 0.95}),
         },
         (m("grid_distance;to=@to") <= P("tolerance")).called("on the grid")
+        & implies(defined(P("turn")), over("any", "grid_axes", (f("offset") <= P("tolerance")) & (f("offset") >= P("tolerance") * -1.0) & (f("angle") <= P("turn")))).called("along an axis")
         & coalesce(call("abs", stated("size") - call("round", stated("size"), step=P("module").node)) <= P("tolerance"), True).called("a multiple of the module")
         & coalesce(m("plan_overlap;with=@below") >= m("area") * P("share"), True).called("over one below"),
     ),
@@ -186,10 +199,11 @@ COMPOSITES = [
             "supports": SUPPORTS,
             "joint": length("Joint", "Fuge", "The thickest layer of mortar or bearing between.", "Die dickste Mörtelschicht oder das dickste Lager dazwischen.", default=unit(0.02, "m")),
             "length": length("Least length", "Kleinste Länge", "Along the beam, on each support.", "Entlang des Trägers, auf jedem Auflager."),
+            "share": factor("Share of the support", "Anteil des Auflagers", "The least length as a share of the thickness of each support as well.", "Die kleinste Länge auch als Anteil der Dicke jedes Auflagers.", default={"type": "number", "value": 0.0}),
             "width": prop("Width of the beam", "Breite des Trägers", "Measured or stated; its bearing area over it is the length.", "Gemessen oder angegeben; die Auflagerfläche geteilt durch sie ist die Länge."),
             "number": factor("Supports", "Auflager", "How many it needs.", "Wie viele es braucht.", default={"type": "number", "value": 2.0}),
         },
-        over("sum", "facing_gaps;to=@supports;reach=@joint", when(f("area") >= P("length") * stated("width"), 1.0, 0.0)).called("supports long enough") >= P("number"),
+        over("sum", "facing_gaps;to=@supports;reach=@joint", when(f("area") >= call("max", P("length"), over("max", member("other"), m("thickness;direction=across")) * P("share")) * stated("width"), 1.0, 0.0)).called("supports long enough") >= P("number"),
     ),
     Composite(
         "foundation-depth-offset",
@@ -256,6 +270,24 @@ COMPOSITES = [
         over("all", "joined_outline", f("outer_area") >= f("convex_area") * P("share")).called("compact")
         & (call("abs", centre("x") - m("centroid;axis=x")) <= m("extent_x") * P("eccentricity")).called("centred along x")
         & (call("abs", centre("y") - m("centroid;axis=y")) <= m("extent_y") * P("eccentricity")).called("centred along y"),
+    ),
+    Composite(
+        "direction-of-object",
+        ("Direction of an object", "Richtung eines Objekts"),
+        (
+            "The longer side of an object runs in a stated direction, or square to it, or its run is level or upright; and it is not turned by a tiny angle from the axes of the plan.",
+            "Die längere Seite eines Objekts verläuft in einer angegebenen Richtung oder quer dazu, oder sein Verlauf ist waagerecht oder senkrecht; und es ist nicht um einen winzigen Winkel gegen die Achsen des Plans verdreht.",
+        ),
+        {
+            "direction": angle("Direction", "Richtung", "Clockwise from the y axis of the plan.", "Im Uhrzeigersinn von der y-Achse des Plans.", optional=True),
+            "square": flag("Square to it as well", "Auch quer dazu", "Whether it may also run at a right angle to the direction.", "Ob es auch im rechten Winkel zur Richtung verlaufen darf.", default={"type": "boolean", "value": False}),
+            "tolerance": angle("Tolerance", "Toleranz", "How far it may turn from it.", "Wie weit es davon abweichen darf.", default=unit(1, "deg")),
+            "upright": flag("Level or upright", "Waagerecht oder senkrecht", "Whether what is swept along a line must be level or upright at both ends, as a cable in a wall.", "Ob Gezogenes an beiden Enden waagerecht oder senkrecht sein muss, wie ein Kabel in der Wand.", default={"type": "boolean", "value": False}),
+            "least_turn": angle("Least turn", "Kleinste Verdrehung", "What turns less from the axes of the plan, and does turn, is a mistake.", "Was weniger gegen die Achsen des Plans verdreht ist, aber verdreht ist, ist ein Fehler.", optional=True),
+        },
+        implies(defined(P("direction")), (TURNED <= P("tolerance")) | (P("square") & (TURNED >= unit(90, "deg") - P("tolerance")))).called("in the direction asked for")
+        & (~P("upright") | over("none", "member_ends;with=@anchor;along=axis", (STEEP > P("tolerance")) & (STEEP < unit(90, "deg") - P("tolerance")))).called("level or upright")
+        & implies(defined(P("least_turn")), (OFF_AXES <= unit(0.0001, "deg")) | (OFF_AXES >= P("least_turn"))).called("not turned by a tiny angle"),
     ),
     Composite(
         "size-and-mass-limit",
@@ -377,9 +409,33 @@ for name, x, ring, core in (
 for name, x, long in (("handy panel", 0, 3.0), ("bulky panel", 10, 9.0)):
     s.put("IfcPlate", name, s.box((x, x + long), (180, 180.2), (0, 2)))
 
+# Walls along the axes, and one turned by a tenth of a degree; walls on axis B, and square to it.
+for name, x, degrees in (("wall to the north", 60, 90.0), ("wall to the east", 70, 0.0), ("wall slightly turned", 80, 0.1)):
+    s.put("IfcWall", name, s.box((-2, 2), (-0.1, 0.1), (0, 3)), place=s.placed(x, 200, 0, degrees))
+s.put("IfcWall", "wall along the axis", s.box((1, 5), (25.9, 26.1), (0, 3)))
+s.put("IfcWall", "wall across the axis", s.box((2.9, 3.1), (24, 28), (4, 7)))
+# Cables in a wall: upright, and slanting.
+for name, x, lean in (("upright cable", 60, 0.0), ("slanting cable", 65, 1.0)):
+    s.put("IfcCableSegment", name, s.swept([(x, 210, 0), (x + lean, 210, 2)], 0.01))
+# A beam with stirrups 0.3 m apart, closer by its supports; and one without.
+for name, x, places in (
+    ("beam with closer stirrups", 90, (0.1, 0.2, 0.3, 0.4, 0.5, 0.8, 1.1, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9)),
+    ("beam with even stirrups", 95, (0.1, 0.4, 0.7, 1.0, 1.3, 1.6, 1.9)),
+):
+    s.put("IfcBeam", name, s.box((x, x + 2), (0, 0.24), (3, 3.4)))
+    stirrups = [f"stirrup {index} of {name}" for index in range(len(places))]
+    for stirrup, place in zip(stirrups, places, strict=True):
+        s.put("IfcReinforcingBar", stirrup, s.box((x + place - 0.004, x + place + 0.004), (0.02, 0.22), (3.02, 3.38)))
+    s.relate("IfcRelAggregates", name, stirrups)
+
 POSTS = {"way": path("IfcRelAggregates"), "members": names("post *")}
 CASES = [
     Case("spacing-along-line", ["evenly posted rail", "rail with a gap"], POSTS | {"most": q(1.2, "m"), "end": q(0.15, "m")}, fails=["rail with a gap"]),
+    Case("spacing-along-line", ["beam with *"], {"way": path("IfcRelAggregates"), "members": names("stirrup *"), "most": q(0.31, "m"), "zone": q(0.5, "m"), "closer": q(0.11, "m")}, fails=["beam with even stirrups"]),
+    Case("grid-and-module", ["wall along the axis", "wall across the axis"], {"tolerance": q(0.01, "m"), "turn": q(1, "deg")}, fails=["wall across the axis"]),
+    Case("direction-of-object", ["wall to the north", "wall to the east"], {"direction": q(0, "deg")}, fails=["wall to the east"]),
+    Case("direction-of-object", ["wall to the *", "wall slightly turned"], {"least_turn": q(1, "deg")}, fails=["wall slightly turned"]),
+    Case("direction-of-object", ["upright cable", "slanting cable"], {"upright": {"type": "boolean", "value": True}}, fails=["slanting cable"]),
     Case(
         "grid-and-module",
         ["column *"],
@@ -392,6 +448,7 @@ CASES = [
     Case("slenderness-limit", ["stout wall", "slender wall"], {"size": MEASURED("extent_z"), "thickness": MEASURED("thickness;direction=across"), "class": reads("class"), "limits": rows({"class": "masonry", "limit": 25.0})}, fails=["slender wall"]),
     Case("slenderness-limit", ["stout wall", "slender wall"], {"size": MEASURED("extent_z"), "thickness": MEASURED("thickness;direction=across"), "limit": N(10.0)}, fails=["stout wall", "slender wall"]),
     Case("bearing-length", ["lintel *"], {"supports": names("left of *", "right of *"), "length": q(0.115, "m"), "width": MEASURED("rectangle_side;side=width")}, fails=["lintel barely resting"]),
+    Case("bearing-length", ["lintel *"], {"supports": names("left of *", "right of *"), "length": q(0.02, "m"), "share": N(0.5), "width": MEASURED("rectangle_side;side=width")}, fails=["lintel barely resting"]),
     Case("foundation-depth-offset", ["footing *"], {"others": names("pit"), "factor": N(1.73)}, fails=["footing near the pit"]),
     Case("lap-offset", ["well lapped bar", "badly lapped bar"], {"bars": names("next to *", "before *"), "reach": q(0.05, "m"), "size": reads("size"), "laps": rows({"size": q(0.012, "m"), "lap": q(0.5, "m")}, {"lap": q(0.7, "m")}), "stagger": q(1, "m")}, fails=["badly lapped bar"]),
     Case("lap-offset", ["well lapped bar"], {"bars": names("next to *", "before *"), "reach": q(0.05, "m"), "size": reads("size"), "laps": rows({"lap": q(0.7, "m")}), "stagger": q(5, "m")}, fails=["well lapped bar"]),

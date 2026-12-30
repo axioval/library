@@ -26,6 +26,38 @@
         "3j7jewBgN29flJLp6vQzJa"
       ]
     },
+    "alignment-value-limit-2": {
+      "failed": [
+        "1t3uFrtt2vs9tr7VE4BSkV",
+        "2c9nRjLyhbgmeD7_wXEF1T"
+      ]
+    },
+    "alignment-value-limit-3": {},
+    "combined-alignment-3": {
+      "failed": [
+        "233NYsNrac$h8ypv6ZuHzo"
+      ]
+    },
+    "place-along-alignment-1": {
+      "failed": [
+        "3JcEMLeo6haW2XcupCvdie"
+      ]
+    },
+    "place-along-alignment-2": {
+      "failed": [
+        "1vyVhd3bBqBr69qvDJ4XD5"
+      ]
+    },
+    "alignment-element-sequence-1": {
+      "failed": [
+        "0Nj5bgXTU9vlx1R_p7DAOd"
+      ]
+    },
+    "offset-from-alignment-1": {
+      "failed": [
+        "10lvWL6$d46n1HdRrSv9nb"
+      ]
+    },
     "interval-along-alignment-1": {},
     "interval-along-alignment-2": {
       "failed": [
@@ -35,6 +67,11 @@
     "width-along-alignment-1": {
       "failed": [
         "3YSnzXr7Ki3JjWOioIEPVc"
+      ]
+    },
+    "width-along-alignment-2": {
+      "failed": [
+        "0ufX_4H0K7NyBm30aGu_yC"
       ]
     },
     "clearance-gauge-1": {
@@ -53,7 +90,7 @@
         "2qkzUfMN8A5vJkJyoSMTxu"
       ]
     },
-    "offset-from-alignment-1": {
+    "offset-from-alignment-2": {
       "failed": [
         "35pAUBVxNX8fWZCiKp47u8",
         "3CeOqou6z_taTTT9MOco7z"
@@ -75,7 +112,7 @@
         "25DS8PHVEEOmx$$JYx_Aae"
       ]
     },
-    "alignment-element-sequence-1": {
+    "alignment-element-sequence-2": {
       "failed": [
         "35bApmqErAYO55saW4m3sC"
       ]

@@ -71,11 +71,12 @@ COMPOSITES = [
         ),
         {
             "schema": words("Schema", "Schema", "Such as `IFC4X3`.", "Etwa `IFC4X3`.", optional=True),
+            "view": words("View definition", "Modellansicht", "Such as `ReferenceView`.", "Etwa `ReferenceView`.", optional=True),
             "unit": words("Unit of length", "Längeneinheit", "As the file states it, such as `m`.", "Wie die Datei sie angibt, etwa `m`.", optional=True),
             "system": words("Reference system", "Bezugssystem", "Such as `EPSG:25832`.", "Etwa `EPSG:25832`.", optional=True),
             "size": whole("Greatest size", "Größte Dateigröße", "In bytes.", "In Bytes.", optional=True),
         },
-        as_agreed("schema", "schema") & as_agreed("unit", "lengthUnit") & as_agreed("system", "coordinateReferenceSystem") & implies(defined(P("size")), fact("fileSize") <= P("size")).called("small enough"),
+        as_agreed("schema", "schema") & as_agreed("view", "viewDefinition") & as_agreed("unit", "lengthUnit") & as_agreed("system", "coordinateReferenceSystem") & implies(defined(P("size")), fact("fileSize") <= P("size")).called("small enough"),
     ),
     Composite(
         "date-interval",
@@ -89,11 +90,15 @@ COMPOSITES = [
             "second": prop("Second date", "Zweites Datum", "Such as the next inspection.", "Etwa die nächste Prüfung."),
             "months": whole("Months at most", "Monate höchstens", "The second date comes no later.", "Das zweite Datum kommt nicht später.", optional=True),
             "least_months": whole("Months at least", "Monate mindestens", "The second date comes no earlier.", "Das zweite Datum kommt nicht früher.", optional=True),
+            "earliest": date("Not before", "Nicht vor", "The first date comes no earlier, such as a milestone.", "Das erste Datum liegt nicht davor, etwa ein Meilenstein.", optional=True),
+            "latest": date("Not after", "Nicht nach", "The second date comes no later.", "Das zweite Datum liegt nicht danach.", optional=True),
             "least": whole("Days at least", "Tage mindestens", "From the first to the second.", "Vom ersten bis zum zweiten.", optional=True),
             "most": whole("Days at most", "Tage höchstens", "From the first to the second.", "Vom ersten bis zum zweiten.", optional=True),
         },
         implies(defined(P("months")), stated("second") <= months_after(stated("first"), P("months"))).called("soon enough")
         & implies(defined(P("least_months")), stated("second") >= months_after(stated("first"), P("least_months"))).called("late enough")
+        & implies(defined(P("earliest")), stated("first") >= P("earliest")).called("not before the earliest day")
+        & implies(defined(P("latest")), stated("second") <= P("latest")).called("not after the latest day")
         & implies(defined(P("least")), days_between(stated("first"), stated("second")) >= P("least"))
         & implies(defined(P("most")), days_between(stated("first"), stated("second")) <= P("most")),
     ),
@@ -280,9 +285,11 @@ PAPERS = {"documents": rows({"name": "Certificate*"}, {"name": "Declaration*"})}
 CASES = [
     Case("file-facts", ["any object"], {"schema": T("IFC4X3"), "size": I(1_000_000)}),
     Case("file-facts", ["any object"], {"schema": T("IFC4")}, fails=["any object"]),
+    Case("file-facts", ["any object"], {"view": T("ReferenceView")}),
     Case("file-facts", ["any object"], {"system": T("EPSG:25832")}, fails=["any object"]),
     Case("date-interval", ["extinguisher *"], {"first": reads("last"), "second": reads("next"), "months": I(24)}, fails=["extinguisher inspected late"]),
     Case("date-interval", ["extinguisher *"], {"first": reads("last"), "second": reads("next"), "least": I(800)}, fails=["extinguisher inspected in time"]),
+    Case("date-interval", ["extinguisher *"], {"first": reads("last"), "second": reads("next"), "earliest": {"type": "date", "value": "2024-01-01"}, "latest": {"type": "date", "value": "2026-12-31"}}, fails=["extinguisher inspected late"]),
     Case("documents-and-approvals", ["door with*"], PAPERS | {"on": {"type": "date", "value": "2026-12-30"}}, fails=["door with an expired certificate", "door without papers"]),
     Case("documents-and-approvals", ["door with*"], {"needed": {"type": "boolean", "value": False}, "approval": T("approved")}, fails=["door with an expired certificate", "door without papers"]),
     Case("code-in-catalogue", ["storey *"], {"property": reads("tag"), "codes": rows({"code": "01"}, {"code": "UG*"})}, fails=["storey 02"]),

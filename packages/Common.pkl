@@ -24,7 +24,7 @@ license = "AGPL-3.0-or-later"
 templates = new RuleSets.PinnedDefinitions {
   id = "axioval:library.templates"
   version = module.version
-  digest = "sha256:e3c93c9b68461546298d7b4b599b3b76b07f0d76fe62ae4c4c90520df708bb3a"
+  digest = "sha256:aeb755a73a1c86371ef04e16a84fff8ca09c87a74997254deef9af10d4b56a8d"
 }
 
 function text(en: String, de: String): Types.LocalizedText = new {

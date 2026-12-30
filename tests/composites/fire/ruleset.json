@@ -187,6 +187,100 @@
         }
       },
       {
+        "id": "run-length-in-and-beside-host-3",
+        "definitionId": "axioval:template.run-length-in-and-beside-host",
+        "name": {
+          "default": "run-length-in-and-beside-host-3"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "pipe *"
+          }
+        },
+        "parameters": {
+          "hosts": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "wall of pipe through *"
+              }
+            }
+          },
+          "needed": {
+            "type": "boolean",
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "extent-of-group-1",
+        "definitionId": "axioval:template.extent-of-group",
+        "name": {
+          "default": "extent-of-group-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "short row"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "long row"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "of": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "house *"
+              }
+            }
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToGroup"
+            ]
+          },
+          "height": {
+            "type": "quantity",
+            "value": 6,
+            "unit": "m"
+          }
+        }
+      },
+      {
         "id": "joint-width-1",
         "definitionId": "axioval:template.joint-width",
         "name": {
@@ -438,10 +532,10 @@
         }
       },
       {
-        "id": "extent-of-group-1",
+        "id": "extent-of-group-2",
         "definitionId": "axioval:template.extent-of-group",
         "name": {
-          "default": "extent-of-group-1"
+          "default": "extent-of-group-2"
         },
         "applicability": {
           "kind": "anyOf",

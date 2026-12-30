@@ -76,7 +76,7 @@ PLOT = m("zone_area;zone=@zone")
 #: How many windows of a space look the way asked for.
 LOOKING = over("sum", along("@way"), when(between_ways(m("azimuth"), P("direction")) <= P("spread"), 1.0, 0.0), where=chosen("windows")).called("windows looking there")
 PITCHES = "face_pieces;face=top"
-SETBACK = "terrain=@ground;factor=@factor;minimum=@minimum"
+SETBACK = "terrain=@ground;factor=@factor;minimum=@minimum;roof=@roof;roof_share=@roof_share"
 COUNTS = (stated("height") >= P("least")) & coalesce(
     over("sum", along("@way"), m("floor_area_by_height;from=@clear"), where=chosen("rooms")) >= over("sum", along("@way"), m("plan_area"), where=chosen("rooms")) * P("share"), True
 )
@@ -240,6 +240,8 @@ COMPOSITES = [
             "ground": GROUND,
             "factor": factor("Factor", "Faktor", "The depth for each metre of height.", "Die Tiefe je Meter Höhe."),
             "minimum": length("Least depth", "Kleinste Tiefe", "Whatever the height.", "Wie hoch die Wand auch ist."),
+            "roof": words("Roofs", "Dächer", "The kind of the roofs and gables that add to the height of the wall, such as `IfcRoof`.", "Die Art der Dächer und Giebel, die zur Wandhöhe zählen, etwa `IfcRoof`.", optional=True),
+            "roof_share": factor("Share of the roof", "Anteil des Dachs", "How much of its rise counts, such as a third.", "Wie viel seiner Höhe zählt, etwa ein Drittel.", optional=True),
             "zone": ZONE,
             "kind": KIND,
             "others": objects("Other walls", "Andere Wände", "The walls whose setbacks it may not overlap.", "Die Wände, deren Abstandsflächen sie nicht überdecken darf.", optional=True),

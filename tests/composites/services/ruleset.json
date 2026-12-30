@@ -723,6 +723,158 @@
         }
       },
       {
+        "id": "flow-in-section-2",
+        "definitionId": "axioval:template.flow-in-section",
+        "name": {
+          "default": "flow-in-section-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "half-full drain"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "overloaded drain"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "flow": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.flow"
+          },
+          "diameter": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.bore"
+          },
+          "fall": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.fall"
+          },
+          "roughness": {
+            "type": "number",
+            "value": 75.0
+          }
+        }
+      },
+      {
+        "id": "network-limit-3",
+        "definitionId": "axioval:template.network-limit",
+        "name": {
+          "default": "network-limit-3"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near pipe 1"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far pipe 1"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "ends": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "near tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "far tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "crooked tap"
+                  }
+                }
+              ]
+            }
+          },
+          "elements": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* pipe *"
+              }
+            }
+          },
+          "length_of": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.long"
+          },
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "factor": {
+            "type": "number",
+            "value": 200.0
+          }
+        }
+      },
+      {
         "id": "network-device-between-1",
         "definitionId": "axioval:template.network-device-between",
         "name": {
