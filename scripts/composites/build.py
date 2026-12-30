@@ -43,6 +43,41 @@ def composites() -> dict[str, Any]:
     return found
 
 
+#: What each subject is about, in the order of the page.
+SUBJECTS = {
+    "ways": ("Ways, routes and widths", "Wege, Strecken und Breiten"),
+    "rooms": ("Rooms and their use", "Räume und ihre Nutzung"),
+    "reach": ("Reach, sight and devices", "Reichweite, Sicht und Geräte"),
+    "stairs": ("Stairs, ladders and guards", "Treppen, Leitern und Umwehrungen"),
+    "fire": ("Fire separation and joints", "Brandschutz und Fugen"),
+    "plot": ("Site, distances and heights", "Grundstück, Abstände und Höhen"),
+    "envelope": ("Roofs, the envelope and its layers", "Dächer, Hülle und Schichten"),
+    "services": ("Services and networks", "Haustechnik und Netze"),
+    "structure": ("Structure, repetition and tolerances", "Tragwerk, Wiederholung und Toleranzen"),
+    "transport": ("Roads and railways", "Straßen und Bahnen"),
+    "data": ("Model data and handover", "Modelldaten und Übergabe"),
+}
+
+
+def page() -> str:
+    """The list of the composites, for reading."""
+    lines = [
+        "# Composites / Komposite",
+        "",
+        "Written by `scripts/composites/build.py`. The name of a template is",
+        "`axioval:template.` and the name below. / Geschrieben von",
+        "`scripts/composites/build.py`. Der Name einer Vorlage ist `axioval:template.` und",
+        "der Name unten.",
+    ]
+    assert set(SUBJECTS) == set(subjects()), set(SUBJECTS) ^ set(subjects())
+    for subject, (en, de) in SUBJECTS.items():
+        lines += ["", f"## {en} / {de}", "", "| Name | What it checks | Was es prüft |", "| --- | --- | --- |"]
+        for composite in sorted(importlib.import_module(subject).COMPOSITES, key=lambda one: one.id):
+            cells = [text.replace("|", "\\|") for text in composite.help]
+            lines.append(f"| `{composite.id}` | {cells[0]} | {cells[1]} |")
+    return "\n".join(lines) + "\n"
+
+
 def _package(subject: str, kind: str) -> dict[str, Any]:
     return {
         "id": f"axioval:test.{subject}{kind}",
@@ -156,16 +191,19 @@ def main(arguments: list[str]) -> int:
     check = "--check" in arguments
     asked = [one for one in arguments if not one.startswith("--")] or subjects()
     differs = []
+    written = [(ROOT / "packages/templates/COMPOSITES.md", page())]
     for subject in asked:
-        for name, content in test_package(subject).items():
-            target = TESTS / subject / name
-            data = content if isinstance(content, bytes) else content.encode()
-            if check:
-                if not target.is_file() or target.read_bytes() != data:
-                    differs.append(str(target.relative_to(ROOT)))
-                continue
+        written += [(TESTS / subject / name, content) for name, content in test_package(subject).items()]
+    if check and asked == subjects():
+        known = {target for target, _ in written}
+        differs += [str(file.relative_to(ROOT)) for file in TESTS.rglob("*") if file.is_file() and file not in known]
+    for target, content in written:
+        data = content if isinstance(content, bytes) else content.encode()
+        if not check:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+        elif not target.is_file() or target.read_bytes() != data:
+            differs.append(str(target.relative_to(ROOT)))
     for name in differs:
         print(f"{name} is not what scripts/composites writes", file=sys.stderr)
     return 1 if differs else 0
