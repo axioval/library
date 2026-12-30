@@ -5,7 +5,7 @@ Rule packages for the Axioval engine, in the format of the
 
 | Package | Holds |
 | --- | --- |
-| [`templates`](packages/templates/) | one rule template for every check of the engine and [167 composites](packages/templates/COMPOSITES.md) made of its measurements, in English and German |
+| [`templates`](packages/templates/) | one rule template for every check of the engine and [168 composites](packages/templates/COMPOSITES.md) made of its measurements, in English and German |
 | [`accessibility-din-18040-1`](packages/accessibility-din-18040-1/) | movement areas, clear widths and doors after DIN 18040-1 |
 | [`fall-protection`](packages/fall-protection/) | guards at floor edges and openings, railings, stairs and windows |
 | [`fire-safety`](packages/fire-safety/) | fire ratings of compartment elements, and the doors and openings in them |

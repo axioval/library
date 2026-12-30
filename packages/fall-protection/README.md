@@ -7,6 +7,7 @@ An editable example policy. It is no building code and no substitute for one.
 | `floor-edge-guarded` | slabs: the outer edge and that of every opening | a railing or wall as high as the fall asks for |
 | `railing-openings` | railings but handrails | no opening a sphere of 0.12 m passes, and no wider gap below |
 | `railing-footholds` | railings but handrails | nothing to stand on between 0.15 m and 0.60 m |
+| `flight-side-guarded` | flights, straight or winding: both sides | a railing or wall as high above the pitch line as the fall asks for; a handrail alone is none |
 | `stair-handrail` | flights that rise more than 0.50 m | a handrail from 0.80 m to 1.15 m above the pitch line |
 | `window-sill` | windows of storeys more than 1 m above the ground | a sill of 0.80 m, or a railing before the window |
 
@@ -34,6 +35,7 @@ Eine bearbeitbare Beispielvorgabe, keine Bauvorschrift und kein Ersatz dafür.
 | `floor-edge-guarded` | Decken: die Außenkante und die jeder Öffnung | ein Geländer oder eine Wand, so hoch, wie es der Absturz verlangt |
 | `railing-openings` | Geländer außer Handläufen | keine Öffnung, durch die eine Kugel von 0,12 m passt, und keinen breiteren Spalt darunter |
 | `railing-footholds` | Geländer außer Handläufen | nichts zum Daraufstehen zwischen 0,15 m und 0,60 m |
+| `flight-side-guarded` | Läufe, gerade oder gewendelt: beide Seiten | ein Geländer oder eine Wand, über der Lauflinie so hoch, wie es der Absturz verlangt; ein Handlauf allein ist keins |
 | `stair-handrail` | Läufe mit mehr als 0,50 m Höhe | einen Handlauf von 0,80 m bis 1,15 m über der Lauflinie |
 | `window-sill` | Fenster in Geschossen mehr als 1 m über dem Gelände | eine Brüstung von 0,80 m oder ein Geländer vor dem Fenster |
 

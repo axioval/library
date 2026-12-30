@@ -1,12 +1,12 @@
 # Template library / Vorlagenbibliothek
 
-One rule template for every check of the Axioval engine, and 167 composites: checks
+One rule template for every check of the Axioval engine, and 168 composites: checks
 made of the engine's measurements by an expression the template fixes, such as the
 width of a stair by the persons it serves. What a check does and what each parameter
 means is told in English and German. No figure of a standard is a default: a rule that
 uses a template states its values.
 
-Eine Regelvorlage für jede Prüfung der Axioval-Engine und 167 Komposite: Prüfungen,
+Eine Regelvorlage für jede Prüfung der Axioval-Engine und 168 Komposite: Prüfungen,
 die ein festgelegter Ausdruck aus den Messungen der Engine zusammensetzt, etwa die
 Breite einer Treppe nach den Personen, denen sie dient. Was eine Prüfung tut und was
 jeder Parameter bedeutet, steht auf Englisch und Deutsch da. Keine Zahl einer Norm ist

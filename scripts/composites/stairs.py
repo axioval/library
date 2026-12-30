@@ -94,6 +94,36 @@ COMPOSITES = [
         ).called("every edge guarded"),
     ),
     Composite(
+        "flight-side-guard",
+        ("Guard at the sides of a flight", "Umwehrung an den Seiten eines Laufs"),
+        (
+            "Along each side of a stair flight or ramp stands a barrier whose height above the pitch line follows by a table how deep one would fall there.",
+            "An jeder Seite eines Treppenlaufs oder einer Rampe steht eine Umwehrung, deren Höhe über der Lauflinie nach einer Tabelle der Tiefe des Absturzes dort folgt.",
+        ),
+        {
+            "of": words("Kind", "Art", "`flight` for a flight of a stair, `ramp` for a ramp.", "`flight` für einen Treppenlauf, `ramp` für eine Rampe.", optional=True),
+            "barriers": objects("Barriers", "Umwehrungen", "The railings, parapets and walls that guard a side; a handrail alone is none.", "Die Geländer, Brüstungen und Wände, die eine Seite sichern; ein Handlauf allein ist keine."),
+            "landings": objects("Floors below", "Böden darunter", "The floors one would fall onto.", "Die Böden, auf die man fallen würde."),
+            "ground": length("Ground", "Gelände", "The height of the ground in the model, onto which one falls where no floor lies below; without it such a fall has no end.", "Die Höhe des Geländes im Modell, auf das man fällt, wo kein Boden darunter liegt; ohne Angabe hat ein solcher Absturz kein Ende.", optional=True),
+            "gap": length("Gap", "Spalt", "The widest gap in or beside a barrier that still guards.", "Der breiteste Spalt in oder neben einer Umwehrung, der noch sichert."),
+            "landing_gap": length("Gap to a floor below", "Spalt zum Boden darunter", "How far from the side a floor below may begin to catch the fall.", "Wie weit von der Seite ein Boden darunter beginnen darf, um den Sturz aufzufangen."),
+            "landing_width": length("Width of a floor below", "Breite eines Bodens darunter", "How wide it has to be to stand on.", "Wie breit er sein muss, um darauf zu stehen."),
+            "heights": table(
+                "Heights",
+                "Höhen",
+                "The least height of the barrier up to each depth of fall; a row without a depth holds beyond the last.",
+                "Die kleinste Höhe der Umwehrung bis zu jeder Absturztiefe; eine Zeile ohne Tiefe gilt darüber hinaus.",
+                ("fall", "quantity", False, "Fall up to", "Absturz bis"),
+                ("height", "quantity", True, "Least height", "Kleinste Höhe"),
+            ),
+        },
+        over(
+            "none",
+            "flight_sides;of=@of;barrier_gap=@gap;platform_gap=@gap;landing_gap=@landing_gap;landing_width=@landing_width;barriers=@barriers;landings=@landings",
+            coalesce(f("guarded_height"), unit(0, "m")) < lookup("heights", "height", {"fall": "upTo"}, fall=coalesce(f("landing_fall"), call("max", f("start_z"), f("end_z")) - P("ground"), unit(1000, "m"))),
+        ).called("every side guarded"),
+    ),
+    Composite(
         "handrail-height-and-count",
         ("Handrails: height, sides and ends", "Handläufe: Höhe, Seiten und Enden"),
         (
@@ -395,6 +425,24 @@ flight("flight with a plain rail", 60, 60, *EVEN)
 s.put("IfcRailing", "plain handrail", s.swept([(59.95, 60, 1.05), (59.95, 61.68, 1.05 + 0.17 * 6)], 0.02), "$,.HANDRAIL.")
 
 
+# Flights on a floor, walls and parapets that rise with them beside them.
+s.put("IfcSlab", "floor under the guarded flights", s.box((78, 122), (55, 65), (-0.2, 0)))
+
+
+def beside(name: str, east: float, high: float) -> None:
+    """A parapet 0.1 m thick along a flight, `high` above its pitch line."""
+    slope = 0.17 / 0.28
+    ring = [(60.0, 0.0), (61.68, 0.0), (61.68, 0.17 + slope * 1.68 + high), (60.0, 0.17 + high)]
+    s.put("IfcWall", name, s.across(ring, (east, east + 0.1)))
+
+
+for name, east, heights in (("flight guarded on both sides", 80, (1.0, 1.0)), ("flight open on the right", 95, (1.0, None)), ("flight with a low guard", 110, (1.0, 0.6))):
+    flight(name, east, 60, *EVEN)
+    for side, high in enumerate(heights):
+        if high is not None:
+            beside(f"side guard {side} of {name}", east - 0.1 + side * 1.3, high)
+
+
 def ladder(name: str, east: float, wall: float, spacings: list[float]) -> None:
     """A ladder before a wall, its stiles 1.1 m higher than its last rung."""
     s.put("IfcWall", f"wall behind {name}", s.box((east - 1, east + 2), (80 + wall, 80.3 + wall), (0, 6)))
@@ -474,6 +522,19 @@ CASES = [
     Case("even-change-along-steps", ["even flight", "flight with a high riser", "flight with a short tread"], {"tolerance": q(0.005, "m")}, fails=["flight with a high riser", "flight with a short tread"]),
     Case("stair-dimension-by-table", ["wide flight", "narrow flight"], {"class": reads("class"), "persons": reads("persons"), "sizes": FLIGHTS}, fails=["narrow flight"]),
     Case("stair-dimension-by-table", ["flight in the stairwell"], {"persons": reads("persons"), "doors": names("office door"), "start": path("axioval:derived.contained-in-space"), "sizes": FLIGHTS}, fails=["flight in the stairwell"]),
+    Case(
+        "flight-side-guard",
+        ["flight guarded on both sides", "flight open on the right", "flight with a low guard"],
+        {
+            "barriers": names("side guard *"),
+            "landings": names("floor under the guarded flights"),
+            "gap": q(0.12, "m"),
+            "landing_gap": q(0.3, "m"),
+            "landing_width": q(0.5, "m"),
+            "heights": rows({"fall": q(0.5, "m"), "height": q(0, "m")}, {"height": q(0.9, "m")}),
+        },
+        fails=["flight open on the right", "flight with a low guard"],
+    ),
     Case("barrier-foothold", ["railing with close bars", "railing with a rail to climb"], {"surfaces": FLOORS, "from": q(0.15, "m"), "to": q(0.6, "m"), "depth": q(0.03, "m")}, fails=["railing with a rail to climb"]),
     Case("clearance-by-height", ["swing", "slide"], {"height": MEASURED("extent_z"), "obstacles": names("bench by *"), "distances": rows({"height": q(1.5, "m"), "distance": q(0.5, "m")}, {"distance": q(1.5, "m")})}, fails=["slide"]),
     Case("profile-size", ["handrail 0 of flight with two rails"], {"dimension": MEASURED("profile_dimension;name=radius"), "least": q(0.015, "m"), "most": q(0.0225, "m")}),

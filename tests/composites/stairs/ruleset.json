@@ -1087,6 +1087,115 @@
         }
       },
       {
+        "id": "flight-side-guard-1",
+        "definitionId": "axioval:template.flight-side-guard",
+        "name": {
+          "default": "flight-side-guard-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "flight guarded on both sides"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "flight open on the right"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "flight with a low guard"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "barriers": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "side guard *"
+              }
+            }
+          },
+          "landings": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "floor under the guarded flights"
+              }
+            }
+          },
+          "gap": {
+            "type": "quantity",
+            "value": 0.12,
+            "unit": "m"
+          },
+          "landing_gap": {
+            "type": "quantity",
+            "value": 0.3,
+            "unit": "m"
+          },
+          "landing_width": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          },
+          "heights": {
+            "type": "table",
+            "value": [
+              {
+                "fall": {
+                  "type": "quantity",
+                  "value": 0.5,
+                  "unit": "m"
+                },
+                "height": {
+                  "type": "quantity",
+                  "value": 0,
+                  "unit": "m"
+                }
+              },
+              {
+                "height": {
+                  "type": "quantity",
+                  "value": 0.9,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
         "id": "barrier-foothold-1",
         "definitionId": "axioval:template.barrier-foothold",
         "name": {

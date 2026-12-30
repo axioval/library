@@ -8,6 +8,12 @@ name {
 }
 models { new { path = "models/moved.ifc" } }
 expect {
+  ["flight-side-guarded"] {
+    failed {
+      "22QpV_vrL_U3Pl086lMncY"  // flight with a rail
+      "1fW7g3v5vVYSdYmGQ9BAKw"  // flight without a rail
+    }
+  }
   ["floor-edge-guarded"] {
     failed {
       "3mlqRySzFWJ$KnXypSKLuH"  // slab with an open notch

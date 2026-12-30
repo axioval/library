@@ -24,6 +24,7 @@ FAILS = {
     "railing-openings": ["railing with wide bars"],
     "railing-footholds": ["railing with a ledge"],
     "stair-handrail": ["flight without a rail"],
+    "flight-side-guarded": ["flight with a rail", "flight without a rail"],
     "window-sill": ["low window"],
 }
 
@@ -118,6 +119,19 @@ def building(stands: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)) -
             rise = 0.175 / 0.28
             line = [(x - 0.05, 12.0, 1.075), (x - 0.05, 13.96, round(1.075 + rise * 1.96, 6))]
             s.put("IfcRailing", "handrail", s.swept(line, 0.02), "$,.HANDRAIL.")
+
+    # A flight between a wall with a handrail and a parapet that rises with it.
+    steps, y, z = [(0.0, 0.0)], 0.0, 0.0
+    for _ in range(8):
+        z = round(z + 0.175, 6)
+        steps += [(y, z), (round(y + 0.28, 6), z)]
+        y = round(y + 0.28, 6)
+    s.put("IfcStairFlight", "guarded flight", s.across([(12 + a, b) for a, b in [*steps, (y, 0.0)]], (30, 31.2)), "$,$,$,$,$,$")
+    s.put("IfcWall", "wall along the guarded flight", s.box((29.8, 30.0), (11, 15), (0.0, 4.0)))
+    rise = 0.175 / 0.28
+    parapet = [(12.0, 0.0), (14.24, 0.0), (14.24, round(1.175 + rise * 2.24, 6)), (12.0, 1.175)]
+    s.put("IfcWall", "parapet along the guarded flight", s.across(parapet, (31.2, 31.3)))
+    s.put("IfcRailing", "handrail on the wall", s.swept([(30.05, 12.0, 1.075), (30.05, 13.96, round(1.075 + rise * 1.96, 6))], 0.02), "$,.HANDRAIL.")
 
     # Windows of both storeys.
     for name, storey, x, z in (("window on the ground", "ground storey", 0, 0.3), ("high window", "upper storey", 3, TOP + 0.9), ("low window", "upper storey", 6, TOP + 0.4)):

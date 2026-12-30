@@ -60,6 +60,17 @@ local guard = Common.both(
 )
 local walkedOn = Common.either(slab, flight)
 local barrier = Common.either(railing, Common.type("axioval:fall.wall"))
+/// What guards a flight: a handrail alone does not.
+local sideGuard = Common.either(guard, Common.type("axioval:fall.wall"))
+
+/// How high a guard has to be, by the depth of the fall.
+local heightsByFall = new Values.TableValue {
+  value {
+    new { ["fall"] = Limits.fall; ["height"] = new Values.QuantityValue { value = 0; unit = "m" } }
+    new { ["fall"] = Limits.deepFall; ["height"] = Limits.guard }
+    new { ["height"] = Limits.highGuard }
+  }
+}
 
 local function picks(selector: Selectors.Selector): SelectorValues.SelectorValue = new { value = selector }
 local function text(value_: String): Values.StringValue = new { value = value_ }
@@ -95,13 +106,7 @@ root {
         ["gap"] = Limits.gap
         ["landing_gap"] = Limits.landingGap
         ["landing_width"] = Limits.landingWidth
-        ["heights"] = new Values.TableValue {
-          value {
-            new { ["fall"] = Limits.fall; ["height"] = new Values.QuantityValue { value = 0; unit = "m" } }
-            new { ["fall"] = Limits.deepFall; ["height"] = Limits.guard }
-            new { ["height"] = Limits.highGuard }
-          }
-        }
+        ["heights"] = heightsByFall
       }
       applicability = slab
       citations { example("Floors") }
@@ -136,6 +141,30 @@ root {
       }
       applicability = guard
       citations { example("Railings") }
+      tags { "geometry" }
+    }
+    new {
+      id = "flight-side-guarded"
+      definitionId = "axioval:template.flight-side-guard"
+      name = Common.text(
+        "Every side of a flight above a fall has a guard",
+        "Jede Seite eines Laufs über einem Absturz hat eine Umwehrung"
+      )
+      description = Common.text(
+        "Both sides of a flight, straight or winding, from its first step to its last. The fall is taken where it is deepest, at the top of the flight, and the guard measured above the pitch line. Railings and walls guard, a handrail alone does not.",
+        "Beide Seiten eines Laufs, gerade oder gewendelt, von der ersten bis zur letzten Stufe. Als Absturz gilt die tiefste Stelle, oben am Lauf; die Umwehrung wird über der Lauflinie gemessen. Geländer und Wände sichern, ein Handlauf allein nicht."
+      )
+      parameters {
+        ["barriers"] = picks(sideGuard)
+        ["landings"] = picks(walkedOn)
+        ["ground"] = Limits.ground
+        ["gap"] = Limits.gap
+        ["landing_gap"] = Limits.landingGap
+        ["landing_width"] = Limits.landingWidth
+        ["heights"] = heightsByFall
+      }
+      applicability = flight
+      citations { example("Stairs") }
       tags { "geometry" }
     }
     new {
