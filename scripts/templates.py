@@ -1,9 +1,12 @@
-"""Write the template library: one rule template for every check.
+"""Write the template library: one rule template for every check, and composites.
 
 The Model Checking Specification lists the checks an engine has, with their
 parameters and what each means, in `contract/checks.json`. This writes a
 definition package from it. The library states no policy: its templates have no
 defaults, and a rule set that uses one states the values.
+
+The composites are checks made of expressions, written in `scripts/composites`.
+What a rule may leave out of one has a default that is no policy.
 
     python3 scripts/templates.py CHECKS.json VERSION          write the package
     python3 scripts/templates.py CHECKS.json VERSION --check  fail if it differs
@@ -15,6 +18,9 @@ import json
 import sys
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "composites"))
+import build  # noqa: E402
 
 PACKAGE = Path(__file__).resolve().parents[1] / "packages/templates/definitions.json"
 #: The parameters whose names abbreviate something a reader may not know.
@@ -64,8 +70,11 @@ def library(checks: list[dict[str, Any]], version: str) -> dict[str, Any]:
             "capability": check["id"],
             "parameters": {p["name"]: parameter(p) for p in check["parameters"]},
         }
+    for template, composite in build.composites().items():
+        assert template not in definitions, template
+        definitions[template] = composite
     return {
-        "schemaVersion": "0.2.0",
+        "schemaVersion": "0.3.0",
         "package": {
             "id": "axioval:library.templates",
             "name": {
@@ -74,8 +83,8 @@ def library(checks: list[dict[str, Any]], version: str) -> dict[str, Any]:
             },
             "version": version,
             "description": {
-                "default": "One rule template for every check of the Axioval engine.",
-                "translations": {"de": "Eine Regelvorlage für jede Prüfung der Axioval-Engine."},
+                "default": "One rule template for every check of the Axioval engine, and composites made of its measurements.",
+                "translations": {"de": "Eine Regelvorlage für jede Prüfung der Axioval-Engine und Prüfungen, die aus ihren Messungen zusammengesetzt sind."},
             },
             "repository": "https://github.com/axioval/library",
             "license": "Apache-2.0",

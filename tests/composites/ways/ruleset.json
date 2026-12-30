@@ -1,0 +1,1626 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.ways",
+    "name": {
+      "default": "Test of the composites for ways"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "definitionPackages": [
+    "axioval:library.templates",
+    "axioval:test.ways.definitions"
+  ],
+  "root": {
+    "id": "ways",
+    "name": {
+      "default": "ways"
+    },
+    "rules": [
+      {
+        "id": "clear-way-width-1",
+        "definitionId": "axioval:template.clear-way-width",
+        "name": {
+          "default": "clear-way-width-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way wide"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way narrow"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way pinched"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "width": {
+            "type": "quantity",
+            "value": 1.5,
+            "unit": "m"
+          },
+          "height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "obstacles": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "column *"
+              }
+            }
+          },
+          "side": {
+            "type": "string",
+            "value": "floor"
+          }
+        }
+      },
+      {
+        "id": "clear-way-width-2",
+        "definitionId": "axioval:template.clear-way-width",
+        "name": {
+          "default": "clear-way-width-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way wide"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way pinched"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "width": {
+            "type": "quantity",
+            "value": 1.5,
+            "unit": "m"
+          },
+          "height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "obstacles": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "column *"
+              }
+            }
+          },
+          "side": {
+            "type": "string",
+            "value": "floor"
+          },
+          "narrow_width": {
+            "type": "quantity",
+            "value": 1.0,
+            "unit": "m"
+          },
+          "narrow_length": {
+            "type": "quantity",
+            "value": 1.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "clear-way-width-3",
+        "definitionId": "axioval:template.clear-way-width",
+        "name": {
+          "default": "clear-way-width-3"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way wide"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way for many"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "width": {
+            "type": "quantity",
+            "value": 1.5,
+            "unit": "m"
+          },
+          "height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "obstacles": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "column *"
+              }
+            }
+          },
+          "side": {
+            "type": "string",
+            "value": "floor"
+          },
+          "persons": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.persons"
+          },
+          "widths": {
+            "type": "table",
+            "value": [
+              {
+                "persons": {
+                  "type": "number",
+                  "value": 200.0
+                },
+                "width": {
+                  "type": "quantity",
+                  "value": 1.2,
+                  "unit": "m"
+                }
+              },
+              {
+                "width": {
+                  "type": "quantity",
+                  "value": 2.4,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "walk-to-target-1",
+        "definitionId": "axioval:template.walk-to-target",
+        "name": {
+          "default": "walk-to-target-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "room lit"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "distance": {
+            "type": "quantity",
+            "value": 30,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "walk-to-target-2",
+        "definitionId": "axioval:template.walk-to-target",
+        "name": {
+          "default": "walk-to-target-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "room lit"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "distance": {
+            "type": "quantity",
+            "value": 20,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "vehicle-reaches-target-1",
+        "definitionId": "axioval:template.vehicle-reaches-target",
+        "name": {
+          "default": "vehicle-reaches-target-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "drive"
+          }
+        },
+        "parameters": {
+          "surfaces": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "*yard"
+              }
+            }
+          },
+          "obstacles": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "fence *"
+              }
+            }
+          },
+          "side": {
+            "type": "string",
+            "value": "top"
+          },
+          "length": {
+            "type": "quantity",
+            "value": 4.5,
+            "unit": "m"
+          },
+          "width": {
+            "type": "quantity",
+            "value": 1.8,
+            "unit": "m"
+          },
+          "wheelbase": {
+            "type": "quantity",
+            "value": 2.7,
+            "unit": "m"
+          },
+          "front_overhang": {
+            "type": "quantity",
+            "value": 0.9,
+            "unit": "m"
+          },
+          "turning_radius": {
+            "type": "quantity",
+            "value": 5.5,
+            "unit": "m"
+          },
+          "height": {
+            "type": "quantity",
+            "value": 1.8,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "bay"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "vehicle-reaches-target-2",
+        "definitionId": "axioval:template.vehicle-reaches-target",
+        "name": {
+          "default": "vehicle-reaches-target-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "closed drive"
+          }
+        },
+        "parameters": {
+          "surfaces": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "*yard"
+              }
+            }
+          },
+          "obstacles": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "fence *"
+              }
+            }
+          },
+          "side": {
+            "type": "string",
+            "value": "top"
+          },
+          "length": {
+            "type": "quantity",
+            "value": 4.5,
+            "unit": "m"
+          },
+          "width": {
+            "type": "quantity",
+            "value": 1.8,
+            "unit": "m"
+          },
+          "wheelbase": {
+            "type": "quantity",
+            "value": 2.7,
+            "unit": "m"
+          },
+          "front_overhang": {
+            "type": "quantity",
+            "value": 0.9,
+            "unit": "m"
+          },
+          "turning_radius": {
+            "type": "quantity",
+            "value": 5.5,
+            "unit": "m"
+          },
+          "height": {
+            "type": "quantity",
+            "value": 1.8,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "closed bay"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "route-width-1",
+        "definitionId": "axioval:template.route-width",
+        "name": {
+          "default": "route-width-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "corridor lit"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "width": {
+            "type": "quantity",
+            "value": 0.9,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "route-width-2",
+        "definitionId": "axioval:template.route-width",
+        "name": {
+          "default": "route-width-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "room lit"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "width": {
+            "type": "quantity",
+            "value": 2.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "slope-and-cross-fall-1",
+        "definitionId": "axioval:template.slope-and-cross-fall",
+        "name": {
+          "default": "slope-and-cross-fall-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "plate gentle"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "plate steep"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "plate level"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "axis": {
+            "type": "string",
+            "value": "x"
+          },
+          "least_slope": {
+            "type": "number",
+            "value": 0.01
+          },
+          "greatest_slope": {
+            "type": "number",
+            "value": 0.06
+          }
+        }
+      },
+      {
+        "id": "slope-and-cross-fall-2",
+        "definitionId": "axioval:template.slope-and-cross-fall",
+        "name": {
+          "default": "slope-and-cross-fall-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "plate steep"
+          }
+        },
+        "parameters": {
+          "axis": {
+            "type": "string",
+            "value": "x"
+          },
+          "greatest_cross_fall": {
+            "type": "number",
+            "value": 0.06
+          }
+        }
+      },
+      {
+        "id": "slope-and-cross-fall-3",
+        "definitionId": "axioval:template.slope-and-cross-fall",
+        "name": {
+          "default": "slope-and-cross-fall-3"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "plate steep"
+          }
+        },
+        "parameters": {
+          "axis": {
+            "type": "string",
+            "value": "y"
+          },
+          "greatest_cross_fall": {
+            "type": "number",
+            "value": 0.06
+          }
+        }
+      },
+      {
+        "id": "corridor-length-limit-1",
+        "definitionId": "axioval:template.corridor-length-limit",
+        "name": {
+          "default": "corridor-length-limit-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "corridor lit"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way wide"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "greatest_length": {
+            "type": "quantity",
+            "value": 15,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "corridor-length-limit-2",
+        "definitionId": "axioval:template.corridor-length-limit",
+        "name": {
+          "default": "corridor-length-limit-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "corridor lit"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "greatest_one_way": {
+            "type": "quantity",
+            "value": 10,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "ramp-transition-1",
+        "definitionId": "axioval:template.ramp-transition",
+        "name": {
+          "default": "ramp-transition-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "flight *"
+          }
+        },
+        "parameters": {
+          "steep": {
+            "type": "number",
+            "value": 0.1
+          },
+          "slope": {
+            "type": "number",
+            "value": 0.08
+          },
+          "length": {
+            "type": "quantity",
+            "value": 1.5,
+            "unit": "m"
+          },
+          "flights": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "flight *"
+              }
+            }
+          },
+          "gap": {
+            "type": "quantity",
+            "value": 0.01,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "sign-size-by-distance-1",
+        "definitionId": "axioval:template.sign-size-by-distance",
+        "name": {
+          "default": "sign-size-by-distance-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "hall with sign"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "hall with small sign"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "signs": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "sign *"
+              }
+            }
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelContainedInSpatialStructure"
+            ]
+          },
+          "factor": {
+            "type": "number",
+            "value": 100
+          }
+        }
+      },
+      {
+        "id": "curve-radius-limit-1",
+        "definitionId": "axioval:template.curve-radius-limit",
+        "name": {
+          "default": "curve-radius-limit-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "bend wide"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "bend tight"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "side": {
+            "type": "string",
+            "value": "inner"
+          },
+          "radius": {
+            "type": "quantity",
+            "value": 5,
+            "unit": "m"
+          },
+          "chord": {
+            "type": "quantity",
+            "value": 4,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "device-along-route-1",
+        "definitionId": "axioval:template.device-along-route",
+        "name": {
+          "default": "device-along-route-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "room lit"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "room dark"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "exit lit"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "exit dark"
+                  }
+                }
+              ]
+            }
+          },
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "light *"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "headroom-above-way-1",
+        "definitionId": "axioval:template.headroom-above-way",
+        "name": {
+          "default": "headroom-above-way-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "path under"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "path too low"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "path open"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "above": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "duct *"
+              }
+            }
+          },
+          "height": {
+            "type": "quantity",
+            "value": 2.1,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "rest-area-interval-1",
+        "definitionId": "axioval:template.rest-area-interval",
+        "name": {
+          "default": "rest-area-interval-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way with rests"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way without rests"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "way with a short rest"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "slope": {
+            "type": "number",
+            "value": 0.03
+          },
+          "interval": {
+            "type": "quantity",
+            "value": 6,
+            "unit": "m"
+          },
+          "rest": {
+            "type": "quantity",
+            "value": 1.5,
+            "unit": "m"
+          },
+          "rests": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "way with*"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "route-through-spaces-1",
+        "definitionId": "axioval:template.route-through-spaces",
+        "name": {
+          "default": "route-through-spaces-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "room lit"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "allowed": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "corridor *"
+              }
+            }
+          },
+          "others": {
+            "type": "integer",
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "route-through-spaces-2",
+        "definitionId": "axioval:template.route-through-spaces",
+        "name": {
+          "default": "route-through-spaces-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "room lit"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "allowed": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "way *"
+              }
+            }
+          },
+          "others": {
+            "type": "integer",
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "units-served-1",
+        "definitionId": "axioval:template.units-served",
+        "name": {
+          "default": "units-served-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "landing small"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "landing large"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "doors": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "flat door *"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "inner door *"
+                  }
+                }
+              ]
+            }
+          },
+          "spaces": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "landing *"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "front room *"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "living room *"
+                  }
+                }
+              ]
+            }
+          },
+          "units": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "front room *"
+              }
+            }
+          },
+          "most": {
+            "type": "integer",
+            "value": 3
+          }
+        }
+      },
+      {
+        "id": "route-without-steps-1",
+        "definitionId": "axioval:template.route-without-steps",
+        "name": {
+          "default": "route-without-steps-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "room lit"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "room low"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.15,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "greatest_step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "greatest_slope": {
+            "type": "number",
+            "value": 0.06
+          }
+        }
+      },
+      {
+        "id": "route-without-steps-2",
+        "definitionId": "axioval:template.route-without-steps",
+        "name": {
+          "default": "route-without-steps-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "room low"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.15,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "greatest_step": {
+            "type": "quantity",
+            "value": 0.12,
+            "unit": "m"
+          },
+          "greatest_slope": {
+            "type": "number",
+            "value": 0.06
+          }
+        }
+      },
+      {
+        "id": "route-without-steps-3",
+        "definitionId": "axioval:template.route-without-steps",
+        "name": {
+          "default": "route-without-steps-3"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "corridor lit"
+          }
+        },
+        "parameters": {
+          "clear_height": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit *"
+              }
+            }
+          },
+          "greatest_step": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "greatest_slope": {
+            "type": "number",
+            "value": 0.06
+          }
+        }
+      }
+    ]
+  }
+}

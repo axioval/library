@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "rooms",
+  "name": {
+    "default": "Composites for rooms"
+  },
+  "models": [
+    {
+      "path": "models/rooms.ifc"
+    }
+  ],
+  "expect": {
+    "area-per-person-1": {
+      "failed": [
+        "1_DMTjCpXfAOJNbJbXu$bp"
+      ]
+    },
+    "area-by-class-1": {
+      "failed": [
+        "2PshlXNHbu5R9Mu4qcq_cK"
+      ]
+    },
+    "window-to-floor-ratio-1": {
+      "failed": [
+        "38MAldXJAvKuC4GhgkCkUq"
+      ]
+    },
+    "count-by-stepped-table-1": {
+      "failed": [
+        "1JVl9RcoSsyGojdO11iuWF"
+      ]
+    },
+    "volume-per-load-1": {
+      "failed": [
+        "0cobrNl5y2C$NjNCAvfqBl"
+      ]
+    },
+    "lift-size-1": {
+      "failed": [
+        "28eqKUaGEHSryzAu8aCeLZ"
+      ]
+    },
+    "absorption-by-volume-1": {
+      "failed": [
+        "2lSMJMYiInXsaFhWsk0tIy"
+      ]
+    },
+    "capacity-against-demand-1": {},
+    "capacity-against-demand-2": {
+      "failed": [
+        "0kmV5fS1$Ki8zTJPP3XUXy"
+      ]
+    },
+    "position-in-room-height-1": {
+      "failed": [
+        "3mQWG5i95cfuL0XYHOhgtn"
+      ]
+    },
+    "room-height-by-area-1": {
+      "failed": [
+        "3zWPBjPn0VJDeB9QncSoO$"
+      ]
+    },
+    "room-height-by-area-2": {},
+    "share-of-population-1": {},
+    "share-of-population-2": {
+      "failed": [
+        "0kmV5fS1$Ki8zTJPP3XUXy"
+      ]
+    },
+    "cross-ventilation-openings-1": {
+      "failed": [
+        "10eylrxpptxemOpqBKAm71"
+      ]
+    },
+    "load-per-area-1": {
+      "failed": [
+        "1nEzNPqh9E$22fyYp80GqK"
+      ]
+    },
+    "opening-per-storey-1": {
+      "failed": [
+        "38MAldXJAvKuC4GhgkCkUq"
+      ]
+    },
+    "property-order-across-doors-1": {
+      "failed": [
+        "0NMPyCnPhJp$l2ey9WsRt_"
+      ]
+    },
+    "room-depth-by-height-1": {
+      "failed": [
+        "0rlqi5tnaCTeQwCwkJTT2O"
+      ]
+    },
+    "separation-between-uses-1": {
+      "failed": [
+        "1gBil2V7wtQtunlm_RZQ2t"
+      ]
+    },
+    "size-by-door-swing-1": {
+      "failed": [
+        "0mMEYipSQqqmt6R3wZV$a0"
+      ]
+    }
+  }
+}

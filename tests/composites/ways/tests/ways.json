@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "ways",
+  "name": {
+    "default": "Composites for ways"
+  },
+  "models": [
+    {
+      "path": "models/ways.ifc"
+    }
+  ],
+  "expect": {
+    "clear-way-width-1": {
+      "failed": [
+        "3FfuDL7d7Wc5DD5EsfXFdm",
+        "3Kh2VSjySxJbRYiYw1AkFc"
+      ]
+    },
+    "clear-way-width-2": {},
+    "clear-way-width-3": {
+      "failed": [
+        "2E0Tp5rQREyCqbbkTtRr33"
+      ]
+    },
+    "walk-to-target-1": {},
+    "walk-to-target-2": {
+      "failed": [
+        "0gdS69fPJbs7ZrELcFCAB7"
+      ]
+    },
+    "vehicle-reaches-target-1": {},
+    "vehicle-reaches-target-2": {
+      "failed": [
+        "3OggS8jLDqQ3_XrpuXhzPz"
+      ]
+    },
+    "route-width-1": {},
+    "route-width-2": {
+      "failed": [
+        "0gdS69fPJbs7ZrELcFCAB7"
+      ]
+    },
+    "slope-and-cross-fall-1": {
+      "failed": [
+        "19aADQEnIC$hJhJdW_Ejq1",
+        "2PgGSHv73LR9BrqZmo7SIm"
+      ]
+    },
+    "slope-and-cross-fall-2": {},
+    "slope-and-cross-fall-3": {
+      "failed": [
+        "2PgGSHv73LR9BrqZmo7SIm"
+      ]
+    },
+    "corridor-length-limit-1": {
+      "failed": [
+        "12AUrc7s9Wgs57h_7C35_W"
+      ]
+    },
+    "corridor-length-limit-2": {
+      "failed": [
+        "12AUrc7s9Wgs57h_7C35_W"
+      ]
+    },
+    "ramp-transition-1": {
+      "failed": [
+        "2ZmAewJLNTxoq$CapqHEyY"
+      ]
+    },
+    "sign-size-by-distance-1": {
+      "failed": [
+        "1R8WQVseKgAwp4lWTjlJ3y"
+      ]
+    },
+    "curve-radius-limit-1": {
+      "failed": [
+        "3q0WRsmUrs78ytuu0jrIrb"
+      ]
+    },
+    "device-along-route-1": {
+      "failed": [
+        "390s$BsNckuS8hvhLZeXf0"
+      ]
+    },
+    "headroom-above-way-1": {
+      "failed": [
+        "3s$009y7pVL5RQkidvt5dv"
+      ]
+    },
+    "rest-area-interval-1": {
+      "failed": [
+        "0gR_AFmXml83OJrdyd5a3Z",
+        "1d$DbSPpPJhvpFGz7_Wm$$"
+      ]
+    },
+    "route-through-spaces-1": {},
+    "route-through-spaces-2": {
+      "failed": [
+        "0gdS69fPJbs7ZrELcFCAB7"
+      ]
+    },
+    "units-served-1": {
+      "failed": [
+        "2LH5JClL7HRlo3prnwU_Is"
+      ]
+    },
+    "route-without-steps-1": {
+      "failed": [
+        "2_AuBi2GEHyUiIbxQsSLYU"
+      ]
+    },
+    "route-without-steps-2": {},
+    "route-without-steps-3": {}
+  }
+}

@@ -1,0 +1,1359 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.rooms",
+    "name": {
+      "default": "Test of the composites for rooms"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "definitionPackages": [
+    "axioval:library.templates",
+    "axioval:test.rooms.definitions"
+  ],
+  "root": {
+    "id": "rooms",
+    "name": {
+      "default": "rooms"
+    },
+    "rules": [
+      {
+        "id": "area-per-person-1",
+        "definitionId": "axioval:template.area-per-person",
+        "name": {
+          "default": "area-per-person-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "office for *"
+          }
+        },
+        "parameters": {
+          "quantity": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "plan_area"
+          },
+          "persons": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.persons"
+          },
+          "first": {
+            "type": "quantity",
+            "value": 8,
+            "unit": "m2"
+          },
+          "each": {
+            "type": "quantity",
+            "value": 6,
+            "unit": "m2"
+          }
+        }
+      },
+      {
+        "id": "area-by-class-1",
+        "definitionId": "axioval:template.area-by-class",
+        "name": {
+          "default": "area-by-class-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "flat with *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToGroup"
+            ]
+          },
+          "parts": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "living room *"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "outside *"
+                  }
+                }
+              ]
+            }
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "class": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.class"
+          },
+          "factors": {
+            "type": "table",
+            "value": [
+              {
+                "class": {
+                  "type": "string",
+                  "value": "Living"
+                },
+                "factor": {
+                  "type": "number",
+                  "value": 1.0
+                }
+              },
+              {
+                "class": {
+                  "type": "string",
+                  "value": "Balcony"
+                },
+                "factor": {
+                  "type": "number",
+                  "value": 0.5
+                }
+              }
+            ]
+          },
+          "least": {
+            "type": "quantity",
+            "value": 35,
+            "unit": "m2"
+          }
+        }
+      },
+      {
+        "id": "window-to-floor-ratio-1",
+        "definitionId": "axioval:template.window-to-floor-ratio",
+        "name": {
+          "default": "window-to-floor-ratio-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "bright room"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "dim room"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelSpaceBoundary"
+            ]
+          },
+          "windows": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "window *"
+              }
+            }
+          },
+          "window_area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "plan_area"
+          },
+          "least": {
+            "type": "number",
+            "value": 0.125
+          }
+        }
+      },
+      {
+        "id": "count-by-stepped-table-1",
+        "definitionId": "axioval:template.count-by-stepped-table",
+        "name": {
+          "default": "count-by-stepped-table-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "storey with *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelContainedInSpatialStructure"
+            ]
+          },
+          "counted": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "toilet *"
+              }
+            }
+          },
+          "base": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.persons"
+          },
+          "numbers": {
+            "type": "table",
+            "value": [
+              {
+                "up_to": {
+                  "type": "number",
+                  "value": 25.0
+                },
+                "number": {
+                  "type": "number",
+                  "value": 2.0
+                }
+              },
+              {
+                "up_to": {
+                  "type": "number",
+                  "value": 50.0
+                },
+                "number": {
+                  "type": "number",
+                  "value": 3.0
+                }
+              },
+              {
+                "number": {
+                  "type": "number",
+                  "value": 5.0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "volume-per-load-1",
+        "definitionId": "axioval:template.volume-per-load",
+        "name": {
+          "default": "volume-per-load-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "boiler room"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "open boiler room"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "load": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.power"
+          },
+          "each": {
+            "type": "quantity",
+            "value": 4,
+            "unit": "m3"
+          },
+          "openings": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "gap *"
+              }
+            }
+          },
+          "rooms": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "hall beside"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "open boiler room"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "lift-size-1",
+        "definitionId": "axioval:template.lift-size",
+        "name": {
+          "default": "lift-size-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "car *"
+          }
+        },
+        "parameters": {
+          "class": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.class"
+          },
+          "sizes": {
+            "type": "table",
+            "value": [
+              {
+                "class": {
+                  "type": "string",
+                  "value": "Bed"
+                },
+                "width": {
+                  "type": "quantity",
+                  "value": 1.1,
+                  "unit": "m"
+                },
+                "length": {
+                  "type": "quantity",
+                  "value": 2.1,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "absorption-by-volume-1",
+        "definitionId": "axioval:template.absorption-by-volume",
+        "name": {
+          "default": "absorption-by-volume-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "quiet classroom"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "loud classroom"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelSpaceBoundary"
+            ]
+          },
+          "surfaces": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "ceiling *"
+              }
+            }
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "plan_area"
+          },
+          "coefficient": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.alpha"
+          },
+          "a": {
+            "type": "number",
+            "value": 3.2
+          },
+          "b": {
+            "type": "number",
+            "value": 1.17
+          }
+        }
+      },
+      {
+        "id": "capacity-against-demand-1",
+        "definitionId": "axioval:template.capacity-against-demand",
+        "name": {
+          "default": "capacity-against-demand-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "house with a plant"
+          }
+        },
+        "parameters": {
+          "providers": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "boiler"
+              }
+            }
+          },
+          "capacity": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.power"
+          },
+          "users": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "radiator *"
+              }
+            }
+          },
+          "demand": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.power"
+          },
+          "factor": {
+            "type": "number",
+            "value": 1.0
+          }
+        }
+      },
+      {
+        "id": "capacity-against-demand-2",
+        "definitionId": "axioval:template.capacity-against-demand",
+        "name": {
+          "default": "capacity-against-demand-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "house with a plant"
+          }
+        },
+        "parameters": {
+          "providers": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "boiler"
+              }
+            }
+          },
+          "capacity": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.power"
+          },
+          "users": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "radiator *"
+              }
+            }
+          },
+          "demand": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.power"
+          },
+          "factor": {
+            "type": "number",
+            "value": 1.2
+          }
+        }
+      },
+      {
+        "id": "position-in-room-height-1",
+        "definitionId": "axioval:template.position-in-room-height",
+        "name": {
+          "default": "position-in-room-height-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "vent high"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "vent low"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelSpaceBoundary:backward"
+            ]
+          },
+          "rooms": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "garage"
+              }
+            }
+          },
+          "from": {
+            "type": "number",
+            "value": 0.67
+          },
+          "to": {
+            "type": "number",
+            "value": 1.0
+          }
+        }
+      },
+      {
+        "id": "room-height-by-area-1",
+        "definitionId": "axioval:template.room-height-by-area",
+        "name": {
+          "default": "room-height-by-area-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "small hall"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "large hall"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "heights": {
+            "type": "table",
+            "value": [
+              {
+                "area": {
+                  "type": "quantity",
+                  "value": 50,
+                  "unit": "m2"
+                },
+                "height": {
+                  "type": "quantity",
+                  "value": 2.5,
+                  "unit": "m"
+                }
+              },
+              {
+                "height": {
+                  "type": "quantity",
+                  "value": 2.75,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "room-height-by-area-2",
+        "definitionId": "axioval:template.room-height-by-area",
+        "name": {
+          "default": "room-height-by-area-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "small hall"
+          }
+        },
+        "parameters": {
+          "height": {
+            "type": "quantity",
+            "value": 2.2,
+            "unit": "m"
+          },
+          "share": {
+            "type": "number",
+            "value": 0.5
+          }
+        }
+      },
+      {
+        "id": "share-of-population-1",
+        "definitionId": "axioval:template.share-of-population",
+        "name": {
+          "default": "share-of-population-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "house with a plant"
+          }
+        },
+        "parameters": {
+          "population": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "first dwelling *"
+              }
+            }
+          },
+          "met": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:test.set",
+              "property": "axioval:test.accessible",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "yes"
+              }
+            }
+          },
+          "least": {
+            "type": "number",
+            "value": 0.1
+          }
+        }
+      },
+      {
+        "id": "share-of-population-2",
+        "definitionId": "axioval:template.share-of-population",
+        "name": {
+          "default": "share-of-population-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "house with a plant"
+          }
+        },
+        "parameters": {
+          "population": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "second dwelling *"
+              }
+            }
+          },
+          "met": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:test.set",
+              "property": "axioval:test.accessible",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "yes"
+              }
+            }
+          },
+          "least": {
+            "type": "number",
+            "value": 0.1
+          }
+        }
+      },
+      {
+        "id": "cross-ventilation-openings-1",
+        "definitionId": "axioval:template.cross-ventilation-openings",
+        "name": {
+          "default": "cross-ventilation-openings-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "cross shutter 0"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "one-sided shutter 0"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelSpaceBoundary:backward",
+              "IfcRelSpaceBoundary"
+            ]
+          },
+          "openings": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* shutter *"
+              }
+            }
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "least": {
+            "type": "quantity",
+            "value": 0.8,
+            "unit": "m2"
+          },
+          "distance": {
+            "type": "quantity",
+            "value": 10,
+            "unit": "m"
+          },
+          "tolerance": {
+            "type": "quantity",
+            "value": 20,
+            "unit": "deg"
+          }
+        }
+      },
+      {
+        "id": "load-per-area-1",
+        "definitionId": "axioval:template.load-per-area",
+        "name": {
+          "default": "load-per-area-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "light store"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "full store"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelContainedInSpatialStructure"
+            ]
+          },
+          "parts": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "goods *"
+              }
+            }
+          },
+          "load": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.load"
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "plan_area"
+          },
+          "limit": {
+            "type": "number",
+            "value": 50.0
+          }
+        }
+      },
+      {
+        "id": "opening-per-storey-1",
+        "definitionId": "axioval:template.opening-per-storey",
+        "name": {
+          "default": "opening-per-storey-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "bright room"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "dim room"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelSpaceBoundary"
+            ]
+          },
+          "openings": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "window *"
+              }
+            }
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "least": {
+            "type": "quantity",
+            "value": 1.5,
+            "unit": "m2"
+          }
+        }
+      },
+      {
+        "id": "property-order-across-doors-1",
+        "definitionId": "axioval:template.property-order-across-doors",
+        "name": {
+          "default": "property-order-across-doors-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "theatre door *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.adjacent-space"
+            ]
+          },
+          "first": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "theatre good"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "theatre bad"
+                  }
+                }
+              ]
+            }
+          },
+          "second": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "corridor good"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "corridor bad"
+                  }
+                }
+              ]
+            }
+          },
+          "value": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.pressure"
+          },
+          "step": {
+            "type": "quantity",
+            "value": 5,
+            "unit": "1"
+          }
+        }
+      },
+      {
+        "id": "room-depth-by-height-1",
+        "definitionId": "axioval:template.room-depth-by-height",
+        "name": {
+          "default": "room-depth-by-height-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "shallow room"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "deep room"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "windows": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "front of *"
+              }
+            }
+          },
+          "factor": {
+            "type": "number",
+            "value": 3.0
+          }
+        }
+      },
+      {
+        "id": "separation-between-uses-1",
+        "definitionId": "axioval:template.separation-between-uses",
+        "name": {
+          "default": "separation-between-uses-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "party wall"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "thin party wall"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.adjacent-across"
+            ]
+          },
+          "first": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "flat A *"
+              }
+            }
+          },
+          "second": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "flat B *"
+              }
+            }
+          },
+          "value": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.insulation"
+          },
+          "least": {
+            "type": "number",
+            "value": 53.0
+          }
+        }
+      },
+      {
+        "id": "size-by-door-swing-1",
+        "definitionId": "axioval:template.size-by-door-swing",
+        "name": {
+          "default": "size-by-door-swing-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "door of *"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "door opening outwards"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.adjacent-space"
+            ]
+          },
+          "cubicles": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "* cubicle"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "cubicle *"
+                  }
+                }
+              ]
+            }
+          },
+          "inwards": {
+            "type": "quantity",
+            "value": 1.5,
+            "unit": "m"
+          },
+          "outwards": {
+            "type": "quantity",
+            "value": 1.2,
+            "unit": "m"
+          }
+        }
+      }
+    ]
+  }
+}
