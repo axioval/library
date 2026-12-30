@@ -1,5 +1,10 @@
 # Accessibility, DIN 18040-1 / Barrierefreiheit, DIN 18040-1
 
+This package covers the edition DIN 18040-1:2010-10, which the German model list of
+technical building rules (MVV TB 2025/1) names with its date. According to the
+publisher's register, read on 2026-12-29, DIN 18040-1:2027-01 has replaced it. Its text
+has not been compared, so these rules make no statement about it.
+
 | Rule | Looks at | Requires |
 | --- | --- | --- |
 | `turning-maneuvering-1500` | spaces marked accessible, or assigned | a free area of 1.50 m by 1.50 m |
@@ -22,6 +27,11 @@ overall width where the model does not describe its leaves, are values of this
 profile. The route rule measures the space and not what stands in it.
 
 ## Deutsch
+
+Dieses Paket gilt für die Ausgabe DIN 18040-1:2010-10, die die Muster-Verwaltungsvorschrift
+Technische Baubestimmungen (MVV TB 2025/1) mit Datum nennt. Nach dem Verzeichnis des
+Verlags, gelesen am 2026-12-29, ist sie durch DIN 18040-1:2027-01 ersetzt. Deren Text
+wurde nicht verglichen; zu ihr sagen diese Regeln nichts aus.
 
 Als barrierefrei gilt, was im Modell `HandicapAccessible` trägt. Ob sich Menschen
 begegnen oder wenden, steht in keinem Modell; diese Fälle ordnet ein Projekt über

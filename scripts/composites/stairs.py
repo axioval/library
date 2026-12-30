@@ -33,6 +33,7 @@ from kit import (
     steps,
     table,
     unit,
+    when,
     whole,
     words,
 )
@@ -43,7 +44,6 @@ BAND_TO = length("Band to", "Bereich bis", "The height up to which it counts; wi
 RAILS = "rails=@rails;reach_across=@across;reach_above=@above;of=@of"
 #: How a going differs from the one below it; none beside a step without one.
 CHANGE = f("going") - before(f("going"))
-ALL = coalesce(f("reach") >= P("extension"), True)
 
 COMPOSITES = [
     Composite(
@@ -74,14 +74,15 @@ COMPOSITES = [
         {
             "barriers": objects("Barriers", "Umwehrungen", "The railings, parapets and walls that guard an edge.", "Die Geländer, Brüstungen und Wände, die eine Kante sichern."),
             "landings": objects("Floors below", "Böden darunter", "The floors one would fall onto.", "Die Böden, auf die man fallen würde."),
+            "ground": length("Ground", "Gelände", "The height of the ground in the model, onto which one falls where no floor lies below; without it such a fall has no end.", "Die Höhe des Geländes im Modell, auf das man fällt, wo kein Boden darunter liegt; ohne Angabe hat ein solcher Absturz kein Ende.", optional=True),
             "gap": length("Gap", "Spalt", "The widest gap in or beside a barrier that still guards.", "Der breiteste Spalt in oder neben einer Umwehrung, der noch sichert."),
             "landing_gap": length("Gap to a floor below", "Spalt zum Boden darunter", "How far from the edge a floor below may begin to catch the fall.", "Wie weit von der Kante ein Boden darunter beginnen darf, um den Sturz aufzufangen."),
             "landing_width": length("Width of a floor below", "Breite eines Bodens darunter", "How wide it has to be to stand on.", "Wie breit er sein muss, um darauf zu stehen."),
             "heights": table(
                 "Heights",
                 "Höhen",
-                "The least height of the barrier up to each depth of fall; a row without a depth holds beyond the last, and a fall no floor below catches is as deep as none.",
-                "Die kleinste Höhe der Umwehrung bis zu jeder Absturztiefe; eine Zeile ohne Tiefe gilt darüber hinaus, auch wo kein Boden den Sturz auffängt.",
+                "The least height of the barrier up to each depth of fall; a row without a depth holds beyond the last.",
+                "Die kleinste Höhe der Umwehrung bis zu jeder Absturztiefe; eine Zeile ohne Tiefe gilt darüber hinaus.",
                 ("fall", "quantity", False, "Fall up to", "Absturz bis"),
                 ("height", "quantity", True, "Least height", "Kleinste Höhe"),
             ),
@@ -89,7 +90,7 @@ COMPOSITES = [
         over(
             "none",
             "guard_edges;barrier_gap=@gap;platform_gap=@gap;landing_gap=@landing_gap;landing_width=@landing_width;climb_distance=0;climb_side=0;barriers=@barriers;landings=@landings",
-            coalesce(f("guarded_height"), unit(0, "m")) < lookup("heights", "height", {"fall": "upTo"}, fall=coalesce(f("landing_fall"), unit(1000, "m"))),
+            coalesce(f("guarded_height"), unit(0, "m")) < lookup("heights", "height", {"fall": "upTo"}, fall=coalesce(f("landing_fall"), call("min", f("start_z"), f("end_z")) - P("ground"), unit(1000, "m"))),
         ).called("every edge guarded"),
     ),
     Composite(
@@ -111,14 +112,17 @@ COMPOSITES = [
             "second_most": length("Second rail at most", "Zweiter Handlauf höchstens", "Its greatest height.", "Seine größte Höhe.", optional=True),
             "extension": length("Past the ends", "Über die Enden", "How far a rail goes on past the first and the last step.", "Wie weit ein Handlauf über die erste und die letzte Stufe hinausgeht.", optional=True),
         },
-        over("all", "handrail_stretches;" + RAILS, f("sides") >= P("sides")).called("rails on enough sides")
+        # Where a rail cannot be measured, `measured` is open and says why.
+        over("all", "handrail_stretches;" + RAILS, when(f("measured"), coalesce(f("sides"), 0.0) >= P("sides"), True)).called("rails on enough sides")
         & over(
-            "all",
+            "none",
             "rail_heights;" + RAILS,
-            ((f("lowest") >= P("least")) & (f("highest") <= P("most")))
-            | coalesce((f("lowest") >= P("second_least")) & (f("highest") <= P("second_most")), False),
+            ~(
+                ((f("lowest") >= P("least")) & (f("highest") <= P("most")))
+                | coalesce((f("lowest") >= P("second_least")) & (f("highest") <= P("second_most")), False)
+            ),
         ).called("rails at the right height")
-        & implies(defined(P("extension")), over("all", "rail_extensions;" + RAILS, ALL)).called("rails past the ends"),
+        & implies(defined(P("extension")), over("none", "rail_extensions;" + RAILS, f("reach") < P("extension"))).called("rails past the ends"),
     ),
     Composite(
         "ladder-geometry",
@@ -142,6 +146,26 @@ COMPOSITES = [
         & coalesce(m("distance;to=@walls;projection=horizontal") >= P("distance"), True).called("far enough from the wall")
         & implies(defined(P("above")), over("any", "ladder_rungs", f("last") & (f("above") >= P("above")))).called("stiles above the last rung")
         & implies(defined(P("climb")) & (m("extent_z") > coalesce(P("climb"), unit(0, "m"))), coalesce(m("count_within;to=@protection;radius=1"), 0) >= 1).called("protected where high"),
+    ),
+    Composite(
+        "window-by-fall-height",
+        ("Window above a fall", "Fenster über einem Absturz"),
+        (
+            "A window of a storey above a height has a sill that is high enough, or a barrier before it.",
+            "Ein Fenster eines Geschosses über einer Höhe hat eine genügend hohe Brüstung oder eine Umwehrung davor.",
+        ),
+        {
+            "storey": steps("Path to the storey", "Weg zum Geschoss", "The relationship steps from the window to its storey.", "Die Beziehungsschritte vom Fenster zu seinem Geschoss."),
+            "ground": length("Ground", "Gelände", "The height of the ground in the model.", "Die Höhe des Geländes im Modell."),
+            "fall": length("Fall", "Absturzhöhe", "The height of the storey above the ground from which it is needed.", "Die Höhe des Geschosses über dem Gelände, ab der es verlangt ist."),
+            "sill": length("Least sill", "Kleinste Brüstungshöhe", "Above the floor of the storey.", "Über dem Boden des Geschosses."),
+            "barriers": objects("Barriers", "Umwehrungen", "The bars and railings that guard in place of the sill.", "Die Stangen und Geländer, die statt der Brüstung sichern.", default=NOTHING),
+            "reach": length("Reach", "Reichweite", "How far from the window a barrier may stand.", "Wie weit vor dem Fenster eine Umwehrung stehen darf."),
+        },
+        implies(
+            m("level_elevation;path=@storey") - P("ground") > P("fall"),
+            (m("bottom_above_level;path=@storey") >= P("sill")).called("sill high enough") | (m("count_within;to=@barriers;radius=@reach") >= 1).called("a barrier before it"),
+        ),
     ),
     Composite(
         "property-by-height",
@@ -366,6 +390,11 @@ for name, east, sides, high in (("flight with two rails", 30, 2, 0.88), ("flight
         rail(f"handrail {side} of {name}", east - 0.06 + side * 1.32, 60, high, 0.35)
 
 
+# A rail that runs along the flight and stops with it.
+flight("flight with a plain rail", 60, 60, *EVEN)
+s.put("IfcRailing", "plain handrail", s.swept([(59.95, 60, 1.05), (59.95, 61.68, 1.05 + 0.17 * 6)], 0.02), "$,.HANDRAIL.")
+
+
 def ladder(name: str, east: float, wall: float, spacings: list[float]) -> None:
     """A ladder before a wall, its stiles 1.1 m higher than its last rung."""
     s.put("IfcWall", f"wall behind {name}", s.box((east - 1, east + 2), (80 + wall, 80.3 + wall), (0, 6)))
@@ -418,11 +447,27 @@ GUARD = {
     "barriers": names("parapet *"), "landings": names("ground"), "gap": q(0.12, "m"), "landing_gap": q(0.3, "m"), "landing_width": q(0.5, "m"),
     "heights": rows({"fall": q(1.0, "m"), "height": q(0, "m")}, {"fall": q(12, "m"), "height": q(0.9, "m")}, {"height": q(1.1, "m")}),
 }
+# Windows on the ground, and four metres up: with a high sill, a low one, and a bar before the low one.
+for storey, height in (("ground storey", 0.0), ("upper storey", 4.0)):
+    s.root("IfcBuildingStorey", storey, "$", s.placed(0, 0, height), "$", "$", ".ELEMENT.", repr(height))
+for name, storey, x, z in (("low window below", "ground storey", 0, 0.4), ("high window", "upper storey", 3, 4.9), ("low window", "upper storey", 6, 4.4), ("low window with a bar", "upper storey", 9, 4.4)):
+    s.put("IfcWindow", name, s.box((x, x + 1), (180, 180.1), (z, z + 1)))
+    s.relate("IfcRelContainedInSpatialStructure", storey, [name], parts_last=False)
+s.put("IfcRailing", "bar", s.box((9, 10), (180.15, 180.2), (4.9, 4.95)), "$,.GUARDRAIL.")
+
 CASES = [
+    Case(
+        "window-by-fall-height",
+        ["low window*", "high window"],
+        {"storey": path("IfcRelContainedInSpatialStructure:backward"), "ground": q(0, "m"), "fall": q(1, "m"), "sill": q(0.8, "m"), "barriers": names("bar"), "reach": q(0.2, "m")},
+        fails=["low window"],
+    ),
     Case("barrier-opening-limit", ["railing with close bars", "railing with wide bars"], {"surfaces": FLOORS, "from": q(0, "m"), "to": q(0.9, "m"), "sphere": q(0.12, "m"), "gap": q(0.12, "m")}, fails=["railing with wide bars"]),
     Case("guard-by-fall-height", ["low stage", "terrace *"], GUARD, fails=["terrace without", "terrace with low parapet"]),
+    Case("guard-by-fall-height", ["low stage", "terrace without"], {key: of for key, of in GUARD.items() if key != "landings"} | {"landings": names("no floor at all"), "ground": q(0, "m")}, fails=["terrace without"]),
     Case("handrail-height-and-count", ["flight with two rails", "flight with one rail", "flight with low rails"], RAILED, fails=["flight with one rail", "flight with low rails"]),
     Case("handrail-height-and-count", ["flight with two rails", "flight with low rails"], RAILED | {"second_least": q(0.55, "m"), "second_most": q(0.7, "m"), "extension": q(0.3, "m")}),
+    Case("handrail-height-and-count", ["flight with a plain rail", "even flight"], RAILED | {"rails": names("plain handrail"), "sides": I(1)}, fails=["even flight"]),
     Case("handrail-height-and-count", ["flight with two rails"], RAILED | {"extension": q(0.5, "m")}, fails=["flight with two rails"]),
     Case("ladder-geometry", ["good ladder", "high ladder", "ladder *"], LADDER, fails=["ladder near the wall", "ladder with uneven rungs", "high ladder"]),
     Case("property-by-height", ["pane *"], {"height": MEASURED("bottom"), "from": q(2, "m"), "property": reads("glass"), "value": T("laminated")}, fails=["pane high of float glass"]),

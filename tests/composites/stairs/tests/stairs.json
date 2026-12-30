@@ -10,6 +10,11 @@
     }
   ],
   "expect": {
+    "window-by-fall-height-1": {
+      "failed": [
+        "3XX9KHJme45GW78qmiWZ$a"
+      ]
+    },
     "barrier-opening-limit-1": {
       "failed": [
         "0RLKNIDKn9TYHqBiI0$XyX"
@@ -21,6 +26,11 @@
         "16sr7R_WbeBAQhtZTAgq4B"
       ]
     },
+    "guard-by-fall-height-2": {
+      "failed": [
+        "16sr7R_WbeBAQhtZTAgq4B"
+      ]
+    },
     "handrail-height-and-count-1": {
       "failed": [
         "1D70PwViUPWc71RIWdIxlQ",
@@ -29,6 +39,11 @@
     },
     "handrail-height-and-count-2": {},
     "handrail-height-and-count-3": {
+      "failed": [
+        "1WaH0bivRK852bwjfz_2HK"
+      ]
+    },
+    "handrail-height-and-count-4": {
       "failed": [
         "12orqMa0iTAOMj$306ZFI2"
       ]

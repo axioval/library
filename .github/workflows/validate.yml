@@ -28,8 +28,12 @@ jobs:
         run: |
           source scripts/tools.env
           rustup toolchain install stable --profile minimal
-          cargo +stable install --locked --root ~/engine \
-            axioval-cli --version "$ENGINE_VERSION"
+          if [[ -n "${ENGINE_REVISION:-}" ]]; then
+            from=(--git https://github.com/axioval/engine --rev "$ENGINE_REVISION" axioval-cli)
+          else
+            from=(axioval-cli --version "$ENGINE_VERSION")
+          fi
+          cargo +stable install --locked --root ~/engine "${from[@]}"
       - run: AXIOVAL=~/engine/bin/axioval ./scripts/build.sh
       - name: Upload the archives
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

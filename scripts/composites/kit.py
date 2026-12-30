@@ -446,6 +446,8 @@ class Scene:
     lines: list[str] = field(default_factory=list)
     ids: dict[str, int] = field(default_factory=dict)
     count: int = 100
+    #: Where the whole model stands and how far it is turned: x, y, z and degrees.
+    stands: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
     #: The heights of the ground beside the model, each kind by its points.
     ground: dict[str, str] = field(default_factory=dict)
     #: The context zones beside it, as GeoJSON features.
@@ -525,13 +527,20 @@ class Scene:
         shape = self.add(f"IFCSHAPEREPRESENTATION(#5,'Body','{kind}',(#{item}))")
         return self.add(f"IFCPRODUCTDEFINITIONSHAPE($,$,(#{shape}))")
 
-    def prism(self, ring: list[tuple[float, float]], low: float, high: float) -> int:
-        """A body over an outline, standing between two heights."""
-        points = ",".join(f"({x!r},{y!r})" for x, y in ring)
+    def _ring(self, ring: list[tuple[float, float]]) -> str:
+        points = ",".join(f"({float(x)!r},{float(y)!r})" for x, y in ring)
         line = self.add(f"IFCCARTESIANPOINTLIST2D(({points}))")
         order = ",".join(str(index % len(ring) + 1) for index in range(len(ring) + 1))
-        curve = self.add(f"IFCINDEXEDPOLYCURVE(#{line},(IFCLINEINDEX(({order}))),.F.)")
-        profile = self.add(f"IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,#{curve})")
+        return f"#{self.add(f'IFCINDEXEDPOLYCURVE(#{line},(IFCLINEINDEX(({order}))),.F.)')}"
+
+    def prism(self, ring: list[tuple[float, float]], low: float, high: float, holes: list[list[tuple[float, float]]] | None = None) -> int:
+        """A body over an outline, standing between two heights, with holes through it."""
+        curve = self._ring(ring)
+        if holes:
+            inner = ",".join(self._ring(hole) for hole in holes)
+            profile = self.add(f"IFCARBITRARYPROFILEDEFWITHVOIDS(.AREA.,$,{curve},({inner}))")
+        else:
+            profile = self.add(f"IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,{curve})")
         origin = self.add(f"IFCCARTESIANPOINT((0.,0.,{float(low)!r}))")
         place = self.add(f"IFCAXIS2PLACEMENT3D(#{origin},$,$)")
         solid = self.add(f"IFCEXTRUDEDAREASOLID(#{profile},#{place},#4,{float(high - low)!r})")
@@ -621,7 +630,7 @@ class Scene:
         origin = self.add(f"IFCCARTESIANPOINT(({float(x)!r},{float(y)!r},{float(z)!r}))")
         ahead = self.add(f"IFCDIRECTION(({cosine!r},{sine!r},0.))")
         axes = self.add(f"IFCAXIS2PLACEMENT3D(#{origin},#4,#{ahead})")
-        return f"#{self.add(f'IFCLOCALPLACEMENT($,#{axes})')}"
+        return f"#{self.add(f'IFCLOCALPLACEMENT(#13,#{axes})')}"
 
     #: What follows the representation, by the kind of element.
     TAILS = {
@@ -751,6 +760,19 @@ class Scene:
         usage = self.add(f"IFCMATERIALLAYERSETUSAGE(#{whole},.AXIS{axis}.,{sense},0.,$)")
         self.add(f"IFCRELASSOCIATESMATERIAL('{self.guid('layers of ' + name)}',$,$,$,(#{self.ids[name]}),#{usage})")
 
+    def _frame(self) -> list[str]:
+        """The placement all others stand in."""
+        if self.stands == (0.0, 0.0, 0.0, 0.0):
+            return ["#13=IFCLOCALPLACEMENT($,#2);"]
+        x, y, z, degrees = self.stands
+        sine, cosine = turn(degrees)
+        return [
+            f"#17=IFCCARTESIANPOINT(({x!r},{y!r},{z!r}));",
+            f"#18=IFCDIRECTION(({cosine!r},{sine!r},0.));",
+            "#19=IFCAXIS2PLACEMENT3D(#17,#4,#18);",
+            "#13=IFCLOCALPLACEMENT($,#19);",
+        ]
+
     def write(self) -> str:
         head = [
             "ISO-10303-21;",
@@ -775,7 +797,7 @@ class Scene:
             "#16=IFCDERIVEDUNIT((#14,#15),.VOLUMETRICFLOWRATEUNIT.,$,$);",
             "#10=IFCUNITASSIGNMENT((#6,#7,#8,#9,#12,#16));",
             f"#11=IFCPROJECT('{guid(self.name)}',$,'{self.name}',$,$,$,$,(#5),#10);",
-            "#13=IFCLOCALPLACEMENT($,#2);",
+            *self._frame(),
         ]
         return "\n".join([*head, *self.lines, "ENDSEC;", "END-ISO-10303-21;", ""])
 

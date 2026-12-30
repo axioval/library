@@ -1,0 +1,27 @@
+/// A railing whose body cannot be read. Written by `scripts/models/fall_protection.py`.
+amends "@mcs/Tests.pkl"
+
+id = "unreadable-railing"
+name {
+  default = "A railing whose body cannot be read"
+  translations { ["de"] = "Ein Geländer, dessen Körper nicht lesbar ist" }
+}
+models { new { path = "models/unreadable-railing.ifc" } }
+expect {
+  ["floor-edge-guarded"] {
+    notEvaluated {
+      "34tExcN2TGLNwldRym0O8n"  // floor below
+      "0mZrhhOQVstmTGE5W_Dp6f"  // gallery
+    }
+  }
+  ["railing-footholds"] {
+    notEvaluated {
+      "1FOAAFGMrqTyyashEfOb7Y"  // unreadable railing
+    }
+  }
+  ["railing-openings"] {
+    notEvaluated {
+      "1FOAAFGMrqTyyashEfOb7Y"  // unreadable railing
+    }
+  }
+}

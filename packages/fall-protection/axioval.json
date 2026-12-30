@@ -1,0 +1,6 @@
+{
+  "$schema": "https://axioval.github.io/mcs/contract/0.2.0/manifest.schema.json",
+  "manifestVersion": "0.2.0",
+  "ruleset": "ruleset.pkl",
+  "definitions": ["definitions.pkl"]
+}

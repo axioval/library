@@ -1,0 +1,191 @@
+/// Guards at the edges of floors and around openings in them, on stairs and at
+/// windows. An editable example policy, not a statement of any regulation.
+amends "@mcs/RuleSets.pkl"
+
+import "@mcs/Citations.pkl"
+import "@mcs/SelectorValues.pkl"
+import "@mcs/Selectors.pkl"
+import "@mcs/Values.pkl"
+
+import "../Common.pkl"
+import "Limits.pkl"
+
+schemaVersion = "0.2.0"
+
+local policy = "axioval:fall-protection.project-policy"
+
+package {
+  id = "axioval:specification.fall-protection"
+  version = Common.version
+  name = Common.text("Fall protection", "Absturzsicherung")
+  description = Common.text(
+    "Guards at the edges of floors of any outline, around openings in them, on stairs and at windows.",
+    "Umwehrungen an den Kanten von Decken jeden Umrisses, um Öffnungen darin, an Treppen und an Fenstern."
+  )
+  repository = Common.repository
+  license = Common.license
+  authors { "Axioval contributors" }
+}
+
+sources {
+  [policy] {
+    kind = "projectPolicy"
+    designation = "Axioval fall-protection example project policy"
+    title = Common.text(
+      "Fall-protection example project policy", "Beispielhafte Projektvorgabe Absturzsicherung"
+    )
+    publisher = "Axioval"
+  }
+}
+
+definitionPackages {
+  "axioval:specification.fall-protection.definitions"
+  Common.templates
+}
+
+local slab = Common.type("axioval:fall.slab")
+local railing = Common.type("axioval:fall.railing")
+local flight = Common.type("axioval:fall.flight")
+/// A railing that guards, unlike a handrail alone.
+local guard = Common.both(
+  railing,
+  new Selectors.NotSelector {
+    operand = new Selectors.PropertySelector {
+      propertySet = "axioval:attributes"
+      property = "axioval:fall.predefined-type"
+      operator = "equals"
+      value = new Values.StringValue { value = "HANDRAIL" }
+    }
+  }
+)
+local walkedOn = Common.either(slab, flight)
+local barrier = Common.either(railing, Common.type("axioval:fall.wall"))
+
+local function picks(selector: Selectors.Selector): SelectorValues.SelectorValue = new { value = selector }
+local function text(value_: String): Values.StringValue = new { value = value_ }
+
+local function example(section: String): Citations.Citation = Common.cited(
+  "example", policy,
+  new Listing { new Citations.Locator { kind = "section"; value = section } },
+  Common.text(
+    "Editable example values, not those of any regulation.",
+    "Bearbeitbare Beispielwerte, nicht die einer Vorschrift."
+  )
+)
+
+root {
+  id = "fall-protection"
+  name = Common.text("Fall protection", "Absturzsicherung")
+  rules {
+    new {
+      id = "floor-edge-guarded"
+      definitionId = "axioval:template.guard-by-fall-height"
+      name = Common.text(
+        "Every edge of a floor above a fall has a guard",
+        "Jede Kante einer Decke über einem Absturz hat eine Umwehrung"
+      )
+      description = Common.text(
+        "The outer edge and that of every opening in the floor, whatever its outline and however it is turned. The fall ends on a floor below that is wide enough, or on the ground. Railings and walls guard; a cover laid over an opening does not count.",
+        "Die Außenkante und die jeder Öffnung in der Decke, welchen Umriss sie auch hat und wie sie auch gedreht ist. Der Absturz endet auf einem genügend breiten Boden darunter oder auf dem Gelände. Geländer und Wände sichern; eine über die Öffnung gelegte Abdeckung zählt nicht."
+      )
+      parameters {
+        ["barriers"] = picks(barrier)
+        ["landings"] = picks(walkedOn)
+        ["ground"] = Limits.ground
+        ["gap"] = Limits.gap
+        ["landing_gap"] = Limits.landingGap
+        ["landing_width"] = Limits.landingWidth
+        ["heights"] = new Values.TableValue {
+          value {
+            new { ["fall"] = Limits.fall; ["height"] = new Values.QuantityValue { value = 0; unit = "m" } }
+            new { ["fall"] = Limits.deepFall; ["height"] = Limits.guard }
+            new { ["height"] = Limits.highGuard }
+          }
+        }
+      }
+      applicability = slab
+      citations { example("Floors") }
+      tags { "geometry" }
+    }
+    new {
+      id = "railing-openings"
+      definitionId = "axioval:template.barrier-opening-limit"
+      name = Common.text(
+        "No large sphere passes a railing", "Durch ein Geländer passt keine große Kugel"
+      )
+      parameters {
+        ["surfaces"] = picks(walkedOn)
+        ["from"] = new Values.QuantityValue { value = 0; unit = "m" }
+        ["to"] = Limits.guard
+        ["sphere"] = Limits.sphere
+        ["gap"] = Limits.gap
+      }
+      applicability = guard
+      citations { example("Railings") }
+      tags { "geometry" }
+    }
+    new {
+      id = "railing-footholds"
+      definitionId = "axioval:template.barrier-foothold"
+      name = Common.text("A railing offers nothing to climb", "Ein Geländer bietet keine Trittstelle")
+      parameters {
+        ["surfaces"] = picks(walkedOn)
+        ["from"] = Limits.climbFrom
+        ["to"] = Limits.climbTo
+        ["depth"] = Limits.foothold
+      }
+      applicability = guard
+      citations { example("Railings") }
+      tags { "geometry" }
+    }
+    new {
+      id = "stair-handrail"
+      definitionId = "axioval:template.handrail-height-and-count"
+      name = Common.text(
+        "A flight that rises far enough has a handrail", "Ein Lauf mit genügend Höhe hat einen Handlauf"
+      )
+      parameters {
+        ["rails"] = picks(railing)
+        ["across"] = new Values.QuantityValue { value = 0.2; unit = "m" }
+        ["above"] = new Values.QuantityValue { value = 1.3; unit = "m" }
+        ["sides"] = new Values.IntegerValue { value = 1 }
+        ["least"] = Limits.handrail
+        ["most"] = Limits.handrailMost
+      }
+      applicability = Common.both(
+        flight,
+        new Selectors.PropertySelector {
+          propertySet = "axioval:measured"
+          property = "extent_z"
+          operator = "greaterThan"
+          value = Limits.flightRise
+        }
+      )
+      citations { example("Stairs") }
+      tags { "geometry" }
+    }
+    new {
+      id = "window-sill"
+      definitionId = "axioval:template.window-by-fall-height"
+      name = Common.text(
+        "A window above a fall has a sill or a barrier",
+        "Ein Fenster über einem Absturz hat eine Brüstung oder eine Umwehrung"
+      )
+      description = Common.text(
+        "The fall is taken as the height of the window's storey above the ground, whatever lies below the window.",
+        "Als Absturz gilt die Höhe des Geschosses über dem Gelände, was auch immer unter dem Fenster liegt."
+      )
+      parameters {
+        ["storey"] = new Values.StringListValue { value { "IfcRelContainedInSpatialStructure:backward" } }
+        ["ground"] = Limits.ground
+        ["fall"] = Limits.fall
+        ["sill"] = Limits.sill
+        ["barriers"] = picks(railing)
+        ["reach"] = new Values.QuantityValue { value = 0.3; unit = "m" }
+      }
+      applicability = Common.type("axioval:fall.window")
+      citations { example("Windows") }
+      tags { "geometry" }
+    }
+  }
+}

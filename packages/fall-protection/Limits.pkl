@@ -1,0 +1,53 @@
+/// The limits of the fall protection rules, each set once. Change them here: they
+/// are values of an example policy, not those of a regulation.
+module axioval.library.fallprotection.Limits
+
+import "@mcs/Values.pkl"
+
+local function metres(value_: Number): Values.QuantityValue = new { value = value_; unit = "m" }
+
+/// The depth of fall up to which an edge needs no guard.
+fall = metres(1.0)
+
+/// The least height of a guard, above that depth.
+guard = metres(0.9)
+
+/// The depth of fall from which a guard is higher.
+deepFall = metres(12.0)
+
+/// The least height of a guard, from there on.
+highGuard = metres(1.1)
+
+/// The height of the ground in the model, onto which one falls where no floor lies
+/// below.
+ground = metres(0.0)
+
+/// The largest sphere that may pass a railing.
+sphere = metres(0.12)
+
+/// The widest gap below a railing, and beside a guard.
+gap = metres(0.12)
+
+/// How far from an edge a floor below may begin to catch a fall.
+landingGap = metres(0.3)
+
+/// How wide a floor below has to be to stand on.
+landingWidth = metres(0.5)
+
+/// The heights between which a railing may offer nothing to stand on.
+climbFrom = metres(0.15)
+climbTo = metres(0.6)
+
+/// The depth from which a ledge can be stood on.
+foothold = metres(0.03)
+
+/// The least and the greatest height of a handrail above the pitch line.
+handrail = metres(0.8)
+handrailMost = metres(1.15)
+
+/// The rise from which a flight needs a handrail.
+flightRise = metres(0.5)
+
+/// The least height of a window's lower edge above the floor of its storey, where
+/// the storey lies above `fall`.
+sill = metres(0.8)

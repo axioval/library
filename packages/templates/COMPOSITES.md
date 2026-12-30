@@ -83,6 +83,7 @@ der Name unten.
 | `property-by-height` | An object whose height or other measured value lies in a range is of a stated kind, as glazing above head height is laminated. | Ein Objekt, dessen Höhe oder anderer gemessener Wert in einem Bereich liegt, hat ein angegebenes Merkmal, wie Verglasung über Kopf aus Verbundglas ist. |
 | `stair-dimension-by-table` | The width, the risers and the goings of a flight follow a table by its class and by the persons it serves: a number it states, or the sum of what the spaces reached from it state. | Breite, Steigungen und Auftritte eines Laufs folgen einer Tabelle nach seiner Klasse und den Personen, denen er dient: eine Zahl, die er angibt, oder die Summe aus den Räumen, die von ihm erreichbar sind. |
 | `support-under-area` | Under play equipment lies one surface of a kind that reaches far enough beyond it on each side. | Unter einem Spielgerät liegt ein Belag einer Art, der auf jeder Seite weit genug darüber hinausreicht. |
+| `window-by-fall-height` | A window of a storey above a height has a sill that is high enough, or a barrier before it. | Ein Fenster eines Geschosses über einer Höhe hat eine genügend hohe Brüstung oder eine Umwehrung davor. |
 
 ## Fire separation and joints / Brandschutz und Fugen
 

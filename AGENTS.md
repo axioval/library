@@ -13,6 +13,8 @@ it. Policy data only, never code.
   cases that test them, written with `kit.py`. `build.py` writes `tests/composites` and
   `packages/templates/COMPOSITES.md`. No figure of a standard is a default there, and
   every composite has a case that holds and one that fails.
+- `scripts/models/<package>.py` writes a rulebook's test models where they are drawn by
+  a script.
 - `scripts/tools.env` pins the MCS tool and the engine revision.
 
 ## Rules
@@ -26,6 +28,9 @@ it. Policy data only, never code.
   model cannot say it.
 - Cite the source of every value at its parameter. A value of ours is cited as
   `projectPolicy`, never as a standard. Do not copy text of a standard.
+- A rulebook on a standard covers one edition and names it in its source, its README and
+  the citations a report shows. Another edition is a package of its own beside it, with
+  the edition in its folder and id, so that both can be applied and told apart.
 - State what a rule does not see, such as an obstacle, in its description.
 
 ## Validation

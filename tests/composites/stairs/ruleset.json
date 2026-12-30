@@ -19,6 +19,79 @@
     },
     "rules": [
       {
+        "id": "window-by-fall-height-1",
+        "definitionId": "axioval:template.window-by-fall-height",
+        "name": {
+          "default": "window-by-fall-height-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "low window*"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "high window"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "storey": {
+            "type": "stringList",
+            "value": [
+              "IfcRelContainedInSpatialStructure:backward"
+            ]
+          },
+          "ground": {
+            "type": "quantity",
+            "value": 0,
+            "unit": "m"
+          },
+          "fall": {
+            "type": "quantity",
+            "value": 1,
+            "unit": "m"
+          },
+          "sill": {
+            "type": "quantity",
+            "value": 0.8,
+            "unit": "m"
+          },
+          "barriers": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "bar"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 0.2,
+            "unit": "m"
+          }
+        }
+      },
+      {
         "id": "barrier-opening-limit-1",
         "definitionId": "axioval:template.barrier-opening-limit",
         "name": {
@@ -197,6 +270,122 @@
         }
       },
       {
+        "id": "guard-by-fall-height-2",
+        "definitionId": "axioval:template.guard-by-fall-height",
+        "name": {
+          "default": "guard-by-fall-height-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "low stage"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "terrace without"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "barriers": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "parapet *"
+              }
+            }
+          },
+          "gap": {
+            "type": "quantity",
+            "value": 0.12,
+            "unit": "m"
+          },
+          "landing_gap": {
+            "type": "quantity",
+            "value": 0.3,
+            "unit": "m"
+          },
+          "landing_width": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          },
+          "heights": {
+            "type": "table",
+            "value": [
+              {
+                "fall": {
+                  "type": "quantity",
+                  "value": 1.0,
+                  "unit": "m"
+                },
+                "height": {
+                  "type": "quantity",
+                  "value": 0,
+                  "unit": "m"
+                }
+              },
+              {
+                "fall": {
+                  "type": "quantity",
+                  "value": 12,
+                  "unit": "m"
+                },
+                "height": {
+                  "type": "quantity",
+                  "value": 0.9,
+                  "unit": "m"
+                }
+              },
+              {
+                "height": {
+                  "type": "quantity",
+                  "value": 1.1,
+                  "unit": "m"
+                }
+              }
+            ]
+          },
+          "landings": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "no floor at all"
+              }
+            }
+          },
+          "ground": {
+            "type": "quantity",
+            "value": 0,
+            "unit": "m"
+          }
+        }
+      },
+      {
         "id": "handrail-height-and-count-1",
         "definitionId": "axioval:template.handrail-height-and-count",
         "name": {
@@ -368,6 +557,77 @@
         "definitionId": "axioval:template.handrail-height-and-count",
         "name": {
           "default": "handrail-height-and-count-3"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "flight with a plain rail"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "even flight"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "rails": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "plain handrail"
+              }
+            }
+          },
+          "across": {
+            "type": "quantity",
+            "value": 0.2,
+            "unit": "m"
+          },
+          "above": {
+            "type": "quantity",
+            "value": 1.3,
+            "unit": "m"
+          },
+          "sides": {
+            "type": "integer",
+            "value": 1
+          },
+          "least": {
+            "type": "quantity",
+            "value": 0.85,
+            "unit": "m"
+          },
+          "most": {
+            "type": "quantity",
+            "value": 0.92,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "handrail-height-and-count-4",
+        "definitionId": "axioval:template.handrail-height-and-count",
+        "name": {
+          "default": "handrail-height-and-count-4"
         },
         "applicability": {
           "kind": "property",

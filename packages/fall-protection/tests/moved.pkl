@@ -1,0 +1,38 @@
+/// The same building far from the origin. Written by `scripts/models/fall_protection.py`.
+amends "@mcs/Tests.pkl"
+
+id = "moved"
+name {
+  default = "The same building far from the origin"
+  translations { ["de"] = "Dasselbe Gebäude weit vom Ursprung" }
+}
+models { new { path = "models/moved.ifc" } }
+expect {
+  ["floor-edge-guarded"] {
+    failed {
+      "3mlqRySzFWJ$KnXypSKLuH"  // slab with an open notch
+      "1RdumMwU2wd9UWyTTveoqp"  // slab with an open hole
+      "0EIccrv1zD_lc692ktDCD4"  // curved slab with a low guard
+    }
+  }
+  ["railing-footholds"] {
+    failed {
+      "1Wrz65x3znlJWJ4WOeWoCb"  // railing with a ledge
+    }
+  }
+  ["railing-openings"] {
+    failed {
+      "08DpHySWYR0mujwurHIo6g"  // railing with wide bars
+    }
+  }
+  ["stair-handrail"] {
+    failed {
+      "1fW7g3v5vVYSdYmGQ9BAKw"  // flight without a rail
+    }
+  }
+  ["window-sill"] {
+    failed {
+      "0VhqSodGCM$$_tKeAGXsrv"  // low window
+    }
+  }
+}
