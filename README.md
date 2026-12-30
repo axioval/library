@@ -25,7 +25,7 @@ axioval check --model building.ifc \
 axioval test fire-safety-0.3.0.mcs --definitions templates-0.3.0.mcs
 ```
 
-They need an engine that reads the format 0.3.0, later than 0.12.0:
+They need the engine 0.13.0 or later:
 `cargo install axioval-cli`.
 
 ## Work on them
