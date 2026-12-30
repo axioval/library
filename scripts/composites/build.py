@@ -135,13 +135,19 @@ def test_package(subject: str) -> dict[str, str]:
         "models": [{"path": f"models/{subject}.ifc"}],
         "expect": expect,
     }
+    if scene.ground:
+        test["terrain"] = [
+            {"path": f"models/{subject}-{kind}.xml", "kind": kind, "accuracyMetres": 0} for kind in sorted(scene.ground)
+        ]
+    if scene.zones:
+        test["zones"] = [{"path": f"models/{subject}.geojson"}]
     written = lambda document: json.dumps(document, indent=2, ensure_ascii=False) + "\n"  # noqa: E731
     return {
         "ruleset.json": written(ruleset),
         "definitions.json": written(vocabulary(subject, module)),
         f"tests/{subject}.json": written(test),
         f"tests/models/{subject}.ifc": scene.write(),
-    }
+    } | {f"tests/models/{name}": content for name, content in scene.beside().items()}
 
 
 def main(arguments: list[str]) -> int:

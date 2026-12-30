@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "plot",
+  "name": {
+    "default": "Composites for plot"
+  },
+  "models": [
+    {
+      "path": "models/plot.ifc"
+    }
+  ],
+  "expect": {
+    "height-to-terrain-at-every-place-1": {
+      "failed": [
+        "3gv18L5Yc$KHJ3qdqjGask"
+      ]
+    },
+    "projection-limit-1": {
+      "failed": [
+        "1K668ARyq$1HZerpbalH_g"
+      ]
+    },
+    "projection-limit-2": {
+      "failed": [
+        "3PoiWnNdgzwoUtZDS5LQHv"
+      ]
+    },
+    "zone-distance-limit-1": {
+      "failed": [
+        "3b9TT3h9ymQhXww$paj8Zv"
+      ]
+    },
+    "distance-by-height-1": {
+      "failed": [
+        "2YcNvxPDHOzPNMgcNUGi5H"
+      ]
+    },
+    "distance-by-height-2": {
+      "failed": [
+        "2YcNvxPDHOzPNMgcNUGi5H"
+      ]
+    },
+    "plot-ratio-1": {},
+    "plot-ratio-2": {
+      "failed": [
+        "1HvdJ0u9shWlVVTkMFywZK"
+      ]
+    },
+    "plot-ratio-3": {},
+    "plot-ratio-4": {
+      "failed": [
+        "1HvdJ0u9shWlVVTkMFywZK"
+      ]
+    },
+    "building-height-limit-1": {
+      "failed": [
+        "3VgN$m8oFYbnIL_j5OFlxH"
+      ]
+    },
+    "building-height-limit-2": {
+      "failed": [
+        "2YcNvxPDHOzPNMgcNUGi5H"
+      ]
+    },
+    "roof-form-1": {
+      "failed": [
+        "3VgN$m8oFYbnIL_j5OFlxH"
+      ]
+    },
+    "roof-form-2": {
+      "failed": [
+        "1osTaWAlPoJkbJLhRjEKu$"
+      ]
+    },
+    "setback-check-1": {
+      "failed": [
+        "05DcZrTEnrDf_jx5h7BFFi"
+      ]
+    },
+    "storey-above-ground-1": {
+      "failed": [
+        "32URM5BeRuFq90rAOc2CEm",
+        "3OVBTg010yTumK1CPwljUg"
+      ]
+    },
+    "storey-above-ground-2": {
+      "failed": [
+        "0PohgN0EC$LdneXMHI0xK$"
+      ]
+    },
+    "volume-by-level-1": {},
+    "volume-by-level-2": {
+      "failed": [
+        "2318ZnN6Sqhz3ceU7gxFZ2"
+      ]
+    },
+    "volume-by-level-3": {},
+    "zone-level-limit-1": {
+      "failed": [
+        "0JYJcDPUZggnyl_62jy8QE"
+      ]
+    },
+    "cut-and-fill-1": {
+      "failed": [
+        "0NNwq5cKeQ7lE6g8pe_KBy"
+      ]
+    },
+    "distance-to-roof-line-1": {
+      "failed": [
+        "02H6GF8fvzFJbegNDmgw44"
+      ]
+    },
+    "facade-articulation-1": {
+      "failed": [
+        "3ihrQGu9L9dpcV0wbbotqH"
+      ]
+    },
+    "height-under-sloping-surface-1": {
+      "failed": [
+        "14CW77mKNrRT6$ZfoRX2U7"
+      ]
+    },
+    "orientation-of-openings-1": {
+      "failed": [
+        "2gJ0vdZ8WV5Ix4AN8aoM6X"
+      ]
+    },
+    "share-of-roof-length-1": {
+      "failed": [
+        "3VgN$m8oFYbnIL_j5OFlxH"
+      ]
+    }
+  },
+  "terrain": [
+    {
+      "path": "models/plot-finished.xml",
+      "kind": "finished",
+      "accuracyMetres": 0
+    },
+    {
+      "path": "models/plot-original.xml",
+      "kind": "original",
+      "accuracyMetres": 0
+    }
+  ],
+  "zones": [
+    {
+      "path": "models/plot.geojson"
+    }
+  ]
+}

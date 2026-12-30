@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "envelope",
+  "name": {
+    "default": "Composites for envelope"
+  },
+  "models": [
+    {
+      "path": "models/envelope.ifc"
+    }
+  ],
+  "expect": {
+    "height-above-surface-limit-1": {
+      "failed": [
+        "2nbk4sKqJcyVrqXAYKZs8E"
+      ]
+    },
+    "height-above-surface-limit-2": {
+      "failed": [
+        "2nbk4sKqJcyVrqXAYKZs8E"
+      ]
+    },
+    "basin-capacity-1": {
+      "failed": [
+        "2OmS7XahVLAQyUHygpjBjP"
+      ]
+    },
+    "basin-capacity-2": {
+      "failed": [
+        "2OmS7XahVLAQyUHygpjBjP"
+      ]
+    },
+    "layer-continuity-1": {
+      "failed": [
+        "0zbwLDmpyePWxZz4jaNIjG"
+      ]
+    },
+    "drainage-of-surface-1": {
+      "failed": [
+        "2esj1jfS2$LvwD4nX1AcDj"
+      ]
+    },
+    "drainage-of-surface-2": {
+      "failed": [
+        "1KrFmcfK9Jo3AFaVIvDj2e"
+      ]
+    },
+    "outlet-capacity-by-catchment-1": {
+      "failed": [
+        "2KVRwx6dZZCmYhGCxg0kU2"
+      ]
+    },
+    "closed-loop-1": {
+      "failed": [
+        "1V8k0TlIhRxNiSTsnYp2Om",
+        "3iinjVgNlJ9bOuYnkEB9SJ"
+      ]
+    },
+    "composed-sound-level-1": {
+      "failed": [
+        "1$iN1xqPw7aQ852Mqm$sc7"
+      ]
+    },
+    "composed-sound-level-2": {
+      "failed": [
+        "2zYKgXaYAnrLZu$SblI3zU"
+      ]
+    },
+    "decoupling-gap-1": {
+      "failed": [
+        "1awDwaQ8AdZJIBEFNSCqxH",
+        "3DtCDVA_k7M_oRLMqoGMTP"
+      ]
+    },
+    "insulation-by-place-1": {
+      "failed": [
+        "1vNA2$ChzkYQMh9pLgbJOj"
+      ]
+    },
+    "lightning-protection-1": {
+      "failed": [
+        "39MDN8IHT5HOjUWzIC2aiU"
+      ]
+    },
+    "mass-per-area-1": {
+      "failed": [
+        "2idpN3Mc5UgEVQrLQONr2R"
+      ]
+    },
+    "shading-angle-1": {
+      "failed": [
+        "2MjTTRHEmAerIJp1mrULoD"
+      ]
+    },
+    "thermal-transmittance-1": {
+      "failed": [
+        "2idpN3Mc5UgEVQrLQONr2R"
+      ]
+    },
+    "compactness-limit-1": {},
+    "compactness-limit-2": {
+      "failed": [
+        "1DRzxqBCiiQeSI9krYqg5k"
+      ]
+    },
+    "exposure-class-by-situation-1": {
+      "failed": [
+        "0alt79NI1Vv$QMzsagr$Tq"
+      ]
+    },
+    "layer-order-1": {
+      "failed": [
+        "0cwXPWlx0CikkCJWQ3n$Jy"
+      ]
+    },
+    "line-device-along-edge-1": {
+      "failed": [
+        "2nn1gfpi37lTg9j2dVQw8n"
+      ]
+    },
+    "ponding-depth-1": {
+      "failed": [
+        "0F$Tavay1cJzdyieQcPxXz"
+      ]
+    },
+    "roof-ventilation-1": {
+      "failed": [
+        "2fKKj4s8HRDom2$Ml2fIu1"
+      ]
+    },
+    "zone-by-edge-distance-1": {
+      "failed": [
+        "1JsMMMGJ3Zzv0lttxtyI2I"
+      ]
+    }
+  }
+}

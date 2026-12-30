@@ -10,6 +10,7 @@ Everything here only writes JSON and IFC files; the engine checks them.
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 from dataclasses import dataclass, field
 from typing import Any
@@ -171,6 +172,11 @@ def as_slope(operand: E, to: str = "ratio", start: str = "angle") -> E:
     return E({"kind": "convertSlope", "operand": operand.node, "from": start, "to": to})
 
 
+def zone(id_: str, kind: str, key: str) -> E:
+    """What a context zone states under a key: the zone of an id, or the one of a kind the object stands in."""
+    return E({"kind": "zone", "zone": id_, "standsIn": kind, "value": key})
+
+
 def rounded(operand: E, step: float = 1e-9) -> E:
     """A number to a step: a share of a count is that count, not its rounding."""
     return E({"kind": "round", "operand": operand.node, "step": value(step).node})
@@ -281,13 +287,13 @@ def interpolate(table_: str, column: str, key_column: str, key: E, *, clamp: boo
 def between_ways(one: E, other: E) -> E:
     """The angle between two plan directions, however many turns apart."""
     apart = call("abs", one - other)
-    return when(apart > unit(180, "deg"), unit(360, "deg") - apart, apart)
+    return call("min", apart, unit(360, "deg") - apart)
 
 
 def between_axes(one: E, other: E) -> E:
     """The acute angle between two axes, which have no direction."""
     apart = between_ways(one, other)
-    return when(apart > unit(90, "deg"), unit(180, "deg") - apart, apart)
+    return call("min", apart, unit(180, "deg") - apart)
 
 
 def heading(dx: E, dy: E) -> E:
@@ -438,6 +444,47 @@ class Scene:
     lines: list[str] = field(default_factory=list)
     ids: dict[str, int] = field(default_factory=dict)
     count: int = 100
+    #: The heights of the ground beside the model, each kind by its points.
+    ground: dict[str, str] = field(default_factory=dict)
+    #: The context zones beside it, as GeoJSON features.
+    zones: list[dict[str, Any]] = field(default_factory=list)
+
+    def terrain(self, kind: str, points: list[tuple[float, float, float]], faces: list[tuple[int, int, int]]) -> None:
+        """The `original` or the `finished` ground, by its corners and triangles."""
+        listed = "".join(f'<P id="{index + 1}">{y!r} {x!r} {z!r}</P>' for index, (x, y, z) in enumerate(points))
+        flat = "".join(f"<F>{a + 1} {b + 1} {c + 1}</F>" for a, b, c in faces)
+        self.ground[kind] = (
+            '<?xml version="1.0"?>\n<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2">\n'
+            '<Units><Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter"/></Units>\n'
+            f'<Surfaces><Surface name="Ground"><Definition surfType="TIN">\n<Pnts>{listed}</Pnts>\n<Faces>{flat}</Faces>\n'
+            "</Definition></Surface></Surfaces>\n</LandXML>\n"
+        )
+
+    def zone(self, name: str, kind: str, x: tuple[float, float], y: tuple[float, float], **values: Any) -> None:
+        """A rectangular context zone in the model's coordinates, with what it states."""
+        (x0, x1), (y0, y1) = x, y
+        ring = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]
+        self.zones.append(
+            {
+                "type": "Feature",
+                "id": name,
+                "properties": {"kind": kind} | ({"values": values} if values else {}),
+                "geometry": {"type": "Polygon", "coordinates": [ring]},
+            }
+        )
+
+    def beside(self) -> dict[str, str]:
+        """The files that lie beside the model, by their names."""
+        files = {f"{self.name}-{kind}.xml": text_ for kind, text_ in self.ground.items()}
+        if self.zones:
+            collection = {
+                "type": "FeatureCollection",
+                "crs": {"type": "name", "properties": {"name": "axioval:model"}},
+                "accuracy": 0,
+                "features": self.zones,
+            }
+            files[f"{self.name}.geojson"] = json.dumps(collection, indent=1) + "\n"
+        return files
 
     def add(self, entity: str) -> int:
         self.count += 1
@@ -572,6 +619,19 @@ class Scene:
         whole = self.add(f"IFCPROPERTYSET('{guid(identity + '/set')}',$,'Example',$,({listed}))")
         self.add(f"IFCRELDEFINESBYPROPERTIES('{guid(identity)}',$,$,$,(#{self.ids[name]}),#{whole})")
 
+    def layered(self, name: str, *layers: tuple[str, str, float], axis: int = 2, forward: bool = True) -> None:
+        """The material layers of an element along an axis of its placement: category, material, thickness."""
+        listed = []
+        for category, material, thick in layers:
+            of = self.add(f"IFCMATERIAL('{material}',$,$)")
+            role = f"'{category}'" if category else "$"
+            layer = self.add(f"IFCMATERIALLAYER(#{of},{thick!r},.F.,$,$,{role},$)")
+            listed.append(f"#{layer}")
+        whole = self.add(f"IFCMATERIALLAYERSET(({','.join(listed)}),'{name}',$)")
+        sense = ".POSITIVE." if forward else ".NEGATIVE."
+        usage = self.add(f"IFCMATERIALLAYERSETUSAGE(#{whole},.AXIS{axis}.,{sense},0.,$)")
+        self.add(f"IFCRELASSOCIATESMATERIAL('{self.guid('layers of ' + name)}',$,$,$,(#{self.ids[name]}),#{usage})")
+
     def write(self) -> str:
         head = [
             "ISO-10303-21;",
@@ -584,7 +644,8 @@ class Scene:
             "#1=IFCCARTESIANPOINT((0.,0.,0.));",
             "#2=IFCAXIS2PLACEMENT3D(#1,$,$);",
             "#4=IFCDIRECTION((0.,0.,1.));",
-            "#5=IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,1.E-05,#2,$);",
+            "#3=IFCDIRECTION((0.,1.));",
+            "#5=IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,1.E-05,#2,#3);",
             "#6=IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.);",
             "#7=IFCSIUNIT(*,.PLANEANGLEUNIT.,$,.RADIAN.);",
             "#8=IFCSIUNIT(*,.AREAUNIT.,$,.SQUARE_METRE.);",

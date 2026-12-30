@@ -154,8 +154,8 @@ COMPOSITES = [
             "requirements": table(
                 "Requirements",
                 "Anforderungen",
-                "For each class and height the least minutes, or the texts allowed; a row without a height holds beyond the last.",
-                "Für jede Klasse und Höhe die Mindestminuten oder die zulässigen Texte; eine Zeile ohne Höhe gilt darüber hinaus.",
+                "For each class and height one row with the least minutes, or the text allowed, `*` standing for any part of it; a row without a height holds beyond the last.",
+                "Für jede Klasse und Höhe eine Zeile mit den Mindestminuten oder dem zulässigen Text, in dem `*` für jeden Teil steht; eine Zeile ohne Höhe gilt darüber hinaus.",
                 ("class", "textPattern", True, "Building class", "Gebäudeklasse"),
                 ("up_to", "quantity", False, "Height up to", "Höhe bis"),
                 ("minutes", "number", False, "Least minutes", "Mindestminuten"),
@@ -378,19 +378,9 @@ MEASURED = lambda name: {"type": "propertyReference", "propertySet": "axioval:me
 LENGTH = "IFCLENGTHMEASURE"
 
 
-def layered(name: str, *layers: tuple[str, str, float]) -> None:
-    """The material layers of an element: category, material, thickness."""
-    listed = []
-    for category, material, thick in layers:
-        of = s.add(f"IFCMATERIAL('{material}',$,$)")
-        listed.append(f"#{s.add(f"IFCMATERIALLAYER(#{of},{thick!r},.F.,$,$,'{category}',$)")}")
-    whole = s.add(f"IFCMATERIALLAYERSET(({','.join(listed)}),'{name}',$)")
-    s.add(f"IFCRELASSOCIATESMATERIAL('{s.guid('layers of ' + name)}',$,$,$,(#{s.ids[name]}),#{whole})")
-
-
 for name, x, wool, thick in (("wall of mineral wool", 0, "Mineral wool", 0.14), ("wall of foam", 4, "Polystyrene", 0.14), ("wall of thin wool", 8, "Mineral wool", 0.08)):
     s.put("IfcWall", name, s.box((x, x + 3), (0, 0.3), (0, 3)))
-    layered(name, ("LoadBearing", "Concrete", 0.2), ("Insulation", wool, thick))
+    s.layered(name, ("LoadBearing", "Concrete", 0.2), ("Insulation", wool, thick))
 
 # Pipes through a wall 0.24 m and one 0.1 m thick, along y.
 for name, x, thick, start, lining in (("pipe through a thick wall", 0, 0.24, 18.0, "wool"), ("pipe through a thin wall", 4, 0.1, 18.0, "wool"), ("pipe ending at the wall", 8, 0.24, 19.8, "none")):

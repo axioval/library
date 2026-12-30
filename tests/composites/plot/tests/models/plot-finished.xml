@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2" version="1.2">
+<Units><Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter"/></Units>
+<Surfaces><Surface name="Ground"><Definition surfType="TIN">
+<Pnts><P id="1">-50.0 -50.0 0.0</P><P id="2">-50.0 400.0 0.0</P><P id="3">500.0 400.0 0.0</P><P id="4">500.0 -50.0 0.0</P></Pnts>
+<Faces><F>1 2 3</F><F>1 3 4</F></Faces>
+</Definition></Surface></Surfaces>
+</LandXML>

@@ -1,0 +1,1550 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.envelope",
+    "name": {
+      "default": "Test of the composites for envelope"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "definitionPackages": [
+    "axioval:library.templates",
+    "axioval:test.envelope.definitions"
+  ],
+  "root": {
+    "id": "envelope",
+    "name": {
+      "default": "envelope"
+    },
+    "rules": [
+      {
+        "id": "height-above-surface-limit-1",
+        "definitionId": "axioval:template.height-above-surface-limit",
+        "name": {
+          "default": "height-above-surface-limit-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "high curb"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "low curb"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "surfaces": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "flat roof"
+              }
+            }
+          },
+          "edge": {
+            "type": "string",
+            "value": "top"
+          },
+          "least": {
+            "type": "quantity",
+            "value": 0.15,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "height-above-surface-limit-2",
+        "definitionId": "axioval:template.height-above-surface-limit",
+        "name": {
+          "default": "height-above-surface-limit-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "high curb"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "low curb"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "surfaces": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "flat roof"
+              }
+            }
+          },
+          "edge": {
+            "type": "string",
+            "value": "top"
+          },
+          "by": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "extent_x"
+          },
+          "heights": {
+            "type": "table",
+            "value": [
+              {
+                "by": {
+                  "type": "quantity",
+                  "value": 0.5,
+                  "unit": "m"
+                },
+                "height": {
+                  "type": "quantity",
+                  "value": 0.05,
+                  "unit": "m"
+                }
+              },
+              {
+                "height": {
+                  "type": "quantity",
+                  "value": 0.15,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "basin-capacity-1",
+        "definitionId": "axioval:template.basin-capacity",
+        "name": {
+          "default": "basin-capacity-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "deep tray"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "shallow tray"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "around": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "rim of *"
+              }
+            }
+          },
+          "volume": {
+            "type": "quantity",
+            "value": 3,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "id": "basin-capacity-2",
+        "definitionId": "axioval:template.basin-capacity",
+        "name": {
+          "default": "basin-capacity-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "deep tray"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "shallow tray"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "around": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "rim of *"
+              }
+            }
+          },
+          "tanks": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "tank"
+              }
+            }
+          },
+          "contents": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.contents"
+          },
+          "factor": {
+            "type": "number",
+            "value": 1.1
+          }
+        }
+      },
+      {
+        "id": "layer-continuity-1",
+        "definitionId": "axioval:template.layer-continuity",
+        "name": {
+          "default": "layer-continuity-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "insulated wall"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "interrupted wall"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "others": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "next to *"
+              }
+            }
+          },
+          "layer": {
+            "type": "string",
+            "value": ".*wool.*"
+          },
+          "gap": {
+            "type": "quantity",
+            "value": 0.001,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "drainage-of-surface-1",
+        "definitionId": "axioval:template.drainage-of-surface",
+        "name": {
+          "default": "drainage-of-surface-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "falling roof"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "level roof"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "outlets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "gutter of *"
+              }
+            }
+          },
+          "fall": {
+            "type": "number",
+            "value": 0.02
+          }
+        }
+      },
+      {
+        "id": "drainage-of-surface-2",
+        "definitionId": "axioval:template.drainage-of-surface",
+        "name": {
+          "default": "drainage-of-surface-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "falling roof"
+          }
+        },
+        "parameters": {
+          "outlets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "gutter of *"
+              }
+            }
+          },
+          "fall": {
+            "type": "number",
+            "value": 0.02
+          },
+          "way": {
+            "type": "quantity",
+            "value": 8,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "outlet-capacity-by-catchment-1",
+        "definitionId": "axioval:template.outlet-capacity-by-catchment",
+        "name": {
+          "default": "outlet-capacity-by-catchment-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "gutter of falling roof*"
+          }
+        },
+        "parameters": {
+          "surfaces": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "falling roof*"
+              }
+            }
+          },
+          "capacity": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.capacity"
+          },
+          "rain": {
+            "type": "number",
+            "value": 0.03
+          }
+        }
+      },
+      {
+        "id": "closed-loop-1",
+        "definitionId": "axioval:template.closed-loop",
+        "name": {
+          "default": "closed-loop-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "tape *"
+          }
+        },
+        "parameters": {
+          "parts": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "tape *"
+              }
+            }
+          },
+          "gap": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "composed-sound-level-1",
+        "definitionId": "axioval:template.composed-sound-level",
+        "name": {
+          "default": "composed-sound-level-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "quiet facade"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "loud facade"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAggregates"
+            ]
+          },
+          "parts": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "wall of *"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "window of *"
+                  }
+                }
+              ]
+            }
+          },
+          "level": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.level"
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.area"
+          },
+          "reduction": {
+            "type": "number",
+            "value": 42.0
+          }
+        }
+      },
+      {
+        "id": "composed-sound-level-2",
+        "definitionId": "axioval:template.composed-sound-level",
+        "name": {
+          "default": "composed-sound-level-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "quiet facade"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "loud facade"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAggregates"
+            ]
+          },
+          "parts": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "wall of *"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "window of *"
+                  }
+                }
+              ]
+            }
+          },
+          "level": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.level"
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.area"
+          },
+          "most": {
+            "type": "number",
+            "value": 55.1
+          }
+        }
+      },
+      {
+        "id": "decoupling-gap-1",
+        "definitionId": "axioval:template.decoupling-gap",
+        "name": {
+          "default": "decoupling-gap-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "screed *"
+          }
+        },
+        "parameters": {
+          "neighbours": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "wall by *"
+              }
+            }
+          },
+          "gap": {
+            "type": "quantity",
+            "value": 0.02,
+            "unit": "m"
+          },
+          "strips": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "edge strip"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "insulation-by-place-1",
+        "definitionId": "axioval:template.insulation-by-place",
+        "name": {
+          "default": "insulation-by-place-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "pipe in *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.contained-in-space"
+            ]
+          },
+          "insulation": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.insulation"
+          },
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "class": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.class"
+          },
+          "thicknesses": {
+            "type": "table",
+            "value": [
+              {
+                "class": {
+                  "type": "string",
+                  "value": "heated"
+                },
+                "thickness": {
+                  "type": "quantity",
+                  "value": 0.01,
+                  "unit": "m"
+                }
+              },
+              {
+                "class": {
+                  "type": "string",
+                  "value": "unheated"
+                },
+                "size": {
+                  "type": "quantity",
+                  "value": 0.022,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "type": "quantity",
+                  "value": 0.02,
+                  "unit": "m"
+                }
+              },
+              {
+                "class": {
+                  "type": "string",
+                  "value": "unheated"
+                },
+                "thickness": {
+                  "type": "quantity",
+                  "value": 0.03,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "lightning-protection-1",
+        "definitionId": "axioval:template.lightning-protection",
+        "name": {
+          "default": "lightning-protection-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "slim block"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "wide block"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "terminals": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "mast on *"
+              }
+            }
+          },
+          "radius": {
+            "type": "quantity",
+            "value": 20,
+            "unit": "m"
+          },
+          "ground": {
+            "type": "quantity",
+            "value": 0,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "mass-per-area-1",
+        "definitionId": "axioval:template.mass-per-area",
+        "name": {
+          "default": "mass-per-area-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "wall with the barrier *"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "thin wall"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "materials": {
+            "type": "table",
+            "value": [
+              {
+                "material": {
+                  "type": "string",
+                  "value": "Vapour*"
+                },
+                "density": {
+                  "type": "quantity",
+                  "value": 900,
+                  "unit": "kg/m3"
+                }
+              },
+              {
+                "material": {
+                  "type": "string",
+                  "value": "Mineral*"
+                },
+                "density": {
+                  "type": "quantity",
+                  "value": 50,
+                  "unit": "kg/m3"
+                }
+              },
+              {
+                "material": {
+                  "type": "string",
+                  "value": "Brick"
+                },
+                "density": {
+                  "type": "quantity",
+                  "value": 1800,
+                  "unit": "kg/m3"
+                }
+              }
+            ]
+          },
+          "least": {
+            "type": "quantity",
+            "value": 300,
+            "unit": "kg/m2"
+          }
+        }
+      },
+      {
+        "id": "shading-angle-1",
+        "definitionId": "axioval:template.shading-angle",
+        "name": {
+          "default": "shading-angle-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "window behind *"
+          }
+        },
+        "parameters": {
+          "obstacles": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "block before *"
+              }
+            }
+          },
+          "sector": {
+            "type": "quantity",
+            "value": 60,
+            "unit": "deg"
+          },
+          "most": {
+            "type": "quantity",
+            "value": 30,
+            "unit": "deg"
+          }
+        }
+      },
+      {
+        "id": "thermal-transmittance-1",
+        "definitionId": "axioval:template.thermal-transmittance",
+        "name": {
+          "default": "thermal-transmittance-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "wall with the barrier *"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "thin wall"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "materials": {
+            "type": "table",
+            "value": [
+              {
+                "material": {
+                  "type": "string",
+                  "value": "Vapour*"
+                },
+                "lambda": {
+                  "type": "quantity",
+                  "value": 0.4,
+                  "unit": "W/(m·K)"
+                }
+              },
+              {
+                "material": {
+                  "type": "string",
+                  "value": "Mineral*"
+                },
+                "lambda": {
+                  "type": "quantity",
+                  "value": 0.035,
+                  "unit": "W/(m·K)"
+                }
+              },
+              {
+                "material": {
+                  "type": "string",
+                  "value": "Brick"
+                },
+                "lambda": {
+                  "type": "quantity",
+                  "value": 0.8,
+                  "unit": "W/(m·K)"
+                }
+              }
+            ]
+          },
+          "surfaces": {
+            "type": "quantity",
+            "value": 0.17,
+            "unit": "m2·K/W"
+          },
+          "limit": {
+            "type": "quantity",
+            "value": 0.24,
+            "unit": "W/(m2·K)"
+          }
+        }
+      },
+      {
+        "id": "compactness-limit-1",
+        "definitionId": "axioval:template.compactness-limit",
+        "name": {
+          "default": "compactness-limit-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "house inside"
+          }
+        },
+        "parameters": {
+          "envelope": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "house * wall"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "house * slab"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "house glass front"
+                  }
+                }
+              ]
+            }
+          },
+          "compactness": {
+            "type": "number",
+            "value": 1.2
+          }
+        }
+      },
+      {
+        "id": "compactness-limit-2",
+        "definitionId": "axioval:template.compactness-limit",
+        "name": {
+          "default": "compactness-limit-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "house inside"
+          }
+        },
+        "parameters": {
+          "envelope": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "house * wall"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "house * slab"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "house glass front"
+                  }
+                }
+              ]
+            }
+          },
+          "windows": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "house glass front"
+              }
+            }
+          },
+          "toward": {
+            "type": "string",
+            "value": "south"
+          },
+          "share": {
+            "type": "number",
+            "value": 0.6
+          }
+        }
+      },
+      {
+        "id": "exposure-class-by-situation-1",
+        "definitionId": "axioval:template.exposure-class-by-situation",
+        "name": {
+          "default": "exposure-class-by-situation-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "footing"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "quay wall"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "situation": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.situation"
+          },
+          "class": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.class"
+          },
+          "classes": {
+            "type": "table",
+            "value": [
+              {
+                "situation": {
+                  "type": "string",
+                  "value": "in the ground"
+                },
+                "class": {
+                  "type": "string",
+                  "value": "XC2"
+                }
+              },
+              {
+                "situation": {
+                  "type": "string",
+                  "value": "by the sea"
+                },
+                "class": {
+                  "type": "string",
+                  "value": "XS*"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "layer-order-1",
+        "definitionId": "axioval:template.layer-order",
+        "name": {
+          "default": "layer-order-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "wall with the barrier *"
+          }
+        },
+        "parameters": {
+          "layers": {
+            "type": "table",
+            "value": [
+              {
+                "layer": {
+                  "type": "string",
+                  "value": "Vapour*"
+                },
+                "side": {
+                  "type": "string",
+                  "value": "inner"
+                }
+              },
+              {
+                "layer": {
+                  "type": "string",
+                  "value": "Mineral*"
+                },
+                "side": {
+                  "type": "string",
+                  "value": "outer"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "line-device-along-edge-1",
+        "definitionId": "axioval:template.line-device-along-edge",
+        "name": {
+          "default": "line-device-along-edge-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "guarded slab"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "half-guarded slab"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "rail on *"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 0.1,
+            "unit": "m"
+          },
+          "gap": {
+            "type": "quantity",
+            "value": 0.1,
+            "unit": "m"
+          },
+          "share": {
+            "type": "number",
+            "value": 0.95
+          }
+        }
+      },
+      {
+        "id": "ponding-depth-1",
+        "definitionId": "axioval:template.ponding-depth",
+        "name": {
+          "default": "ponding-depth-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "deep tray"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "shallow tray"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "around": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "rim of *"
+              }
+            }
+          },
+          "depth": {
+            "type": "quantity",
+            "value": 0.15,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "roof-ventilation-1",
+        "definitionId": "axioval:template.roof-ventilation",
+        "name": {
+          "default": "roof-ventilation-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "ventilated roof"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "stuffy roof"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "vents": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "vent at *"
+              }
+            }
+          },
+          "area": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.area"
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 0.6,
+            "unit": "m"
+          },
+          "eaves": {
+            "type": "number",
+            "value": 0.001
+          },
+          "ridge": {
+            "type": "number",
+            "value": 0.0005
+          }
+        }
+      },
+      {
+        "id": "zone-by-edge-distance-1",
+        "definitionId": "axioval:template.zone-by-edge-distance",
+        "name": {
+          "default": "zone-by-edge-distance-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "panel *"
+          }
+        },
+        "parameters": {
+          "edges": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "parapet"
+              }
+            }
+          },
+          "value": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.fixings"
+          },
+          "values": {
+            "type": "table",
+            "value": [
+              {
+                "distance": {
+                  "type": "quantity",
+                  "value": 2,
+                  "unit": "m"
+                },
+                "value": {
+                  "type": "number",
+                  "value": 6.0
+                }
+              },
+              {
+                "value": {
+                  "type": "number",
+                  "value": 3.0
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
