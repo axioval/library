@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.data",
+    "name": {
+      "default": "Test of the composites for data"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "definitionPackages": [
+    "axioval:library.templates",
+    "axioval:test.data.definitions"
+  ],
+  "root": {
+    "id": "data",
+    "name": {
+      "default": "data"
+    },
+    "rules": [
+      {
+        "id": "file-facts-1",
+        "definitionId": "axioval:template.file-facts",
+        "name": {
+          "default": "file-facts-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "any object"
+          }
+        },
+        "parameters": {
+          "schema": {
+            "type": "string",
+            "value": "IFC4X3"
+          },
+          "size": {
+            "type": "integer",
+            "value": 1000000
+          }
+        }
+      },
+      {
+        "id": "file-facts-2",
+        "definitionId": "axioval:template.file-facts",
+        "name": {
+          "default": "file-facts-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "any object"
+          }
+        },
+        "parameters": {
+          "schema": {
+            "type": "string",
+            "value": "IFC4"
+          }
+        }
+      },
+      {
+        "id": "file-facts-3",
+        "definitionId": "axioval:template.file-facts",
+        "name": {
+          "default": "file-facts-3"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "any object"
+          }
+        },
+        "parameters": {
+          "system": {
+            "type": "string",
+            "value": "EPSG:25832"
+          }
+        }
+      },
+      {
+        "id": "date-interval-1",
+        "definitionId": "axioval:template.date-interval",
+        "name": {
+          "default": "date-interval-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "extinguisher *"
+          }
+        },
+        "parameters": {
+          "first": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.last"
+          },
+          "second": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.next"
+          },
+          "months": {
+            "type": "integer",
+            "value": 24
+          }
+        }
+      },
+      {
+        "id": "date-interval-2",
+        "definitionId": "axioval:template.date-interval",
+        "name": {
+          "default": "date-interval-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "extinguisher *"
+          }
+        },
+        "parameters": {
+          "first": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.last"
+          },
+          "second": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.next"
+          },
+          "least": {
+            "type": "integer",
+            "value": 800
+          }
+        }
+      },
+      {
+        "id": "documents-and-approvals-1",
+        "definitionId": "axioval:template.documents-and-approvals",
+        "name": {
+          "default": "documents-and-approvals-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "door with*"
+          }
+        },
+        "parameters": {
+          "documents": {
+            "type": "table",
+            "value": [
+              {
+                "name": {
+                  "type": "string",
+                  "value": "Certificate*"
+                }
+              },
+              {
+                "name": {
+                  "type": "string",
+                  "value": "Declaration*"
+                }
+              }
+            ]
+          },
+          "on": {
+            "type": "date",
+            "value": "2026-12-30"
+          }
+        }
+      },
+      {
+        "id": "documents-and-approvals-2",
+        "definitionId": "axioval:template.documents-and-approvals",
+        "name": {
+          "default": "documents-and-approvals-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "door with*"
+          }
+        },
+        "parameters": {
+          "needed": {
+            "type": "boolean",
+            "value": false
+          },
+          "approval": {
+            "type": "string",
+            "value": "approved"
+          }
+        }
+      },
+      {
+        "id": "code-in-catalogue-1",
+        "definitionId": "axioval:template.code-in-catalogue",
+        "name": {
+          "default": "code-in-catalogue-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "storey *"
+          }
+        },
+        "parameters": {
+          "property": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.tag"
+          },
+          "codes": {
+            "type": "table",
+            "value": [
+              {
+                "code": {
+                  "type": "string",
+                  "value": "01"
+                }
+              },
+              {
+                "code": {
+                  "type": "string",
+                  "value": "UG*"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "element-in-storey-1",
+        "definitionId": "axioval:template.element-in-storey",
+        "name": {
+          "default": "element-in-storey-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "column *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelContainedInSpatialStructure:backward"
+            ]
+          },
+          "low": {
+            "type": "quantity",
+            "value": -0.3,
+            "unit": "m"
+          },
+          "high": {
+            "type": "quantity",
+            "value": 0.3,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "sound-bodies-1",
+        "definitionId": "axioval:template.sound-bodies",
+        "name": {
+          "default": "sound-bodies-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "sound body"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "open body"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "body in two pieces"
+              }
+            }
+          ]
+        },
+        "parameters": {}
+      },
+      {
+        "id": "text-pattern-from-properties-1",
+        "definitionId": "axioval:template.text-pattern-from-properties",
+        "name": {
+          "default": "text-pattern-from-properties-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "room *"
+          }
+        },
+        "parameters": {
+          "name": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.number"
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAggregates:backward"
+            ]
+          },
+          "part": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.tag"
+          },
+          "separator": {
+            "type": "string",
+            "value": "."
+          }
+        }
+      },
+      {
+        "id": "text-pattern-from-properties-2",
+        "definitionId": "axioval:template.text-pattern-from-properties",
+        "name": {
+          "default": "text-pattern-from-properties-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "room *"
+          }
+        },
+        "parameters": {
+          "name": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.number"
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAggregates:backward"
+            ]
+          },
+          "part": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.tag"
+          },
+          "separator": {
+            "type": "string",
+            "value": "."
+          },
+          "rest": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.tag"
+          }
+        }
+      },
+      {
+        "id": "property-by-size-1",
+        "definitionId": "axioval:template.property-by-size",
+        "name": {
+          "default": "property-by-size-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "small window"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "large window *"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "extent_x"
+          },
+          "above": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "property": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.seal"
+          },
+          "value": {
+            "type": "string",
+            "value": "safety"
+          }
+        }
+      },
+      {
+        "id": "stated-against-measured-1",
+        "definitionId": "axioval:template.stated-against-measured",
+        "name": {
+          "default": "stated-against-measured-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "block stated *"
+          }
+        },
+        "parameters": {
+          "stated": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.volume"
+          },
+          "measured": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "volume"
+          },
+          "share": {
+            "type": "number",
+            "value": 0.02
+          }
+        }
+      }
+    ]
+  }
+}

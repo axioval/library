@@ -1,0 +1,782 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.transport",
+    "name": {
+      "default": "Test of the composites for transport"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "definitionPackages": [
+    "axioval:library.templates",
+    "axioval:test.transport.definitions"
+  ],
+  "root": {
+    "id": "transport",
+    "name": {
+      "default": "transport"
+    },
+    "rules": [
+      {
+        "id": "combined-alignment-1",
+        "definitionId": "axioval:template.combined-alignment",
+        "name": {
+          "default": "combined-alignment-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "canted road"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "flat road"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "speed": {
+            "type": "quantity",
+            "value": 25,
+            "unit": "m/s"
+          },
+          "deficiency": {
+            "type": "number",
+            "value": 0.08
+          }
+        }
+      },
+      {
+        "id": "combined-alignment-2",
+        "definitionId": "axioval:template.combined-alignment",
+        "name": {
+          "default": "combined-alignment-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "canted road"
+          }
+        },
+        "parameters": {
+          "speed": {
+            "type": "quantity",
+            "value": 25,
+            "unit": "m/s"
+          },
+          "deficiency": {
+            "type": "number",
+            "value": 0.2
+          },
+          "most": {
+            "type": "number",
+            "value": 0.05
+          }
+        }
+      },
+      {
+        "id": "alignment-value-limit-1",
+        "definitionId": "axioval:template.alignment-value-limit",
+        "name": {
+          "default": "alignment-value-limit-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "gentle line"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "tight line"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "bumpy line"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "limits": {
+            "type": "table",
+            "value": [
+              {
+                "radius": {
+                  "type": "number",
+                  "value": 400.0
+                },
+                "gradient": {
+                  "type": "number",
+                  "value": 0.035
+                },
+                "crest": {
+                  "type": "number",
+                  "value": 1000.0
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "interval-along-alignment-1",
+        "definitionId": "axioval:template.interval-along-alignment",
+        "name": {
+          "default": "interval-along-alignment-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "tunnel with exits"
+          }
+        },
+        "parameters": {
+          "objects": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit * of tunnel with exits"
+              }
+            }
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToProduct:backward"
+            ]
+          },
+          "most": {
+            "type": "quantity",
+            "value": 60,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "interval-along-alignment-2",
+        "definitionId": "axioval:template.interval-along-alignment",
+        "name": {
+          "default": "interval-along-alignment-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "tunnel with a gap"
+          }
+        },
+        "parameters": {
+          "objects": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "exit * of tunnel with a gap"
+              }
+            }
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToProduct:backward"
+            ]
+          },
+          "most": {
+            "type": "quantity",
+            "value": 60,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "width-along-alignment-1",
+        "definitionId": "axioval:template.width-along-alignment",
+        "name": {
+          "default": "width-along-alignment-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "full lane"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "narrowed lane"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "line": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "street"
+              }
+            }
+          },
+          "least": {
+            "type": "quantity",
+            "value": 3.4,
+            "unit": "m"
+          },
+          "thickness": {
+            "type": "quantity",
+            "value": 0.15,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "clearance-gauge-1",
+        "definitionId": "axioval:template.clearance-gauge",
+        "name": {
+          "default": "clearance-gauge-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "street"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "free street"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "bodies": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "sign post"
+              }
+            }
+          },
+          "profile": {
+            "type": "string",
+            "value": "-2:0,2:0,2:4.5,-2:4.5"
+          },
+          "from": {
+            "type": "quantity",
+            "value": 0,
+            "unit": "m"
+          },
+          "to": {
+            "type": "quantity",
+            "value": 200,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "length-along-alignment-1",
+        "definitionId": "axioval:template.length-along-alignment",
+        "name": {
+          "default": "length-along-alignment-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "works"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "truck *"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToProduct:backward"
+            ]
+          },
+          "length": {
+            "type": "quantity",
+            "value": 20,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "length-along-alignment-2",
+        "definitionId": "axioval:template.length-along-alignment",
+        "name": {
+          "default": "length-along-alignment-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "truck *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToProduct:backward"
+            ]
+          },
+          "others": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "works"
+              }
+            }
+          },
+          "ahead": {
+            "type": "quantity",
+            "value": 50,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "offset-from-alignment-1",
+        "definitionId": "axioval:template.offset-from-alignment",
+        "name": {
+          "default": "offset-from-alignment-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "lamp *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAssignsToProduct:backward"
+            ]
+          },
+          "least": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "low": {
+            "type": "quantity",
+            "value": 4.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "sight-field-free-1",
+        "definitionId": "axioval:template.sight-field-free",
+        "name": {
+          "default": "sight-field-free-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "square road"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "skew road"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "lines": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "main road"
+              }
+            }
+          },
+          "bodies": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "hoarding"
+              }
+            }
+          },
+          "back": {
+            "type": "quantity",
+            "value": 20,
+            "unit": "m"
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 40,
+            "unit": "m"
+          },
+          "low": {
+            "type": "quantity",
+            "value": 0.8,
+            "unit": "m"
+          },
+          "high": {
+            "type": "quantity",
+            "value": 2.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "sight-distance-along-1",
+        "definitionId": "axioval:template.sight-distance-along",
+        "name": {
+          "default": "sight-distance-along-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "road over a crest"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "level road"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "distance": {
+            "type": "quantity",
+            "value": 100,
+            "unit": "m"
+          },
+          "eye": {
+            "type": "quantity",
+            "value": 1,
+            "unit": "m"
+          },
+          "target": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "alignment-crossing-1",
+        "definitionId": "axioval:template.alignment-crossing",
+        "name": {
+          "default": "alignment-crossing-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "square road"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "skew road"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "low flyover"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "lines": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "main road"
+              }
+            }
+          },
+          "angle": {
+            "type": "quantity",
+            "value": 60,
+            "unit": "deg"
+          },
+          "height": {
+            "type": "quantity",
+            "value": 4.7,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "alignment-element-sequence-1",
+        "definitionId": "axioval:template.alignment-element-sequence",
+        "name": {
+          "default": "alignment-element-sequence-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "canted road"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "tight line"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "jump": {
+            "type": "number",
+            "value": 0.0001
+          },
+          "least": {
+            "type": "number",
+            "value": 0.3
+          },
+          "most": {
+            "type": "number",
+            "value": 1.0
+          }
+        }
+      },
+      {
+        "id": "alignment-spacing-1",
+        "definitionId": "axioval:template.alignment-spacing",
+        "name": {
+          "default": "alignment-spacing-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "track one"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "track three"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "lines": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "track two"
+              }
+            }
+          },
+          "least": {
+            "type": "quantity",
+            "value": 3.5,
+            "unit": "m"
+          }
+        }
+      }
+    ]
+  }
+}

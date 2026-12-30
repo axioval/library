@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.data.definitions",
+    "name": {
+      "default": "Test of the composites for data"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "properties": {
+    "axioval:test.name": {
+      "id": "axioval:test.name",
+      "name": {
+        "default": "Name"
+      },
+      "valueKind": "string",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "Name"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "Name"
+        }
+      ]
+    },
+    "axioval:test.last": {
+      "id": "axioval:test.last",
+      "name": {
+        "default": "last"
+      },
+      "valueKind": "date",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "last"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "last"
+        }
+      ]
+    },
+    "axioval:test.next": {
+      "id": "axioval:test.next",
+      "name": {
+        "default": "next"
+      },
+      "valueKind": "date",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "next"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "next"
+        }
+      ]
+    },
+    "axioval:test.code": {
+      "id": "axioval:test.code",
+      "name": {
+        "default": "code"
+      },
+      "valueKind": "string",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "code"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "code"
+        }
+      ]
+    },
+    "axioval:test.number": {
+      "id": "axioval:test.number",
+      "name": {
+        "default": "number"
+      },
+      "valueKind": "string",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "number"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "number"
+        }
+      ]
+    },
+    "axioval:test.tag": {
+      "id": "axioval:test.tag",
+      "name": {
+        "default": "tag"
+      },
+      "valueKind": "string",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "tag"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "tag"
+        }
+      ]
+    },
+    "axioval:test.seal": {
+      "id": "axioval:test.seal",
+      "name": {
+        "default": "seal"
+      },
+      "valueKind": "string",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "seal"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "seal"
+        }
+      ]
+    },
+    "axioval:test.volume": {
+      "id": "axioval:test.volume",
+      "name": {
+        "default": "volume"
+      },
+      "valueKind": "quantity",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "volume"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "volume"
+        }
+      ],
+      "unitDimension": "volume"
+    }
+  },
+  "propertySets": {
+    "axioval:test.set": {
+      "id": "axioval:test.set",
+      "name": {
+        "default": "Example"
+      },
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "Example"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "Example"
+        }
+      ]
+    }
+  }
+}

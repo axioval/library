@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import struct
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -365,6 +366,7 @@ flag = _of("boolean")
 words = _of("string")
 prop = _of("propertyReference")
 steps = _of("stringList")
+date = _of("date")
 
 
 def table(en: str, de: str, help_en: str, help_de: str, *columns: tuple[str, str, bool, str, str], optional: bool = False) -> Parameter:
@@ -448,6 +450,9 @@ class Scene:
     ground: dict[str, str] = field(default_factory=dict)
     #: The context zones beside it, as GeoJSON features.
     zones: list[dict[str, Any]] = field(default_factory=list)
+    #: The scan of what was built, and how far its points may be off.
+    scanned: bytes = b""
+    scan_accuracy: float = 0.0
 
     def terrain(self, kind: str, points: list[tuple[float, float, float]], faces: list[tuple[int, int, int]]) -> None:
         """The `original` or the `finished` ground, by its corners and triangles."""
@@ -473,9 +478,22 @@ class Scene:
             }
         )
 
-    def beside(self) -> dict[str, str]:
+    def scan(self, points: list[tuple[float, float, float]], accuracy: float) -> None:
+        """What was scanned of the built thing: a LAS 1.2 file with points to the tenth of a millimetre."""
+        step = 0.0001
+        low, high = ([of(point[axis] for point in points) for axis in range(3)] for of in (min, max))
+        bounds = [bound for axis in range(3) for bound in (high[axis], low[axis])]
+        head = struct.pack(
+            "<4sHH16sBB32s32sHHHIIBHI5I3d3d6d",
+            b"LASF", 0, 0, bytes(16), 1, 2, b"", b"axioval library", 1, 2026, 227, 227, 0, 0, 20, len(points), len(points), 0, 0, 0, 0, step, step, step, 0.0, 0.0, 0.0, *bounds,
+        )
+        body = b"".join(struct.pack("<iiiHBBbBH", *(round(of / step) for of in point), 0, 0b001001, 0, 0, 0, 0) for point in points)
+        self.scanned = head + body
+        self.scan_accuracy = accuracy
+
+    def beside(self) -> dict[str, str | bytes]:
         """The files that lie beside the model, by their names."""
-        files = {f"{self.name}-{kind}.xml": text_ for kind, text_ in self.ground.items()}
+        files: dict[str, str | bytes] = {f"{self.name}-{kind}.xml": text_ for kind, text_ in self.ground.items()}
         if self.zones:
             collection = {
                 "type": "FeatureCollection",
@@ -484,6 +502,8 @@ class Scene:
                 "features": self.zones,
             }
             files[f"{self.name}.geojson"] = json.dumps(collection, indent=1) + "\n"
+        if self.scanned:
+            files[f"{self.name}.las"] = self.scanned
         return files
 
     def add(self, entity: str) -> int:
@@ -563,6 +583,38 @@ class Scene:
         solid = self.add(f"IFCSWEPTDISKSOLID(#{curve},{radius!r},$,$,$)")
         return self._shape(solid, "AdvancedSweptSolid")
 
+    def bent(self, start: tuple[float, float, float], before: float, radius: float, degrees: float, after: float, thick: float) -> int:
+        """A round bar that runs along x, bends to the left and runs on straight."""
+        x, y, z = start
+        x += before
+
+        def on_arc(turned: float) -> tuple[float, float, float]:
+            sine, cosine = turn(turned)
+            return round(x + radius * sine, 9), round(y + radius * (1 - cosine), 9), z
+
+        sine, cosine = turn(degrees)
+        end = on_arc(degrees)
+        points = [start, (x, y, z), on_arc(degrees / 2), end, (round(end[0] + after * cosine, 9), round(end[1] + after * sine, 9), z)]
+        corners = ",".join(f"({float(a)!r},{float(b)!r},{float(c)!r})" for a, b, c in points)
+        line = self.add(f"IFCCARTESIANPOINTLIST3D(({corners}))")
+        parts = "IFCLINEINDEX((1,2)),IFCARCINDEX((2,3,4)),IFCLINEINDEX((4,5))"
+        curve = self.add(f"IFCINDEXEDPOLYCURVE(#{line},({parts}),.F.)")
+        solid = self.add(f"IFCSWEPTDISKSOLID(#{curve},{thick!r},$,$,$)")
+        return self._shape(solid, "AdvancedSweptSolid")
+
+    def port(self, element: str, flow: str, at_: tuple[float, float, float]) -> int:
+        """Where flow enters (`SINK`) or leaves (`SOURCE`) an element."""
+        place = self.placed(*at_)
+        name = f"{flow.lower()} of {element}"
+        port = self.root("IFCDISTRIBUTIONPORT", name, "$", place, "$", f".{flow}.", ".PIPE.", ".DOMESTICCOLDWATER.")
+        self.add(f"IFCRELNESTS('{self.guid('nests ' + name)}',$,$,$,#{self.ids[element]},(#{port}))")
+        return port
+
+    def joins(self, first: str, second: str) -> None:
+        """Flow leaves one element and enters another."""
+        out, in_ = self.ids[f"source of {first}"], self.ids[f"sink of {second}"]
+        self.add(f"IFCRELCONNECTSPORTS('{self.guid(f'{first} to {second}')}',$,$,$,#{out},#{in_},$)")
+
     def placed(self, x: float, y: float, z: float = 0.0, degrees: float = 0.0) -> str:
         """A place for a body drawn about its own origin, turned about the vertical."""
         sine, cosine = turn(degrees)
@@ -619,6 +671,73 @@ class Scene:
         whole = self.add(f"IFCPROPERTYSET('{guid(identity + '/set')}',$,'Example',$,({listed}))")
         self.add(f"IFCRELDEFINESBYPROPERTIES('{guid(identity)}',$,$,$,(#{self.ids[name]}),#{whole})")
 
+    def alignment(
+        self,
+        name: str,
+        start: tuple[float, float, float],
+        plan: list[tuple[float, float, float]],
+        profile: list[tuple[float, float, float]] | None = None,
+        cant: list[tuple[float, float, float]] | None = None,
+        heading: float = 0.0,
+        gauge: float = 1.5,
+    ) -> None:
+        """A line of a road or railway.
+
+        `plan` states for each element its length and the curvature at both
+        ends, positive to the left; `profile` its length and both gradients;
+        `cant` its length and how far one rail lies above the other at both ends.
+        """
+        x, y, z = start
+        ahead = math.radians(heading)
+        nested = []
+
+        def layout(kind: str, segments: list[str], *rest: str) -> None:
+            parts = []
+            for index, segment in enumerate(segments):
+                law = self.add(segment)
+                parts.append(self.root("IFCALIGNMENTSEGMENT", f"{kind} {index} of {name}", "$", "$", "$", f"#{law}"))
+            whole = self.root(f"IFCALIGNMENT{kind.upper()}", f"{kind} of {name}", "$", "$", "$", *rest)
+            listed = ",".join(f"#{part}" for part in parts)
+            self.add(f"IFCRELNESTS('{self.guid(f'nests {kind} of {name}')}',$,$,$,#{whole},({listed}))")
+            nested.append(f"#{whole}")
+
+        def radius(curvature: float) -> str:
+            return repr(round(1 / curvature, 9)) if curvature else "0."
+
+        segments = []
+        for long, first, last in [*plan, (0.0, 0.0, 0.0)]:
+            kind = "LINE" if not first and not last else "CIRCULARARC" if first == last else "CLOTHOID"
+            point = self.add(f"IFCCARTESIANPOINT(({round(x, 9)!r},{round(y, 9)!r}))")
+            segments.append(f"IFCALIGNMENTHORIZONTALSEGMENT($,$,#{point},{round(ahead, 12)!r},{radius(first)},{radius(last)},{long!r},$,.{kind}.)")
+            count = 2000 if first or last else 1
+            for index in range(count if long else 0):
+                share = (index + 0.5) / count
+                middle = ahead + long * (first * share + (last - first) * share * share / 2)
+                x += long / count * math.cos(middle)
+                y += long / count * math.sin(middle)
+            ahead += long * (first + last) / 2
+        layout("Horizontal", segments)
+
+        total = sum(long for long, _, _ in plan)
+        segments, along_ = [], 0.0
+        profile = profile or [(total, 0.0, 0.0)]
+        for long, first, last in [*profile, (0.0, profile[-1][2], profile[-1][2])]:
+            law = "CONSTANTGRADIENT" if first == last else "PARABOLICARC"
+            curve = "$" if first == last else repr(round(long / (last - first), 9))
+            segments.append(f"IFCALIGNMENTVERTICALSEGMENT($,$,{along_!r},{long!r},{round(z, 9)!r},{first!r},{last!r},{curve},.{law}.)")
+            along_, z = along_ + long, z + long * (first + last) / 2
+        layout("Vertical", segments)
+
+        if cant:
+            segments, along_ = [], 0.0
+            for long, first, last in [*cant, (0.0, cant[-1][2], cant[-1][2])]:
+                law = "CONSTANTCANT" if first == last else "LINEARTRANSITION"
+                segments.append(f"IFCALIGNMENTCANTSEGMENT($,$,{along_!r},{long!r},0.,0.,{first!r},{last!r},.{law}.)")
+                along_ += long
+            layout("Cant", segments, repr(gauge))
+        line = self.root("IFCALIGNMENT", name, "$", "$", "$", "$")
+        self.add(f"IFCRELNESTS('{self.guid('nests ' + name)}',$,$,$,#{line},({','.join(nested)}))")
+
     def layered(self, name: str, *layers: tuple[str, str, float], axis: int = 2, forward: bool = True) -> None:
         """The material layers of an element along an axis of its placement: category, material, thickness."""
         listed = []
@@ -650,7 +769,11 @@ class Scene:
             "#7=IFCSIUNIT(*,.PLANEANGLEUNIT.,$,.RADIAN.);",
             "#8=IFCSIUNIT(*,.AREAUNIT.,$,.SQUARE_METRE.);",
             "#9=IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.);",
-            "#10=IFCUNITASSIGNMENT((#6,#7,#8,#9));",
+            "#12=IFCSIUNIT(*,.TIMEUNIT.,$,.SECOND.);",
+            "#14=IFCDERIVEDUNITELEMENT(#6,3);",
+            "#15=IFCDERIVEDUNITELEMENT(#12,-1);",
+            "#16=IFCDERIVEDUNIT((#14,#15),.VOLUMETRICFLOWRATEUNIT.,$,$);",
+            "#10=IFCUNITASSIGNMENT((#6,#7,#8,#9,#12,#16));",
             f"#11=IFCPROJECT('{guid(self.name)}',$,'{self.name}',$,$,$,$,(#5),#10);",
             "#13=IFCLOCALPLACEMENT($,#2);",
         ]
@@ -662,6 +785,8 @@ def _value(of: Any) -> str:
         return f"IFCBOOLEAN(.{'T' if of else 'F'}.)"
     if isinstance(of, tuple):
         kind, number_ = of
+        if isinstance(number_, str):
+            return f"{kind}('{number_}')"
         return f"{kind}({float(number_)!r})"
     if isinstance(of, (int, float)):
         return f"IFCREAL({float(of)!r})"
@@ -678,7 +803,8 @@ def at(east: float, north: float = 0.0):
 
 
 def turn(degrees: float) -> tuple[float, float]:
-    return math.sin(math.radians(degrees)), math.cos(math.radians(degrees))
+    # Rounded, so that every machine writes the same model.
+    return round(math.sin(math.radians(degrees)), 12), round(math.cos(math.radians(degrees)), 12)
 
 
 # Tests ----------------------------------------------------------------------

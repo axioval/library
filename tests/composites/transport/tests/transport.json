@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "transport",
+  "name": {
+    "default": "Composites for transport"
+  },
+  "models": [
+    {
+      "path": "models/transport.ifc"
+    }
+  ],
+  "expect": {
+    "combined-alignment-1": {
+      "failed": [
+        "3nnp898fYc8LMYg$s1IKqX"
+      ]
+    },
+    "combined-alignment-2": {
+      "failed": [
+        "2c9nRjLyhbgmeD7_wXEF1T"
+      ]
+    },
+    "alignment-value-limit-1": {
+      "failed": [
+        "35bApmqErAYO55saW4m3sC",
+        "3j7jewBgN29flJLp6vQzJa"
+      ]
+    },
+    "interval-along-alignment-1": {},
+    "interval-along-alignment-2": {
+      "failed": [
+        "0ikjI4Ms_G6753MDjOE72u"
+      ]
+    },
+    "width-along-alignment-1": {
+      "failed": [
+        "3YSnzXr7Ki3JjWOioIEPVc"
+      ]
+    },
+    "clearance-gauge-1": {
+      "failed": [
+        "1hHXI2n_ghzdNan2cUTRJY"
+      ]
+    },
+    "length-along-alignment-1": {
+      "failed": [
+        "2qkzUfMN8A5vJkJyoSMTxu",
+        "3IF_YFjHoyy$7bBIFuyXxS"
+      ]
+    },
+    "length-along-alignment-2": {
+      "failed": [
+        "2qkzUfMN8A5vJkJyoSMTxu"
+      ]
+    },
+    "offset-from-alignment-1": {
+      "failed": [
+        "35pAUBVxNX8fWZCiKp47u8",
+        "3CeOqou6z_taTTT9MOco7z"
+      ]
+    },
+    "sight-field-free-1": {
+      "failed": [
+        "25DS8PHVEEOmx$$JYx_Aae"
+      ]
+    },
+    "sight-distance-along-1": {
+      "failed": [
+        "2qoDd0hMCpjlOmQtErMVTD"
+      ]
+    },
+    "alignment-crossing-1": {
+      "failed": [
+        "18ba3LFqnY1lzA1zgTd_KM",
+        "25DS8PHVEEOmx$$JYx_Aae"
+      ]
+    },
+    "alignment-element-sequence-1": {
+      "failed": [
+        "35bApmqErAYO55saW4m3sC"
+      ]
+    },
+    "alignment-spacing-1": {
+      "failed": [
+        "03MGNX67NOMS0IxBl$LVaY"
+      ]
+    }
+  }
+}

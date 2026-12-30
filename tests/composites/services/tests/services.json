@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "services",
+  "name": {
+    "default": "Composites for services"
+  },
+  "models": [
+    {
+      "path": "models/services.ifc"
+    }
+  ],
+  "expect": {
+    "network-limit-1": {
+      "failed": [
+        "2X83vt$Ynw2HEtJ2pP4vZ1"
+      ]
+    },
+    "network-limit-2": {
+      "failed": [
+        "2X83vt$Ynw2HEtJ2pP4vZ1"
+      ]
+    },
+    "connected-ends-1": {
+      "failed": [
+        "3RHGoTrOmo2D46A5vQi7at"
+      ]
+    },
+    "terminal-above-roof-1": {
+      "failed": [
+        "1PeHhmkNqKm747EFwXlpfJ",
+        "1xu_KbBzmuDu5tkWCeTD67"
+      ]
+    },
+    "terminal-above-roof-2": {
+      "failed": [
+        "1xu_KbBzmuDu5tkWCeTD67"
+      ]
+    },
+    "bend-radius-1": {
+      "failed": [
+        "1JmCP2SllcDGZP0QUE3n3R"
+      ]
+    },
+    "bend-angle-limit-1": {
+      "failed": [
+        "06WZbdhog38Qal2iPGQxYV",
+        "3p$zCeoP5cBW2fBmdkQVDH"
+      ]
+    },
+    "fill-ratio-1": {
+      "failed": [
+        "0kU4n4$V1whuNTY$Xy$dlY"
+      ]
+    },
+    "device-at-high-point-1": {
+      "failed": [
+        "2_2gioMHKNBytWqxtAkX$w"
+      ]
+    },
+    "fall-limit-1": {
+      "failed": [
+        "37FAFJ3kVGyBFXZsSCJaWh"
+      ]
+    },
+    "flow-in-section-1": {
+      "failed": [
+        "3Z3A8pjgxqyGQsfOwYwfjd"
+      ]
+    },
+    "network-device-between-1": {
+      "failed": [
+        "3Jox39SWsg7EJz7YtXyaZM"
+      ]
+    },
+    "network-reaches-1": {
+      "failed": [
+        "3Jox39SWsg7EJz7YtXyaZM"
+      ]
+    },
+    "network-reaches-2": {
+      "failed": [
+        "2X83vt$Ynw2HEtJ2pP4vZ1"
+      ]
+    },
+    "network-served-sum-1": {
+      "failed": [
+        "2X83vt$Ynw2HEtJ2pP4vZ1"
+      ]
+    },
+    "opening-allowance-1": {
+      "failed": [
+        "1zcaO0S_FflUMKIjSiL580",
+        "3oH86lmFDZiVUwTo$Nreh4"
+      ]
+    },
+    "size-by-served-load-1": {
+      "failed": [
+        "37FAFJ3kVGyBFXZsSCJaWh"
+      ]
+    },
+    "network-order-1": {
+      "failed": [
+        "11kcgN98ySnlvBf9XWAu0t"
+      ]
+    },
+    "network-order-2": {
+      "failed": [
+        "3UXv5B6kLkgD9b2fqHjXB2"
+      ]
+    },
+    "network-size-monotone-1": {
+      "failed": [
+        "2$_4vnNS2Z7Td6sMIZCOJQ"
+      ]
+    },
+    "network-straight-before-device-1": {
+      "failed": [
+        "11kcgN98ySnlvBf9XWAu0t"
+      ]
+    },
+    "order-of-parallel-runs-1": {
+      "failed": [
+        "3rRHxsRqXWcaDysJIgqk8v"
+      ]
+    },
+    "separation-of-runs-1": {
+      "failed": [
+        "3UjnCNvscyzzhxAMwm5$3a"
+      ]
+    },
+    "service-in-wrong-place-1": {
+      "failed": [
+        "0yn1UVMOypLB9XjLBz6_mr"
+      ]
+    },
+    "trench-width-1": {
+      "failed": [
+        "2DN78W5q_LrdXI6KlDfEtL"
+      ]
+    }
+  }
+}

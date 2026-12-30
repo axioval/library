@@ -92,7 +92,7 @@ def vocabulary(subject: str, module: Any) -> dict[str, Any]:
     }
 
 
-def test_package(subject: str) -> dict[str, str]:
+def test_package(subject: str) -> dict[str, str | bytes]:
     """The files of a subject's test, by their path in its folder."""
     module = importlib.import_module(subject)
     scene: kit.Scene = module.SCENE
@@ -141,6 +141,8 @@ def test_package(subject: str) -> dict[str, str]:
         ]
     if scene.zones:
         test["zones"] = [{"path": f"models/{subject}.geojson"}]
+    if scene.scanned:
+        test["pointClouds"] = [{"path": f"models/{subject}.las", "accuracyMetres": scene.scan_accuracy}]
     written = lambda document: json.dumps(document, indent=2, ensure_ascii=False) + "\n"  # noqa: E731
     return {
         "ruleset.json": written(ruleset),
@@ -157,12 +159,13 @@ def main(arguments: list[str]) -> int:
     for subject in asked:
         for name, content in test_package(subject).items():
             target = TESTS / subject / name
+            data = content if isinstance(content, bytes) else content.encode()
             if check:
-                if not target.is_file() or target.read_text(encoding="utf-8") != content:
+                if not target.is_file() or target.read_bytes() != data:
                     differs.append(str(target.relative_to(ROOT)))
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(content, encoding="utf-8")
+            target.write_bytes(data)
     for name in differs:
         print(f"{name} is not what scripts/composites writes", file=sys.stderr)
     return 1 if differs else 0

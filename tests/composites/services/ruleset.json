@@ -1,0 +1,1722 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.services",
+    "name": {
+      "default": "Test of the composites for services"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "definitionPackages": [
+    "axioval:library.templates",
+    "axioval:test.services.definitions"
+  ],
+  "root": {
+    "id": "services",
+    "name": {
+      "default": "services"
+    },
+    "rules": [
+      {
+        "id": "network-limit-1",
+        "definitionId": "axioval:template.network-limit",
+        "name": {
+          "default": "network-limit-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near heater"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far heater"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "ends": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "near tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "far tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "crooked tap"
+                  }
+                }
+              ]
+            }
+          },
+          "elements": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* pipe *"
+              }
+            }
+          },
+          "length_of": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.long"
+          },
+          "length": {
+            "type": "quantity",
+            "value": 25,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "network-limit-2",
+        "definitionId": "axioval:template.network-limit",
+        "name": {
+          "default": "network-limit-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near heater"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far heater"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "ends": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "near tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "far tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "crooked tap"
+                  }
+                }
+              ]
+            }
+          },
+          "elements": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* valve"
+              }
+            }
+          },
+          "count": {
+            "type": "integer",
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "connected-ends-1",
+        "definitionId": "axioval:template.connected-ends",
+        "name": {
+          "default": "connected-ends-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "pipe from wall to wall"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "pipe ending in the air"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "ends": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "wall at *"
+              }
+            }
+          },
+          "gap": {
+            "type": "quantity",
+            "value": 0.05,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "terminal-above-roof-1",
+        "definitionId": "axioval:template.terminal-above-roof",
+        "name": {
+          "default": "terminal-above-roof-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "tall flue"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "short flue"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "flue by a window"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "roofs": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "roof"
+              }
+            }
+          },
+          "ridge": {
+            "type": "quantity",
+            "value": 0.4,
+            "unit": "m"
+          },
+          "windows": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "dormer window"
+              }
+            }
+          },
+          "near": {
+            "type": "quantity",
+            "value": 3,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "terminal-above-roof-2",
+        "definitionId": "axioval:template.terminal-above-roof",
+        "name": {
+          "default": "terminal-above-roof-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "tall flue"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "short flue"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "roofs": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "roof"
+              }
+            }
+          },
+          "ridge": {
+            "type": "quantity",
+            "value": 1,
+            "unit": "m"
+          },
+          "surface": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "bend-radius-1",
+        "definitionId": "axioval:template.bend-radius",
+        "name": {
+          "default": "bend-radius-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "gentle bend"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "sharp bend"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "factor": {
+            "type": "number",
+            "value": 3.0
+          }
+        }
+      },
+      {
+        "id": "bend-angle-limit-1",
+        "definitionId": "axioval:template.bend-angle-limit",
+        "name": {
+          "default": "bend-angle-limit-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "gentle bend"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "half bend"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "bend near the end"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "most": {
+            "type": "quantity",
+            "value": 60,
+            "unit": "deg"
+          },
+          "straight": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "fill-ratio-1",
+        "definitionId": "axioval:template.fill-ratio",
+        "name": {
+          "default": "fill-ratio-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "half-full tray"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "crammed tray"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAggregates"
+            ]
+          },
+          "members": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "cable *"
+              }
+            }
+          },
+          "section": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.filling"
+          },
+          "host": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.section"
+          },
+          "most": {
+            "type": "number",
+            "value": 0.6
+          }
+        }
+      },
+      {
+        "id": "device-at-high-point-1",
+        "definitionId": "axioval:template.device-at-high-point",
+        "name": {
+          "default": "device-at-high-point-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "vented top"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "stuck top"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "vented pipe 1"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "vent"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "fall-limit-1",
+        "definitionId": "axioval:template.fall-limit",
+        "name": {
+          "default": "fall-limit-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near pipe 1"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far pipe 1"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "falls": {
+            "type": "table",
+            "value": [
+              {
+                "size": {
+                  "type": "quantity",
+                  "value": 0.1,
+                  "unit": "m"
+                },
+                "fall": {
+                  "type": "number",
+                  "value": 0.015
+                }
+              },
+              {
+                "fall": {
+                  "type": "number",
+                  "value": 0.01
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "flow-in-section-1",
+        "definitionId": "axioval:template.flow-in-section",
+        "name": {
+          "default": "flow-in-section-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "quiet duct"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "loud duct"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "flow": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.flow"
+          },
+          "section": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.section"
+          },
+          "most": {
+            "type": "quantity",
+            "value": 5,
+            "unit": "m/s"
+          }
+        }
+      },
+      {
+        "id": "network-device-between-1",
+        "definitionId": "axioval:template.network-device-between",
+        "name": {
+          "default": "network-device-between-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near heater"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far heater"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "ends": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "near tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "far tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "crooked tap"
+                  }
+                }
+              ]
+            }
+          },
+          "elements": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* valve"
+              }
+            }
+          },
+          "least": {
+            "type": "integer",
+            "value": 1
+          }
+        }
+      },
+      {
+        "id": "network-reaches-1",
+        "definitionId": "axioval:template.network-reaches",
+        "name": {
+          "default": "network-reaches-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near heater"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far heater"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far tap"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "network-reaches-2",
+        "definitionId": "axioval:template.network-reaches",
+        "name": {
+          "default": "network-reaches-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near heater"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far heater"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "near tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "far tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "crooked tap"
+                  }
+                }
+              ]
+            }
+          },
+          "forbidden": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* valve"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "network-served-sum-1",
+        "definitionId": "axioval:template.network-served-sum",
+        "name": {
+          "default": "network-served-sum-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near heater"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far heater"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "terminals": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "near tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "far tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "crooked tap"
+                  }
+                }
+              ]
+            }
+          },
+          "load": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.load"
+          },
+          "limit": {
+            "type": "quantity",
+            "value": 5,
+            "unit": "1"
+          }
+        }
+      },
+      {
+        "id": "opening-allowance-1",
+        "definitionId": "axioval:template.opening-allowance",
+        "name": {
+          "default": "opening-allowance-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "pipe in a *"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "pipe without an opening"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "openings": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "opening for *"
+              }
+            }
+          },
+          "hosts": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "wall passed by *"
+              }
+            }
+          },
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "allowance": {
+            "type": "quantity",
+            "value": 0.03,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "size-by-served-load-1",
+        "definitionId": "axioval:template.size-by-served-load",
+        "name": {
+          "default": "size-by-served-load-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near pipe 1"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far pipe 1"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "terminals": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "near tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "far tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "crooked tap"
+                  }
+                }
+              ]
+            }
+          },
+          "load": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.load"
+          },
+          "sizes": {
+            "type": "table",
+            "value": [
+              {
+                "load": {
+                  "type": "number",
+                  "value": 5.0
+                },
+                "size": {
+                  "type": "quantity",
+                  "value": 0.04,
+                  "unit": "m"
+                }
+              },
+              {
+                "size": {
+                  "type": "quantity",
+                  "value": 0.08,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "network-order-1",
+        "definitionId": "axioval:template.network-order",
+        "name": {
+          "default": "network-order-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far valve"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "crooked valve"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "later": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* elbow"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "network-order-2",
+        "definitionId": "axioval:template.network-order",
+        "name": {
+          "default": "network-order-2"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far valve"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "crooked valve"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "earlier": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* elbow"
+              }
+            }
+          },
+          "later": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "near tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "far tap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "crooked tap"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "network-size-monotone-1",
+        "definitionId": "axioval:template.network-size-monotone",
+        "name": {
+          "default": "network-size-monotone-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "near pipe 1"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "crooked pipe 1"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "parts": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "* pipe *"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "like",
+                  "value": {
+                    "type": "string",
+                    "value": "* elbow"
+                  }
+                }
+              ]
+            }
+          },
+          "shrinks": {
+            "type": "boolean",
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "network-straight-before-device-1",
+        "definitionId": "axioval:template.network-straight-before-device",
+        "name": {
+          "default": "network-straight-before-device-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "far valve"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "crooked valve"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "bends": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* elbow"
+              }
+            }
+          },
+          "pipes": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "* pipe *"
+              }
+            }
+          },
+          "length_of": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.long"
+          },
+          "before": {
+            "type": "quantity",
+            "value": 10,
+            "unit": "m"
+          },
+          "after": {
+            "type": "quantity",
+            "value": 5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "order-of-parallel-runs-1",
+        "definitionId": "axioval:template.order-of-parallel-runs",
+        "name": {
+          "default": "order-of-parallel-runs-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "water above"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "water below"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "others": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "other beside *"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 1,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "separation-of-runs-1",
+        "definitionId": "axioval:template.separation-of-runs",
+        "name": {
+          "default": "separation-of-runs-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "data *"
+          }
+        },
+        "parameters": {
+          "others": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "other beside *"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 1,
+            "unit": "m"
+          },
+          "distances": {
+            "type": "table",
+            "value": [
+              {
+                "length": {
+                  "type": "quantity",
+                  "value": 5,
+                  "unit": "m"
+                },
+                "distance": {
+                  "type": "quantity",
+                  "value": 0.05,
+                  "unit": "m"
+                }
+              },
+              {
+                "distance": {
+                  "type": "quantity",
+                  "value": 0.2,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "service-in-wrong-place-1",
+        "definitionId": "axioval:template.service-in-wrong-place",
+        "name": {
+          "default": "service-in-wrong-place-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "pipe in the *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.contained-in-space"
+            ]
+          },
+          "rooms": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "server room"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "trench-width-1",
+        "definitionId": "axioval:template.trench-width",
+        "name": {
+          "default": "trench-width-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "wide trench"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "narrow trench"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "pipes": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "pipe in * trench"
+              }
+            }
+          },
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:test.set",
+            "property": "axioval:test.size"
+          },
+          "widths": {
+            "type": "table",
+            "value": [
+              {
+                "size": {
+                  "type": "quantity",
+                  "value": 0.25,
+                  "unit": "m"
+                },
+                "width": {
+                  "type": "quantity",
+                  "value": 0.4,
+                  "unit": "m"
+                }
+              },
+              {
+                "depth": {
+                  "type": "quantity",
+                  "value": 1.75,
+                  "unit": "m"
+                },
+                "width": {
+                  "type": "quantity",
+                  "value": 0.5,
+                  "unit": "m"
+                }
+              },
+              {
+                "width": {
+                  "type": "quantity",
+                  "value": 0.7,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "structure",
+  "name": {
+    "default": "Composites for structure"
+  },
+  "models": [
+    {
+      "path": "models/structure.ifc"
+    }
+  ],
+  "expect": {
+    "spacing-along-line-1": {
+      "failed": [
+        "1WNG98WATdJtOkJgsU2XJW"
+      ]
+    },
+    "grid-and-module-1": {
+      "failed": [
+        "05_U1BgvYZpV388U6SY608",
+        "1iBAwL5D4PiHBRMJ8PrCx_",
+        "3OBjlDs_Mvu7jeZHq7P65L"
+      ]
+    },
+    "share-of-host-size-1": {
+      "failed": [
+        "17YKZXsOWS5MrufU_LjoGK"
+      ]
+    },
+    "slope-by-class-1": {
+      "failed": [
+        "049Ow6Xw81ZfqV0T0J5NyE"
+      ]
+    },
+    "built-tolerance-1": {
+      "failed": [
+        "1LCt0LthbzJGEqm_xNg4EC"
+      ]
+    },
+    "slenderness-limit-1": {
+      "failed": [
+        "23GA2bzrrjMcTydRELBAUN"
+      ]
+    },
+    "slenderness-limit-2": {
+      "failed": [
+        "1uaT_djcUVIuAdiTRkxJ4n",
+        "23GA2bzrrjMcTydRELBAUN"
+      ]
+    },
+    "bearing-length-1": {
+      "failed": [
+        "2LprJfno1LoHnvePRhXVN2"
+      ]
+    },
+    "foundation-depth-offset-1": {
+      "failed": [
+        "1ABx8CB0C6NJ8z_BgHhqIE"
+      ]
+    },
+    "lap-offset-1": {
+      "failed": [
+        "0s7RBMc1seKv_4T8xK9jjp"
+      ]
+    },
+    "lap-offset-2": {
+      "failed": [
+        "31mz30gXcU19hfa$8ICOhl"
+      ]
+    },
+    "plan-eccentricity-1": {
+      "failed": [
+        "3JSGLyB1$iUlrqH6EU9jOf"
+      ]
+    },
+    "plan-regularity-1": {
+      "failed": [
+        "0Mn9zk9D2OtEF3Nmbo$SsN",
+        "2BjFaoLsipsbV0NrFEPGBf"
+      ]
+    },
+    "size-and-mass-limit-1": {
+      "failed": [
+        "3kfkdRlv0$oVJx8WGpEek_"
+      ]
+    }
+  },
+  "pointClouds": [
+    {
+      "path": "models/structure.las",
+      "accuracyMetres": 0.001
+    }
+  ]
+}

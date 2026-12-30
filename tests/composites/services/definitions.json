@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.services.definitions",
+    "name": {
+      "default": "Test of the composites for services"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "properties": {
+    "axioval:test.name": {
+      "id": "axioval:test.name",
+      "name": {
+        "default": "Name"
+      },
+      "valueKind": "string",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "Name"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "Name"
+        }
+      ]
+    },
+    "axioval:test.long": {
+      "id": "axioval:test.long",
+      "name": {
+        "default": "long"
+      },
+      "valueKind": "quantity",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "long"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "long"
+        }
+      ],
+      "unitDimension": "length"
+    },
+    "axioval:test.size": {
+      "id": "axioval:test.size",
+      "name": {
+        "default": "size"
+      },
+      "valueKind": "quantity",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "size"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "size"
+        }
+      ],
+      "unitDimension": "length"
+    },
+    "axioval:test.load": {
+      "id": "axioval:test.load",
+      "name": {
+        "default": "load"
+      },
+      "valueKind": "number",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "load"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "load"
+        }
+      ]
+    },
+    "axioval:test.section": {
+      "id": "axioval:test.section",
+      "name": {
+        "default": "section"
+      },
+      "valueKind": "quantity",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "section"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "section"
+        }
+      ],
+      "unitDimension": "area"
+    },
+    "axioval:test.flow": {
+      "id": "axioval:test.flow",
+      "name": {
+        "default": "flow"
+      },
+      "valueKind": "quantity",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "flow"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "flow"
+        }
+      ],
+      "unitDimension": "volumetric_flow_rate"
+    },
+    "axioval:test.filling": {
+      "id": "axioval:test.filling",
+      "name": {
+        "default": "filling"
+      },
+      "valueKind": "quantity",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "filling"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "filling"
+        }
+      ],
+      "unitDimension": "area"
+    }
+  },
+  "propertySets": {
+    "axioval:test.set": {
+      "id": "axioval:test.set",
+      "name": {
+        "default": "Example"
+      },
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "Example"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "Example"
+        }
+      ]
+    }
+  }
+}

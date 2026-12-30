@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "data",
+  "name": {
+    "default": "Composites for data"
+  },
+  "models": [
+    {
+      "path": "models/data.ifc"
+    }
+  ],
+  "expect": {
+    "file-facts-1": {},
+    "file-facts-2": {
+      "failed": [
+        "3FUkbDegFsvm3w5b7yV6Fv"
+      ]
+    },
+    "file-facts-3": {
+      "failed": [
+        "3FUkbDegFsvm3w5b7yV6Fv"
+      ]
+    },
+    "date-interval-1": {
+      "failed": [
+        "3u1akOs03VnEdLhYRy$_B6"
+      ]
+    },
+    "date-interval-2": {
+      "failed": [
+        "3vsoRXw92HxM5P4OHlxlkW"
+      ]
+    },
+    "documents-and-approvals-1": {
+      "failed": [
+        "0S6xeZe257DPIRTA_Aibwh",
+        "2p9257oiKvq1LTKSAEXio_"
+      ]
+    },
+    "documents-and-approvals-2": {
+      "failed": [
+        "0S6xeZe257DPIRTA_Aibwh",
+        "2p9257oiKvq1LTKSAEXio_"
+      ]
+    },
+    "code-in-catalogue-1": {
+      "failed": [
+        "13gvOXyyK$R64nrWMA8i05"
+      ]
+    },
+    "element-in-storey-1": {
+      "failed": [
+        "0vldJ_Kj5jkY08FdSIr2MD",
+        "3CVRDZx1_CdIh0kuf5O7ww"
+      ]
+    },
+    "sound-bodies-1": {
+      "failed": [
+        "0NsmL3mkvGMG3W5nvPvwLi",
+        "27OpTmR63iuTeMk5Cz5OA6"
+      ]
+    },
+    "text-pattern-from-properties-1": {
+      "failed": [
+        "3ILRlkv7AP2AGJ56PUi58N"
+      ]
+    },
+    "text-pattern-from-properties-2": {
+      "failed": [
+        "2gnsRNc3PlNKiaAk1xAMs_",
+        "3ILRlkv7AP2AGJ56PUi58N"
+      ]
+    },
+    "property-by-size-1": {
+      "failed": [
+        "3C9M$PWyyrTaByGkAraxP$"
+      ]
+    },
+    "stated-against-measured-1": {
+      "failed": [
+        "3Qcd_2rDwYwG5kq4GqoGzH"
+      ]
+    }
+  }
+}
