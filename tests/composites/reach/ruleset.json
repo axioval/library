@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.reach",
+    "name": {
+      "default": "Test of the composites for reach"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "definitionPackages": [
+    "axioval:library.templates",
+    "axioval:test.reach.definitions"
+  ],
+  "root": {
+    "id": "reach",
+    "name": {
+      "default": "reach"
+    },
+    "rules": [
+      {
+        "id": "mounting-height-1",
+        "definitionId": "axioval:template.mounting-height",
+        "name": {
+          "default": "mounting-height-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "switch *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.contained-in-space;horizontal=0.3"
+            ]
+          },
+          "least": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          },
+          "most": {
+            "type": "quantity",
+            "value": 1.05,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "placement-in-host-1",
+        "definitionId": "axioval:template.placement-in-host",
+        "name": {
+          "default": "placement-in-host-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "opening inside"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "opening at the end"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelVoidsElement:backward"
+            ]
+          },
+          "ends": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          },
+          "edges": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          },
+          "along": {
+            "type": "string",
+            "value": "profile-x"
+          },
+          "up": {
+            "type": "string",
+            "value": "extrusion"
+          }
+        }
+      },
+      {
+        "id": "device-if-size-1",
+        "definitionId": "axioval:template.device-if-size",
+        "name": {
+          "default": "device-if-size-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "ramp *"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "gentle ramp"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "slope"
+          },
+          "above": {
+            "type": "quantity",
+            "value": 3,
+            "unit": "deg"
+          },
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "rail *"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 0.1,
+            "unit": "m"
+          },
+          "number": {
+            "type": "integer",
+            "value": 1
+          }
+        }
+      },
+      {
+        "id": "sector-coverage-1",
+        "definitionId": "axioval:template.sector-coverage",
+        "name": {
+          "default": "sector-coverage-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "hall *"
+          }
+        },
+        "parameters": {
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "detector *"
+              }
+            }
+          },
+          "range": {
+            "type": "quantity",
+            "value": 3.8,
+            "unit": "m"
+          },
+          "share": {
+            "type": "number",
+            "value": 0.99
+          }
+        }
+      },
+      {
+        "id": "sector-coverage-2",
+        "definitionId": "axioval:template.sector-coverage",
+        "name": {
+          "default": "sector-coverage-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "hall covered"
+          }
+        },
+        "parameters": {
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "detector *"
+              }
+            }
+          },
+          "range": {
+            "type": "quantity",
+            "value": 3.8,
+            "unit": "m"
+          },
+          "field": {
+            "type": "quantity",
+            "value": 180,
+            "unit": "deg"
+          },
+          "axis": {
+            "type": "string",
+            "value": "own_x"
+          },
+          "share": {
+            "type": "number",
+            "value": 0.9
+          }
+        }
+      },
+      {
+        "id": "seat-to-target-view-1",
+        "definitionId": "axioval:template.seat-to-target-view",
+        "name": {
+          "default": "seat-to-target-view-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "seat *"
+          }
+        },
+        "parameters": {
+          "targets": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "screen"
+              }
+            }
+          },
+          "axis": {
+            "type": "string",
+            "value": "own_y"
+          },
+          "distance": {
+            "type": "quantity",
+            "value": 12,
+            "unit": "m"
+          },
+          "angle": {
+            "type": "quantity",
+            "value": 45,
+            "unit": "deg"
+          }
+        }
+      },
+      {
+        "id": "view-and-sky-1",
+        "definitionId": "axioval:template.view-and-sky",
+        "name": {
+          "default": "view-and-sky-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "room with a view"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "room before a wall"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "windows": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "window *"
+              }
+            }
+          },
+          "obstacles": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "wall before *"
+              }
+            }
+          },
+          "distance": {
+            "type": "quantity",
+            "value": 20,
+            "unit": "m"
+          },
+          "sky": {
+            "type": "number",
+            "value": 0.5
+          }
+        }
+      },
+      {
+        "id": "depth-below-ceiling-1",
+        "definitionId": "axioval:template.depth-below-ceiling",
+        "name": {
+          "default": "depth-below-ceiling-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "smoke detector *"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.contained-in-space;horizontal=0.3"
+            ]
+          },
+          "ceilings": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "ceiling over *"
+              }
+            }
+          },
+          "depths": {
+            "type": "table",
+            "value": [
+              {
+                "height": {
+                  "type": "quantity",
+                  "value": 6,
+                  "unit": "m"
+                },
+                "least": {
+                  "type": "quantity",
+                  "value": 0.03,
+                  "unit": "m"
+                },
+                "most": {
+                  "type": "quantity",
+                  "value": 0.2,
+                  "unit": "m"
+                }
+              },
+              {
+                "least": {
+                  "type": "quantity",
+                  "value": 0.25,
+                  "unit": "m"
+                },
+                "most": {
+                  "type": "quantity",
+                  "value": 0.6,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "luminance-contrast-1",
+        "definitionId": "axioval:template.luminance-contrast",
+        "name": {
+          "default": "luminance-contrast-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "dark door"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "pale door"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelConnectsElements"
+            ]
+          },
+          "surroundings": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "white wall"
+              }
+            }
+          },
+          "contrast": {
+            "type": "number",
+            "value": 0.4
+          }
+        }
+      },
+      {
+        "id": "orientation-to-window-1",
+        "definitionId": "axioval:template.orientation-to-window",
+        "name": {
+          "default": "orientation-to-window-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "desk across"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "desk along"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "axis": {
+            "type": "string",
+            "value": "own_x"
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.contained-in-space",
+              "IfcRelSpaceBoundary"
+            ]
+          },
+          "windows": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "office window"
+              }
+            }
+          },
+          "least": {
+            "type": "quantity",
+            "value": 60,
+            "unit": "deg"
+          },
+          "most": {
+            "type": "quantity",
+            "value": 91,
+            "unit": "deg"
+          }
+        }
+      },
+      {
+        "id": "sightline-over-rows-1",
+        "definitionId": "axioval:template.sightline-over-rows",
+        "name": {
+          "default": "sightline-over-rows-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "pitch of steep"
+          }
+        },
+        "parameters": {
+          "seats": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "steep seat *"
+              }
+            }
+          },
+          "eye": {
+            "type": "quantity",
+            "value": 1.2,
+            "unit": "m"
+          },
+          "clearance": {
+            "type": "quantity",
+            "value": 0.06,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "sightline-over-rows-2",
+        "definitionId": "axioval:template.sightline-over-rows",
+        "name": {
+          "default": "sightline-over-rows-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "pitch of flat"
+          }
+        },
+        "parameters": {
+          "seats": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "flat seat *"
+              }
+            }
+          },
+          "eye": {
+            "type": "quantity",
+            "value": 1.2,
+            "unit": "m"
+          },
+          "clearance": {
+            "type": "quantity",
+            "value": 0.06,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "clearance-by-distance-table-1",
+        "definitionId": "axioval:template.clearance-by-distance-table",
+        "name": {
+          "default": "clearance-by-distance-table-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "sprinkler *"
+          }
+        },
+        "parameters": {
+          "obstacles": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "beam by *"
+              }
+            }
+          },
+          "size": {
+            "type": "propertyReference",
+            "propertySet": "axioval:measured",
+            "property": "extent_z"
+          },
+          "within": {
+            "type": "quantity",
+            "value": 2,
+            "unit": "m"
+          },
+          "sizes": {
+            "type": "table",
+            "value": [
+              {
+                "distance": {
+                  "type": "quantity",
+                  "value": 0.2,
+                  "unit": "m"
+                },
+                "size": {
+                  "type": "quantity",
+                  "value": 0,
+                  "unit": "m"
+                }
+              },
+              {
+                "distance": {
+                  "type": "quantity",
+                  "value": 1.0,
+                  "unit": "m"
+                },
+                "size": {
+                  "type": "quantity",
+                  "value": 0.5,
+                  "unit": "m"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "device-near-each-1",
+        "definitionId": "axioval:template.device-near-each",
+        "name": {
+          "default": "device-near-each-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "desk with socket"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "desk without socket"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "socket"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 1,
+            "unit": "m"
+          },
+          "number": {
+            "type": "integer",
+            "value": 1
+          }
+        }
+      },
+      {
+        "id": "device-per-bay-1",
+        "definitionId": "axioval:template.device-per-bay",
+        "name": {
+          "default": "device-per-bay-1"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "like",
+          "value": {
+            "type": "string",
+            "value": "ceiling with *"
+          }
+        },
+        "parameters": {
+          "joists": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "joist *"
+              }
+            }
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "IfcRelAggregates"
+            ]
+          },
+          "depth": {
+            "type": "quantity",
+            "value": 0.3,
+            "unit": "m"
+          },
+          "spacing": {
+            "type": "quantity",
+            "value": 4,
+            "unit": "m"
+          },
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "bay detector *"
+              }
+            }
+          },
+          "reach": {
+            "type": "quantity",
+            "value": 0.5,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "sill-and-head-height-1",
+        "definitionId": "axioval:template.sill-and-head-height",
+        "name": {
+          "default": "sill-and-head-height-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "office window"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "window of room with a view"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.adjacent-space"
+            ]
+          },
+          "least_sill": {
+            "type": "quantity",
+            "value": 0.8,
+            "unit": "m"
+          },
+          "least_head": {
+            "type": "quantity",
+            "value": 2.41,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "sill-and-head-height-2",
+        "definitionId": "axioval:template.sill-and-head-height",
+        "name": {
+          "default": "sill-and-head-height-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "office window"
+          }
+        },
+        "parameters": {
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.adjacent-space"
+            ]
+          },
+          "most_sill": {
+            "type": "quantity",
+            "value": 0.9,
+            "unit": "m"
+          },
+          "least_head": {
+            "type": "quantity",
+            "value": 2.2,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "spacing-to-height-1",
+        "definitionId": "axioval:template.spacing-to-height",
+        "name": {
+          "default": "spacing-to-height-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "lit hall"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "patchy hall"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "devices": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "lamp *"
+              }
+            }
+          },
+          "way": {
+            "type": "stringList",
+            "value": [
+              "axioval:derived.contained-in-space;horizontal=0.3:backward"
+            ]
+          },
+          "along": {
+            "type": "string",
+            "value": "long"
+          },
+          "plane": {
+            "type": "quantity",
+            "value": 0.8,
+            "unit": "m"
+          },
+          "factor": {
+            "type": "number",
+            "value": 1.6
+          }
+        }
+      }
+    ]
+  }
+}

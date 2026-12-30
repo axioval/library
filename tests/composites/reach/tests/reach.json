@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "reach",
+  "name": {
+    "default": "Composites for reach"
+  },
+  "models": [
+    {
+      "path": "models/reach.ifc"
+    }
+  ],
+  "expect": {
+    "mounting-height-1": {
+      "failed": [
+        "2nKpA6T4yKh9CUH0aNtFmV",
+        "3TIYZdkboYBoGbxrlUAoGs"
+      ]
+    },
+    "placement-in-host-1": {
+      "failed": [
+        "2h4Y1yOUHCjW3Oxmstzr0j"
+      ]
+    },
+    "device-if-size-1": {
+      "failed": [
+        "2tk8QiOgRrqHTnoWJP6eS1"
+      ]
+    },
+    "sector-coverage-1": {
+      "failed": [
+        "0XC4QrXG_FzrR$pjY9_NUS"
+      ]
+    },
+    "sector-coverage-2": {
+      "failed": [
+        "1o9wjg1bmLxrKHW3T9qhNw"
+      ]
+    },
+    "seat-to-target-view-1": {
+      "failed": [
+        "3$XKThZA7agYtMuw_K4fFI",
+        "32FBsxHGTGOalpiYANVYED"
+      ]
+    },
+    "view-and-sky-1": {
+      "failed": [
+        "1UqJnbqDCvTHYWv3LJFvEa"
+      ]
+    },
+    "depth-below-ceiling-1": {
+      "failed": [
+        "0bxSzfYLXwnceuqnvHygeV"
+      ]
+    },
+    "luminance-contrast-1": {
+      "failed": [
+        "099kOFKtK5y8CRGLrrcf69"
+      ]
+    },
+    "orientation-to-window-1": {
+      "failed": [
+        "1z90aNUx1eU78zlaB5tLLG"
+      ]
+    },
+    "sightline-over-rows-1": {},
+    "sightline-over-rows-2": {
+      "failed": [
+        "38BoxY7EQnqKvN8aTxKlWs"
+      ]
+    },
+    "clearance-by-distance-table-1": {
+      "failed": [
+        "2a$HTBtdBIFQjqYF$ZKUwa"
+      ]
+    },
+    "device-near-each-1": {
+      "failed": [
+        "31sHziNAGz6DpKujP$JjB3"
+      ]
+    },
+    "device-per-bay-1": {
+      "failed": [
+        "2cwgcfOnpWsC39li6oJEDt"
+      ]
+    },
+    "sill-and-head-height-1": {
+      "failed": [
+        "0Y7w2kyIy3Z11TETFojvxY",
+        "2TQ3_DdyDMvvxzDI1ORuhx"
+      ]
+    },
+    "sill-and-head-height-2": {},
+    "spacing-to-height-1": {
+      "failed": [
+        "0QWHUnBMljb$$hBWIEjqAP"
+      ]
+    }
+  }
+}

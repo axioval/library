@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "stairs",
+  "name": {
+    "default": "Composites for stairs"
+  },
+  "models": [
+    {
+      "path": "models/stairs.ifc"
+    }
+  ],
+  "expect": {
+    "barrier-opening-limit-1": {
+      "failed": [
+        "0RLKNIDKn9TYHqBiI0$XyX"
+      ]
+    },
+    "guard-by-fall-height-1": {
+      "failed": [
+        "0PRyQCS4UcC9pMmXQQWtW4",
+        "16sr7R_WbeBAQhtZTAgq4B"
+      ]
+    },
+    "handrail-height-and-count-1": {
+      "failed": [
+        "1D70PwViUPWc71RIWdIxlQ",
+        "2F6otWgDS8y50it6TEcJyk"
+      ]
+    },
+    "handrail-height-and-count-2": {},
+    "handrail-height-and-count-3": {
+      "failed": [
+        "12orqMa0iTAOMj$306ZFI2"
+      ]
+    },
+    "ladder-geometry-1": {
+      "failed": [
+        "29eCUJmzLsiCIHE23SNBtf",
+        "2f5ZxkkIXuetUdl9wg9pkN",
+        "3pTQ2NLH01ZxPazEfQR7Uo"
+      ]
+    },
+    "property-by-height-1": {
+      "failed": [
+        "2NvFz2CfZH1bASs5KS0bB_"
+      ]
+    },
+    "even-change-along-steps-1": {
+      "failed": [
+        "0huzhZWK1U9Fu3FCM4jl13",
+        "3tiVwIrhWG1NhGxwJ8Zz1i"
+      ]
+    },
+    "stair-dimension-by-table-1": {
+      "failed": [
+        "3qOO8OuEvR7$3Ihsa2lSVn"
+      ]
+    },
+    "stair-dimension-by-table-2": {
+      "failed": [
+        "0mK_YlyINtyA4JzS7lIi0l"
+      ]
+    },
+    "barrier-foothold-1": {
+      "failed": [
+        "0_JLV1nM7kmqc2ngK4Y$Xs"
+      ]
+    },
+    "clearance-by-height-1": {
+      "failed": [
+        "0jrEj7WNFD4IRqwBzPOFZw"
+      ]
+    },
+    "profile-size-1": {},
+    "profile-size-2": {
+      "failed": [
+        "2YWq6XzQ8NIiHvFjOhRVMs"
+      ]
+    },
+    "support-under-area-1": {
+      "failed": [
+        "0jrEj7WNFD4IRqwBzPOFZw"
+      ]
+    }
+  }
+}

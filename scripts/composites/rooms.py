@@ -17,6 +17,7 @@ from kit import (
     length,
     lookup,
     m,
+    member,
     names,
     objects,
     over,
@@ -42,10 +43,6 @@ KIND = prop("Class", "Klasse", "The class or use the object states, as the table
 
 def way(en: str, de: str, optional: bool = False):
     return steps(f"Path to the {en}", f"Weg zu {de}", "The relationship steps from the checked object to them.", "Die Beziehungsschritte vom geprüften Objekt dorthin.", optional=optional)
-
-
-def member(field: str):
-    return {"kind": "member", "field": field}
 
 
 ABSORBING = over("sum", along("@way"), stated("area") * coalesce(stated("coefficient"), 0.0), where=chosen("surfaces"))

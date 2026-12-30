@@ -116,6 +116,12 @@ def f(name: str) -> E:
     return E({"kind": "property", "propertySet": MEMBER, "property": name})
 
 
+def read(set_: str, name: str, *, of_subject: bool = False) -> E:
+    """A property of a reserved set, such as a colour of `axioval:presentation`."""
+    node = {"kind": "property", "propertySet": set_, "property": name}
+    return E(node | ({"of": "subject"} if of_subject else {}))
+
+
 def all_of(*parts: Any) -> E:
     return E({"kind": "and", "operands": [value(part).node for part in parts]})
 
@@ -176,6 +182,16 @@ def extract(operand: E, pattern: str) -> E:
 
 def number(operand: E) -> E:
     return E({"kind": "toNumber", "operand": operand.node})
+
+
+def minutes(text_: E) -> E:
+    """The minutes of a rating written as text: the first number of two or three digits, 90 of `REI 90-M`, 30 of `EI2 30-C5`."""
+    return number(extract(text_, "(?:.*?[^0-9])?([0-9]{2,3})(?:[^0-9].*)?"))
+
+
+def member(name: str) -> dict[str, Any]:
+    """The objects a field of the measured member in scope names."""
+    return {"kind": "member", "field": name}
 
 
 # What an aggregate ranges over.
@@ -256,6 +272,29 @@ def lookup(table: str, column: str, steps: dict[str, str] | None = None, **keys:
     return E(node | ({"steps": steps} if steps else {}))
 
 
+def interpolate(table_: str, column: str, key_column: str, key: E, *, clamp: bool = False) -> E:
+    """A cell between a table's rows, linearly along a numeric key."""
+    node = {"kind": "interpolate", "table": table_, "keyColumn": key_column, "key": key.node, "column": column}
+    return E(node | ({"clamp": True} if clamp else {}))
+
+
+def between_ways(one: E, other: E) -> E:
+    """The angle between two plan directions, however many turns apart."""
+    apart = call("abs", one - other)
+    return when(apart > unit(180, "deg"), unit(360, "deg") - apart, apart)
+
+
+def between_axes(one: E, other: E) -> E:
+    """The acute angle between two axes, which have no direction."""
+    apart = between_ways(one, other)
+    return when(apart > unit(90, "deg"), unit(180, "deg") - apart, apart)
+
+
+def heading(dx: E, dy: E) -> E:
+    """The plan direction of a way, clockwise from plan north, from -180 degrees on."""
+    return E({"kind": "atan2", "y": dx.node, "x": dy.node})
+
+
 # Templates ------------------------------------------------------------------
 
 
@@ -307,6 +346,8 @@ def _of(kind: str, dimension: str | None = None):
 
 
 objects = _of("selector")
+#: What a rule picks that leaves an objects parameter out: nothing.
+NOTHING = {"type": "selector", "value": {"kind": "not", "operand": {"kind": "all"}}}
 length = _of("quantity", "length")
 area = _of("quantity", "area")
 volume = _of("quantity", "volume")
@@ -427,6 +468,19 @@ class Scene:
         origin = self.add(f"IFCCARTESIANPOINT((0.,0.,{float(low)!r}))")
         place = self.add(f"IFCAXIS2PLACEMENT3D(#{origin},$,$)")
         solid = self.add(f"IFCEXTRUDEDAREASOLID(#{profile},#{place},#4,{float(high - low)!r})")
+        return self._shape(solid, "SweptSolid")
+
+    def across(self, outline: list[tuple[float, float]], x: tuple[float, float]) -> int:
+        """A body of one section, drawn in y and z, between two places along x."""
+        points = ",".join(f"({float(y)!r},{float(z)!r})" for y, z in outline)
+        line = self.add(f"IFCCARTESIANPOINTLIST2D(({points}))")
+        order = ",".join(str(index % len(outline) + 1) for index in range(len(outline) + 1))
+        curve = self.add(f"IFCINDEXEDPOLYCURVE(#{line},(IFCLINEINDEX(({order}))),.F.)")
+        profile = self.add(f"IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,$,#{curve})")
+        origin = self.add(f"IFCCARTESIANPOINT(({float(x[0])!r},0.,0.))")
+        axis, ahead = self.add("IFCDIRECTION((1.,0.,0.))"), self.add("IFCDIRECTION((0.,1.,0.))")
+        place = self.add(f"IFCAXIS2PLACEMENT3D(#{origin},#{axis},#{ahead})")
+        solid = self.add(f"IFCEXTRUDEDAREASOLID(#{profile},#{place},#4,{float(x[1] - x[0])!r})")
         return self._shape(solid, "SweptSolid")
 
     def mesh(self, points: list[tuple[float, float, float]], faces: list[tuple[int, ...]]) -> int:

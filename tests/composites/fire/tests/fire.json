@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "fire",
+  "name": {
+    "default": "Composites for fire"
+  },
+  "models": [
+    {
+      "path": "models/fire.ifc"
+    }
+  ],
+  "expect": {
+    "layer-material-rule-1": {
+      "failed": [
+        "0TNUKdVMSTN9c0iXQ3fxOe",
+        "2Y9SmJQQfbtbSWJZxwD4Qs"
+      ]
+    },
+    "run-length-in-and-beside-host-1": {
+      "failed": [
+        "25njXQ_UxaLeUl5rwACz8X"
+      ]
+    },
+    "run-length-in-and-beside-host-2": {
+      "failed": [
+        "1QGU2fPP8ZWYMhaEfxPOY3"
+      ]
+    },
+    "joint-width-1": {
+      "failed": [
+        "1u7Xp5keASJKdZcnUn_VEW"
+      ]
+    },
+    "requirement-by-building-class-1": {
+      "failed": [
+        "3vUMtluDq04Cpa2qZN2VC$"
+      ]
+    },
+    "requirement-by-building-class-2": {
+      "failed": [
+        "3vUMtluDq04Cpa2qZN2VC$"
+      ]
+    },
+    "distance-or-rating-1": {
+      "failed": [
+        "38EDdy2Z6Fm_FzH9kOc8gk"
+      ]
+    },
+    "extent-of-group-1": {
+      "failed": [
+        "1PhkUu06GW3PSNyIxgLXxN"
+      ]
+    },
+    "stacked-separation-1": {
+      "failed": [
+        "0RcVX1v85Op5dzyD79VEO9"
+      ]
+    },
+    "corner-distance-1": {
+      "failed": [
+        "0WotT_x2y00E9AOnWkbX62"
+      ]
+    },
+    "enclosed-by-rated-parts-1": {
+      "failed": [
+        "0HVJXkPNFTPgKYh180ptEl"
+      ]
+    },
+    "facade-fire-barrier-1": {
+      "failed": [
+        "2mZzgOHPrNDiQOL4BA_J_W"
+      ]
+    },
+    "rating-compared-1": {
+      "failed": [
+        "0Hf8TngS9ekFVAcNhsk5ct"
+      ]
+    },
+    "area-and-length-limit-1": {
+      "failed": [
+        "03w_XNzG82LQIpvSM98wiG"
+      ]
+    },
+    "device-at-penetration-1": {
+      "failed": [
+        "25njXQ_UxaLeUl5rwACz8X"
+      ]
+    },
+    "host-thickness-at-penetration-1": {
+      "failed": [
+        "25njXQ_UxaLeUl5rwACz8X"
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "0.3.0",
+  "package": {
+    "id": "axioval:test.reach.definitions",
+    "name": {
+      "default": "Test of the composites for reach"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "properties": {
+    "axioval:test.name": {
+      "id": "axioval:test.name",
+      "name": {
+        "default": "Name"
+      },
+      "valueKind": "string",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "Name"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "Name"
+        }
+      ]
+    },
+    "axioval:test.power": {
+      "id": "axioval:test.power",
+      "name": {
+        "default": "power"
+      },
+      "valueKind": "number",
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "power"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "power"
+        }
+      ]
+    }
+  },
+  "propertySets": {
+    "axioval:test.set": {
+      "id": "axioval:test.set",
+      "name": {
+        "default": "Example"
+      },
+      "externalNames": [
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3",
+          "name": "Example"
+        },
+        {
+          "typeSystem": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4",
+          "name": "Example"
+        }
+      ]
+    }
+  }
+}
