@@ -205,7 +205,7 @@ root {
         "Als Absturz gilt die Höhe des Geschosses über dem Gelände, was auch immer unter dem Fenster liegt."
       )
       parameters {
-        ["storey"] = new Values.StringListValue { value { "IfcRelContainedInSpatialStructure:backward" } }
+        ["storey"] = new Values.StringListValue { value { "axioval:relationship.containment:backward" } }
         ["ground"] = Limits.ground
         ["fall"] = Limits.fall
         ["sill"] = Limits.sill

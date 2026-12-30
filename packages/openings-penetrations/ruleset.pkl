@@ -55,16 +55,6 @@ local function example(section: String): Citations.Citation = Common.cited(
     "Der Wert ist ein bearbeitbares Beispiel dieser Vorgabe."
   )
 )
-local function some(source: Expressions.AggregateSource): Expressions.Expression =
-  new Expressions.CompareExpression {
-    left = new Expressions.AggregateExpression {
-      `function` = "count"
-      over = source
-    }
-    operator = "greaterThanOrEquals"
-    right = new Expressions.LiteralExpression { value = new Values.IntegerValue { value = 1 } }
-  }
-
 root {
   id = "openings-penetrations"
   name = Common.text("Openings and penetrations", "Schlitz- und Durchbruchsplanung")
@@ -124,29 +114,13 @@ root {
     }
     new {
       id = "opening-has-service-or-fill"
-      definitionId = "axioval:template.expression"
+      definitionId = "axioval:template.opening-in-use"
       name = Common.text("An opening is used", "Eine Öffnung wird genutzt")
       description = Common.text(
         "Something fills the opening, such as a door, or a service passes through it.",
         "Etwas füllt die Öffnung, etwa eine Tür, oder ein Haustechnikelement führt hindurch."
       )
-      parameters {
-        ["requirement"] = new Expressions.ExpressionValue {
-          value = new Expressions.OrExpression {
-            operands {
-              some(new Expressions.PathSource { path { "IfcRelFillsElement" } })
-              new Expressions.CompareExpression {
-                left = Common.measured("count_within;to=IfcDistributionElement;radius=0.001")
-                operator = "greaterThanOrEquals"
-                right = new Expressions.LiteralExpression {
-                  value = new Values.IntegerValue { value = 1 }
-                }
-                label = "a service passes through"
-              }
-            }
-          }
-        }
-      }
+      parameters { ["services"] = new SelectorValues.SelectorValue { value = service } }
       applicability = opening
       tags { "coordination"; "geometry" }
     }
@@ -166,7 +140,7 @@ root {
         propertySet = "axioval:openings.quantities"
       }
       local function times(factor: Number): Expressions.Expression = new Expressions.MultiplyExpression {
-        left = Common.measured("opening_section_area;host_path=IfcRelVoidsElement:backward;length_axis=profile-x;height_axis=extrusion")
+        left = Common.measured("opening_section_area;host_path=axioval:relationship.voids:backward;length_axis=profile-x;height_axis=extrusion")
         right = new Expressions.LiteralExpression { value = Common.number(factor) }
       }
       parameters {
@@ -187,7 +161,7 @@ root {
             operator = "exists"
           }
           new Selectors.RelatedSelector {
-            path { "IfcRelVoidsElement:backward" }
+            path { "axioval:relationship.voids:backward" }
             selector = Common.type("axioval:openings.wall")
           }
         }

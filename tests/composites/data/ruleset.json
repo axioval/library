@@ -345,7 +345,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelContainedInSpatialStructure:backward"
+              "axioval:relationship.containment:backward"
             ]
           },
           "low": {
@@ -428,7 +428,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates:backward"
+              "axioval:relationship.aggregation:backward"
             ]
           },
           "part": {
@@ -467,7 +467,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates:backward"
+              "axioval:relationship.aggregation:backward"
             ]
           },
           "part": {

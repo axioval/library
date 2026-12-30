@@ -8,7 +8,7 @@
         "de": "Axioval-Vorlagenbibliothek"
       }
     },
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": {
       "default": "One rule template for every check of the Axioval engine, and composites made of its measurements.",
       "translations": {
@@ -43717,6 +43717,180 @@
                     ]
                   },
                   "label": "each opening large enough"
+                }
+              ]
+            }
+          },
+          "fixed": true
+        },
+        "deviation": {
+          "id": "deviation",
+          "name": {
+            "default": "Deviation",
+            "translations": {
+              "de": "Abweichung"
+            }
+          },
+          "description": {
+            "default": "How far an object misses, for grading its finding by severity.",
+            "translations": {
+              "de": "Wie weit ein Objekt abweicht, um seinen Befund nach Schwere einzustufen."
+            }
+          },
+          "kind": "expression",
+          "required": false
+        },
+        "message": {
+          "id": "message",
+          "name": {
+            "default": "Message",
+            "translations": {
+              "de": "Meldung"
+            }
+          },
+          "description": {
+            "default": "The finding's message; `{label}` in it is the value of the part named so.",
+            "translations": {
+              "de": "Die Meldung des Befunds; `{label}` darin ist der Wert des so benannten Teils."
+            }
+          },
+          "kind": "string",
+          "required": false
+        }
+      }
+    },
+    "axioval:template.opening-in-use": {
+      "id": "axioval:template.opening-in-use",
+      "name": {
+        "default": "Opening in use",
+        "translations": {
+          "de": "Genutzte Öffnung"
+        }
+      },
+      "description": {
+        "default": "Something fills an opening, such as a door, or something of a kind passes through it.",
+        "translations": {
+          "de": "Etwas füllt eine Öffnung, etwa eine Tür, oder etwas einer Art führt hindurch."
+        }
+      },
+      "capability": "axioval:capability.expression",
+      "parameters": {
+        "way": {
+          "id": "way",
+          "name": {
+            "default": "Path to what fills it",
+            "translations": {
+              "de": "Weg zur Füllung"
+            }
+          },
+          "description": {
+            "default": "The relationship steps from the opening to what fills it.",
+            "translations": {
+              "de": "Die Beziehungsschritte von der Öffnung zu dem, was sie füllt."
+            }
+          },
+          "kind": "stringList",
+          "defaultValue": {
+            "type": "stringList",
+            "value": [
+              "axioval:relationship.fills"
+            ]
+          },
+          "required": false
+        },
+        "services": {
+          "id": "services",
+          "name": {
+            "default": "Services",
+            "translations": {
+              "de": "Leitungen"
+            }
+          },
+          "description": {
+            "default": "What may pass through it.",
+            "translations": {
+              "de": "Was hindurchführen kann."
+            }
+          },
+          "kind": "selector"
+        },
+        "reach": {
+          "id": "reach",
+          "name": {
+            "default": "Reach",
+            "translations": {
+              "de": "Reichweite"
+            }
+          },
+          "description": {
+            "default": "How near a service still passes through.",
+            "translations": {
+              "de": "Wie nah eine Leitung noch hindurchführt."
+            }
+          },
+          "kind": "quantity",
+          "defaultValue": {
+            "type": "quantity",
+            "value": 0.001,
+            "unit": "m"
+          },
+          "required": false,
+          "unitDimension": "length"
+        },
+        "requirement": {
+          "id": "requirement",
+          "name": {
+            "default": "Requirement",
+            "translations": {
+              "de": "Anforderung"
+            }
+          },
+          "description": {
+            "default": "What has to hold of each selected object, fixed by this template.",
+            "translations": {
+              "de": "Was für jedes gewählte Objekt gelten muss, von dieser Vorlage festgelegt."
+            }
+          },
+          "kind": "expression",
+          "defaultValue": {
+            "type": "expression",
+            "value": {
+              "kind": "or",
+              "operands": [
+                {
+                  "kind": "aggregate",
+                  "function": "any",
+                  "over": {
+                    "kind": "path",
+                    "path": [
+                      "@way"
+                    ]
+                  },
+                  "value": {
+                    "kind": "literal",
+                    "value": {
+                      "type": "boolean",
+                      "value": true
+                    }
+                  },
+                  "label": "something fills it"
+                },
+                {
+                  "kind": "compare",
+                  "operator": "greaterThanOrEquals",
+                  "left": {
+                    "kind": "property",
+                    "propertySet": "axioval:measured",
+                    "property": "count_within;to=@services;radius=@reach"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": {
+                      "type": "integer",
+                      "value": 1
+                    }
+                  },
+                  "label": "a service passes through"
                 }
               ]
             }

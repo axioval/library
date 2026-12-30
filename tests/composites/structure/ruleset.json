@@ -53,7 +53,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "members": {
@@ -101,7 +101,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "members": {
@@ -380,7 +380,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelConnectsElements"
+              "axioval:relationship.connection"
             ]
           },
           "hosts": {
@@ -1072,7 +1072,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "stiff": {

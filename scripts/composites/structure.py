@@ -428,10 +428,10 @@ for name, x, places in (
         s.put("IfcReinforcingBar", stirrup, s.box((x + place - 0.004, x + place + 0.004), (0.02, 0.22), (3.02, 3.38)))
     s.relate("IfcRelAggregates", name, stirrups)
 
-POSTS = {"way": path("IfcRelAggregates"), "members": names("post *")}
+POSTS = {"way": path("axioval:relationship.aggregation"), "members": names("post *")}
 CASES = [
     Case("spacing-along-line", ["evenly posted rail", "rail with a gap"], POSTS | {"most": q(1.2, "m"), "end": q(0.15, "m")}, fails=["rail with a gap"]),
-    Case("spacing-along-line", ["beam with *"], {"way": path("IfcRelAggregates"), "members": names("stirrup *"), "most": q(0.31, "m"), "zone": q(0.5, "m"), "closer": q(0.11, "m")}, fails=["beam with even stirrups"]),
+    Case("spacing-along-line", ["beam with *"], {"way": path("axioval:relationship.aggregation"), "members": names("stirrup *"), "most": q(0.31, "m"), "zone": q(0.5, "m"), "closer": q(0.11, "m")}, fails=["beam with even stirrups"]),
     Case("grid-and-module", ["wall along the axis", "wall across the axis"], {"tolerance": q(0.01, "m"), "turn": q(1, "deg")}, fails=["wall across the axis"]),
     Case("direction-of-object", ["wall to the north", "wall to the east"], {"direction": q(0, "deg")}, fails=["wall to the east"]),
     Case("direction-of-object", ["wall to the *", "wall slightly turned"], {"least_turn": q(1, "deg")}, fails=["wall slightly turned"]),
@@ -442,7 +442,7 @@ CASES = [
         {"to": T("crossing"), "tolerance": q(0.01, "m"), "size": MEASURED("extent_x"), "module": q(0.1, "m"), "below": names("base of *")},
         fails=["column off the grid", "column of an odd size", "column over nothing"],
     ),
-    Case("share-of-host-size", ["thin pipe", "thick pipe"], {"way": path("IfcRelConnectsElements"), "hosts": names("wall about *"), "size": reads("size"), "host_size": MEASURED("thickness;direction=across"), "share": N(0.25)}, fails=["thick pipe"]),
+    Case("share-of-host-size", ["thin pipe", "thick pipe"], {"way": path("axioval:relationship.connection"), "hosts": names("wall about *"), "size": reads("size"), "host_size": MEASURED("thickness;direction=across"), "share": N(0.25)}, fails=["thick pipe"]),
     Case("slope-by-class", ["gentle slope", "steep slope"], {"class": reads("class"), "slopes": rows({"class": "sand", "height": q(3, "m"), "slope": q(45, "deg")}, {"class": "sand", "slope": q(35, "deg")})}, fails=["steep slope"]),
     Case("built-tolerance", ["wall in place", "wall out of place"], {"direction": T("across"), "spacing": q(0.02, "m"), "off": q(0.025, "m")}, fails=["wall out of place"]),
     Case("slenderness-limit", ["stout wall", "slender wall"], {"size": MEASURED("extent_z"), "thickness": MEASURED("thickness;direction=across"), "class": reads("class"), "limits": rows({"class": "masonry", "limit": 25.0})}, fails=["slender wall"]),
@@ -453,6 +453,6 @@ CASES = [
     Case("lap-offset", ["well lapped bar", "badly lapped bar"], {"bars": names("next to *", "before *"), "reach": q(0.05, "m"), "size": reads("size"), "laps": rows({"size": q(0.012, "m"), "lap": q(0.5, "m")}, {"lap": q(0.7, "m")}), "stagger": q(1, "m")}, fails=["badly lapped bar"]),
     Case("lap-offset", ["well lapped bar"], {"bars": names("next to *", "before *"), "reach": q(0.05, "m"), "size": reads("size"), "laps": rows({"lap": q(0.7, "m")}), "stagger": q(5, "m")}, fails=["well lapped bar"]),
     Case("plan-eccentricity", ["centred column", "eccentric column"], {"supports": names("pad of *"), "share": N(0.1667)}, fails=["eccentric column"]),
-    Case("plan-regularity", ["regular storey", "angled storey", "lopsided storey"], {"share": N(0.85), "way": path("IfcRelAggregates"), "stiff": names("core of *"), "eccentricity": N(0.2)}, fails=["angled storey", "lopsided storey"]),
+    Case("plan-regularity", ["regular storey", "angled storey", "lopsided storey"], {"share": N(0.85), "way": path("axioval:relationship.aggregation"), "stiff": names("core of *"), "eccentricity": N(0.2)}, fails=["angled storey", "lopsided storey"]),
     Case("size-and-mass-limit", ["handy panel", "bulky panel"], {"length": q(9.5, "m"), "height": q(3.2, "m"), "density": q(2400, "kg/m3"), "mass": q(5000, "kg")}, fails=["bulky panel"]),
 ]

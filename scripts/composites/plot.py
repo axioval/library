@@ -522,7 +522,7 @@ for name, x, south in (("room to the south", 0, True), ("room to the north", 20,
         s.put("IfcSlab", f"{level} of {name}", s.box((x, x + 6), (420, 426), (z, z + 0.2)))
     s.bounds(name, f"window of {name}")
 
-STOREY = {"height": reads("floor"), "least": q(1.4, "m"), "way": path("IfcRelAggregates"), "rooms": names("room on *"), "clear": q(2.3, "m"), "share": N(0.66)}
+STOREY = {"height": reads("floor"), "least": q(1.4, "m"), "way": path("axioval:relationship.aggregation"), "rooms": names("room on *"), "clear": q(2.3, "m"), "share": N(0.66)}
 PLOT_B = {"zone": T("plot-b"), "elements": names("storey slab *")}
 CASES = [
     Case("height-to-terrain-at-every-place", ["deep pipe", "shallow pipe"], {"ground": T("finished"), "edge": T("top"), "along": T("footprint"), "most": q(-0.8, "m")}, fails=["shallow pipe"]),
@@ -550,6 +550,6 @@ CASES = [
     Case("distance-to-roof-line", ["vent *"], {"line": T("ridge"), "roofs": names("low gable"), "distance": q(1.5, "m")}, fails=["vent near the ridge"]),
     Case("facade-articulation", ["terrace with a recess", "straight terrace"], {"length": q(40, "m"), "depth": q(2, "m"), "width": q(4, "m")}, fails=["straight terrace"]),
     Case("height-under-sloping-surface", ["low mast", "high mast"], {"origin": names("runway"), "start": q(0, "m"), "slope": N(0.1)}, fails=["high mast"]),
-    Case("orientation-of-openings", ["room to *"], {"way": path("IfcRelSpaceBoundary"), "windows": names("window of *"), "direction": q(180, "deg"), "spread": q(45, "deg"), "least": I(1)}, fails=["room to the north"]),
-    Case("share-of-roof-length", ["low gable", "high gable"], {"way": path("IfcRelAggregates"), "dormers": names("dormer *"), "axis": T("own_x"), "line": T("eaves"), "share": N(0.34)}, fails=["high gable"]),
+    Case("orientation-of-openings", ["room to *"], {"way": path("axioval:relationship.space-boundary"), "windows": names("window of *"), "direction": q(180, "deg"), "spread": q(45, "deg"), "least": I(1)}, fails=["room to the north"]),
+    Case("share-of-roof-length", ["low gable", "high gable"], {"way": path("axioval:relationship.aggregation"), "dormers": names("dormer *"), "axis": T("own_x"), "line": T("eaves"), "share": N(0.34)}, fails=["high gable"]),
 ]

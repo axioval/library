@@ -507,7 +507,7 @@ CASES = [
     Case(
         "window-by-fall-height",
         ["low window*", "high window"],
-        {"storey": path("IfcRelContainedInSpatialStructure:backward"), "ground": q(0, "m"), "fall": q(1, "m"), "sill": q(0.8, "m"), "barriers": names("bar"), "reach": q(0.2, "m")},
+        {"storey": path("axioval:relationship.containment:backward"), "ground": q(0, "m"), "fall": q(1, "m"), "sill": q(0.8, "m"), "barriers": names("bar"), "reach": q(0.2, "m")},
         fails=["low window"],
     ),
     Case("barrier-opening-limit", ["railing with close bars", "railing with wide bars"], {"surfaces": FLOORS, "from": q(0, "m"), "to": q(0.9, "m"), "sphere": q(0.12, "m"), "gap": q(0.12, "m")}, fails=["railing with wide bars"]),

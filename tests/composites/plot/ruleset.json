@@ -827,7 +827,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "rooms": {
@@ -913,7 +913,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "rooms": {
@@ -1330,7 +1330,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelSpaceBoundary"
+              "axioval:relationship.space-boundary"
             ]
           },
           "windows": {
@@ -1397,7 +1397,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "dormers": {

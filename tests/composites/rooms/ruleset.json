@@ -77,7 +77,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAssignsToGroup"
+              "axioval:relationship.group"
             ]
           },
           "parts": {
@@ -185,7 +185,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelSpaceBoundary"
+              "axioval:relationship.space-boundary"
             ]
           },
           "windows": {
@@ -456,7 +456,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelSpaceBoundary"
+              "axioval:relationship.space-boundary"
             ]
           },
           "surfaces": {
@@ -645,7 +645,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelSpaceBoundary:backward"
+              "axioval:relationship.space-boundary:backward"
             ]
           },
           "rooms": {
@@ -1031,7 +1031,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelSpaceBoundary"
+              "axioval:relationship.space-boundary"
             ]
           },
           "openings": {

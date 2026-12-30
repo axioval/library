@@ -449,7 +449,7 @@ CASES = [
     Case(
         "placement-in-host",
         ["opening inside", "opening at the end"],
-        {"way": path("IfcRelVoidsElement:backward"), "ends": q(0.5, "m"), "edges": q(0.5, "m"), "along": T("profile-x"), "up": T("extrusion")},
+        {"way": path("axioval:relationship.voids:backward"), "ends": q(0.5, "m"), "edges": q(0.5, "m"), "along": T("profile-x"), "up": T("extrusion")},
         fails=["opening at the end"],
     ),
     Case(
@@ -468,7 +468,7 @@ CASES = [
         {"way": IN, "ceilings": names("ceiling over *"), "depths": rows({"height": q(6, "m"), "least": q(0.03, "m"), "most": q(0.2, "m")}, {"least": q(0.25, "m"), "most": q(0.6, "m")})},
         fails=["smoke detector high"],
     ),
-    Case("luminance-contrast", ["dark door", "pale door"], {"way": path("IfcRelConnectsElements"), "surroundings": names("white wall"), "contrast": N(0.4)}, fails=["pale door"]),
+    Case("luminance-contrast", ["dark door", "pale door"], {"way": path("axioval:relationship.connection"), "surroundings": names("white wall"), "contrast": N(0.4)}, fails=["pale door"]),
     Case("orientation-to-window", ["desk across", "desk along"], {"axis": T("own_x"), "way": path("axioval:derived.contained-in-space", "IfcRelSpaceBoundary"), "windows": names("office window"), "least": q(60, "deg"), "most": q(91, "deg")}, fails=["desk along"]),
     Case("sightline-over-rows", ["pitch of steep"], {"seats": names("steep seat *"), "eye": q(1.2, "m"), "clearance": q(0.06, "m")}),
     Case("sightline-over-rows", ["pitch of flat"], {"seats": names("flat seat *"), "eye": q(1.2, "m"), "clearance": q(0.06, "m")}, fails=["pitch of flat"]),
@@ -483,7 +483,7 @@ CASES = [
     Case(
         "device-per-bay",
         ["ceiling with *"],
-        {"joists": names("joist *"), "way": path("IfcRelAggregates"), "depth": q(0.3, "m"), "spacing": q(4, "m"), "devices": names("bay detector *"), "reach": q(0.5, "m")},
+        {"joists": names("joist *"), "way": path("axioval:relationship.aggregation"), "depth": q(0.3, "m"), "spacing": q(4, "m"), "devices": names("bay detector *"), "reach": q(0.5, "m")},
         fails=["ceiling with one detector"],
     ),
     Case("sill-and-head-height", ["office window", "window of room with a view"], {"way": path("axioval:derived.adjacent-space"), "least_sill": q(0.8, "m"), "least_head": q(2.41, "m")}, fails=["office window", "window of room with a view"]),

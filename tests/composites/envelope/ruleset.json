@@ -536,7 +536,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "parts": {
@@ -618,7 +618,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "parts": {

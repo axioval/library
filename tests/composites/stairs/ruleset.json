@@ -53,7 +53,7 @@
           "storey": {
             "type": "stringList",
             "value": [
-              "IfcRelContainedInSpatialStructure:backward"
+              "axioval:relationship.containment:backward"
             ]
           },
           "ground": {

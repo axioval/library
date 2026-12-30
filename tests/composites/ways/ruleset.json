@@ -938,7 +938,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelContainedInSpatialStructure"
+              "axioval:relationship.containment"
             ]
           },
           "factor": {

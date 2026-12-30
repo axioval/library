@@ -293,10 +293,10 @@ CASES = [
     Case("documents-and-approvals", ["door with*"], PAPERS | {"on": {"type": "date", "value": "2026-12-30"}}, fails=["door with an expired certificate", "door without papers"]),
     Case("documents-and-approvals", ["door with*"], {"needed": {"type": "boolean", "value": False}, "approval": T("approved")}, fails=["door with an expired certificate", "door without papers"]),
     Case("code-in-catalogue", ["storey *"], {"property": reads("tag"), "codes": rows({"code": "01"}, {"code": "UG*"})}, fails=["storey 02"]),
-    Case("element-in-storey", ["column *"], {"way": path("IfcRelContainedInSpatialStructure:backward"), "low": q(-0.3, "m"), "high": q(0.3, "m")}, fails=["column through two storeys", "column begun too high"]),
+    Case("element-in-storey", ["column *"], {"way": path("axioval:relationship.containment:backward"), "low": q(-0.3, "m"), "high": q(0.3, "m")}, fails=["column through two storeys", "column begun too high"]),
     Case("sound-bodies", ["sound body", "open body", "body in two pieces"], {}, fails=["open body", "body in two pieces"]),
-    Case("text-pattern-from-properties", ["room *"], {"name": reads("number"), "way": path("IfcRelAggregates:backward"), "part": reads("tag"), "separator": T(".")}, fails=["room of another storey"]),
-    Case("text-pattern-from-properties", ["room *"], {"name": reads("number"), "way": path("IfcRelAggregates:backward"), "part": reads("tag"), "separator": T("."), "rest": reads("tag")}, fails=["room of another storey", "room numbered wrong"]),
+    Case("text-pattern-from-properties", ["room *"], {"name": reads("number"), "way": path("axioval:relationship.aggregation:backward"), "part": reads("tag"), "separator": T(".")}, fails=["room of another storey"]),
+    Case("text-pattern-from-properties", ["room *"], {"name": reads("number"), "way": path("axioval:relationship.aggregation:backward"), "part": reads("tag"), "separator": T("."), "rest": reads("tag")}, fails=["room of another storey", "room numbered wrong"]),
     Case("property-by-size", ["small window", "large window *"], {"size": MEASURED("extent_x"), "above": q(2, "m"), "property": reads("seal"), "value": T("safety")}, fails=["large window of unknown glass"]),
     Case("stated-against-measured", ["block stated *"], {"stated": reads("volume"), "measured": MEASURED("volume"), "share": {"type": "number", "value": 0.02}}, fails=["block stated wrong"]),
 ]

@@ -657,6 +657,11 @@ class Scene:
         return self.put(kind, name, self.box((east, east + 0.5), (-500.0, -499.5), (0, 0.5)), tail)
 
     def relate(self, kind: str, whole: str, parts: list[str], *, parts_last: bool = True) -> None:
+        if kind in ("IfcRelVoidsElement", "IfcRelFillsElement"):
+            # These relate one to one.
+            for part in parts:
+                self.add(f"{kind.upper()}('{guid(f'{self.name}/{kind}/{whole}/{part}')}',$,$,$,#{self.ids[whole]},#{self.ids[part]})")
+            return
         listed = "(" + ",".join(f"#{self.ids[part]}" for part in parts) + ")"
         if kind.upper().startswith("IFCRELASSIGNS"):
             listed += ",$"

@@ -479,7 +479,7 @@ CASES = [
     Case("run-length-in-and-beside-host", ["pipe *"], {"hosts": HOSTS, "inside": q(0.2, "m")}, fails=["pipe through a thin wall"]),
     Case("run-length-in-and-beside-host", ["pipe *"], {"hosts": HOSTS, "beside": q(1.0, "m"), "property": reads("lining"), "value": T("wool")}, fails=["pipe ending at the wall"]),
     Case("run-length-in-and-beside-host", ["pipe *"], {"hosts": names("wall of pipe through *"), "needed": {"type": "boolean", "value": True}}, fails=["pipe ending at the wall"]),
-    Case("extent-of-group", ["short row", "long row"], {"of": names("house *"), "way": path("IfcRelAssignsToGroup"), "height": q(6, "m")}, fails=["short row", "long row"]),
+    Case("extent-of-group", ["short row", "long row"], {"of": names("house *"), "way": path("axioval:relationship.group"), "height": q(6, "m")}, fails=["short row", "long row"]),
     Case("joint-width", ["leaf *"], {"others": names("frame *"), "least": q(0.005, "m"), "most": q(0.02, "m"), "reach": q(0.1, "m")}, fails=["leaf with a wide joint"]),
     Case(
         "requirement-by-building-class",
@@ -494,7 +494,7 @@ CASES = [
         fails=["slab high and weak"],
     ),
     Case("distance-or-rating", ["tank *"], TANK, fails=["tank near"]),
-    Case("extent-of-group", ["short row", "long row"], {"of": names("house *"), "way": path("IfcRelAssignsToGroup"), "length": q(50, "m")}, fails=["long row"]),
+    Case("extent-of-group", ["short row", "long row"], {"of": names("house *"), "way": path("axioval:relationship.group"), "length": q(50, "m")}, fails=["long row"]),
     Case(
         "stacked-separation",
         ["wall above a wall", "wall over *"],
@@ -508,8 +508,8 @@ CASES = [
         fails=["window near the corner"],
     ),
     Case("enclosed-by-rated-parts", ["boxed duct", "half-boxed duct"], {"parts": names("board *"), "reach": q(0.05, "m"), "share": N(0.99), "property": reads("rating"), "minutes": N(90.0)}, fails=["half-boxed duct"]),
-    Case("facade-fire-barrier", ["facade with *"], {"barriers": names("barrier *"), "way": path("IfcRelAggregates"), "interval": q(4, "m")}, fails=["facade with one barrier"]),
-    Case("rating-compared", ["door of the rating", "door half as good"], {"property": reads("rating"), "way": path("IfcRelConnectsElements"), "others": names("wall about *"), "share": N(0.5)}, fails=["door half as good"]),
+    Case("facade-fire-barrier", ["facade with *"], {"barriers": names("barrier *"), "way": path("axioval:relationship.aggregation"), "interval": q(4, "m")}, fails=["facade with one barrier"]),
+    Case("rating-compared", ["door of the rating", "door half as good"], {"property": reads("rating"), "way": path("axioval:relationship.connection"), "others": names("wall about *"), "share": N(0.5)}, fails=["door half as good"]),
     Case("area-and-length-limit", ["compact section", "long section"], {"area": q(1600, "m2"), "length": q(60, "m")}, fails=["long section"]),
     Case("device-at-penetration", ["pipe through *"], {"hosts": HOSTS, "devices": names("collar"), "reach": q(0.06, "m")}, fails=["pipe through a thin wall"]),
     Case(

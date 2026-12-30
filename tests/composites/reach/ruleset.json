@@ -88,7 +88,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelVoidsElement:backward"
+              "axioval:relationship.voids:backward"
             ]
           },
           "ends": {
@@ -490,7 +490,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelConnectsElements"
+              "axioval:relationship.connection"
             ]
           },
           "surroundings": {
@@ -824,7 +824,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "depth": {

@@ -302,6 +302,20 @@ COMPOSITES = [
         & over("none", picked("openings"), IN_THE_OPENING & ~sides_at_least(own("size") + P("allowance") * 2.0)).called("each opening large enough"),
     ),
     Composite(
+        "opening-in-use",
+        ("Opening in use", "Genutzte Öffnung"),
+        (
+            "Something fills an opening, such as a door, or something of a kind passes through it.",
+            "Etwas füllt eine Öffnung, etwa eine Tür, oder etwas einer Art führt hindurch.",
+        ),
+        {
+            "way": steps("Path to what fills it", "Weg zur Füllung", "The relationship steps from the opening to what fills it.", "Die Beziehungsschritte von der Öffnung zu dem, was sie füllt.", default={"type": "stringList", "value": ["axioval:relationship.fills"]}),
+            "services": objects("Services", "Leitungen", "What may pass through it.", "Was hindurchführen kann."),
+            "reach": length("Reach", "Reichweite", "How near a service still passes through.", "Wie nah eine Leitung noch hindurchführt.", default=unit(0.001, "m")),
+        },
+        over("any", along("@way"), True).called("something fills it") | (m("count_within;to=@services;radius=@reach") >= 1).called("a service passes through"),
+    ),
+    Composite(
         "size-by-served-load",
         ("Size by the load served", "Größe nach versorgter Last"),
         (
@@ -508,6 +522,14 @@ for name, x, hole in (("pipe in a large opening", 0, 0.2), ("pipe in a tight ope
         s.put("IfcOpeningElement", f"opening for {name}", s.box((x + 1.5 - hole / 2, x + 1.5 + hole / 2), (90, 90.3), (1.5 - hole / 2, 1.5 + hole / 2)), "$,.OPENING.")
         s.relate("IfcRelVoidsElement", f"wall passed by {name}", [f"opening for {name}"])
 
+# A wall with a door in one opening and nothing in the other.
+s.put("IfcWall", "wall with openings", s.box((15, 21), (90, 90.3), (0, 3)))
+for name, x in (("door opening", 16), ("unused opening", 19)):
+    s.put("IfcOpeningElement", name, s.box((x, x + 1), (90, 90.3), (0, 2.1)), "$,.OPENING.")
+s.relate("IfcRelVoidsElement", "wall with openings", ["door opening", "unused opening"])
+s.put("IfcDoor", "door", s.box((16, 17), (90.1, 90.15), (0, 2.1)))
+s.relate("IfcRelFillsElement", "door opening", ["door"])
+
 # Water beside waste: above and below; and power beside data, close and apart.
 for name, y, high, gap in (("water above", 100, 1.5, 0.5), ("water below", 105, 0.5, 0.5), ("data close to power", 110, 1.0, 0.1), ("data apart from power", 115, 1.0, 0.4)):
     s.put("IfcPipeSegment", name, s.swept([(0, y, high), (10, y, high)], 0.02))
@@ -535,7 +557,7 @@ CASES = [
     Case("terminal-above-roof", ["tall flue", "short flue"], {"roofs": names("roof"), "ridge": q(1, "m"), "surface": q(0.5, "m")}, fails=["short flue"]),
     Case("bend-radius", ["gentle bend", "sharp bend"], {"factor": N(3.0)}, fails=["sharp bend"]),
     Case("bend-angle-limit", ["gentle bend", "half bend", "bend near the end"], {"most": q(60, "deg"), "straight": q(0.5, "m")}, fails=["gentle bend", "bend near the end"]),
-    Case("fill-ratio", ["half-full tray", "crammed tray"], {"way": path("IfcRelAggregates"), "members": names("cable *"), "section": reads("filling"), "host": reads("section"), "most": N(0.6)}, fails=["crammed tray"]),
+    Case("fill-ratio", ["half-full tray", "crammed tray"], {"way": path("axioval:relationship.aggregation"), "members": names("cable *"), "section": reads("filling"), "host": reads("section"), "most": N(0.6)}, fails=["crammed tray"]),
     Case("device-at-high-point", ["vented top", "stuck top", "vented pipe 1"], {"devices": names("vent"), "reach": q(0.5, "m")}, fails=["stuck top"]),
     Case("fall-limit", ["near pipe 1", "far pipe 1"], {"size": reads("size"), "falls": rows({"size": q(0.1, "m"), "fall": 0.015}, {"fall": 0.01})}, fails=["far pipe 1"]),
     Case("flow-in-section", ["quiet duct", "loud duct"], {"flow": reads("flow"), "section": reads("section"), "most": q(5, "m/s")}, fails=["loud duct"]),
@@ -546,6 +568,7 @@ CASES = [
     Case("network-reaches", HEATERS, {"targets": TAPS, "forbidden": names("* valve")}, fails=["far heater"]),
     Case("network-served-sum", HEATERS, {"terminals": TAPS, "load": reads("load"), "limit": q(5, "1")}, fails=["far heater"]),
     Case("opening-allowance", ["pipe in a *", "pipe without an opening"], {"openings": names("opening for *"), "hosts": names("wall passed by *"), "size": reads("size"), "allowance": q(0.03, "m")}, fails=["pipe in a tight opening", "pipe without an opening"]),
+    Case("opening-in-use", ["opening for pipe in a tight opening", "door opening", "unused opening"], {"services": names("pipe in a *")}, fails=["unused opening"]),
     Case("size-by-served-load", ["near pipe 1", "far pipe 1"], {"size": reads("size"), "terminals": TAPS, "load": reads("load"), "sizes": rows({"load": 5.0, "size": q(0.04, "m")}, {"size": q(0.08, "m")})}, fails=["far pipe 1"]),
     Case("network-order", ["far valve", "crooked valve"], {"later": ELBOWS}, fails=["crooked valve"]),
     Case("network-order", ["far valve", "crooked valve"], {"earlier": ELBOWS, "later": TAPS}, fails=["far valve"]),

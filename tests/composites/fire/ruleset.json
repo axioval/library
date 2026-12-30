@@ -270,7 +270,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAssignsToGroup"
+              "axioval:relationship.group"
             ]
           },
           "height": {
@@ -579,7 +579,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAssignsToGroup"
+              "axioval:relationship.group"
             ]
           },
           "length": {
@@ -831,7 +831,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "interval": {
@@ -881,7 +881,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelConnectsElements"
+              "axioval:relationship.connection"
             ]
           },
           "others": {

@@ -51,7 +51,7 @@ local door = Common.type("axioval:fire.door")
 local opening = Common.type("axioval:fire.opening")
 
 /// From a door to the opening it fills, and on to the element that has it.
-local doorToHost = new Listing { "IfcRelFillsElement:backward"; "IfcRelVoidsElement:backward" }
+local doorToHost = new Listing { "axioval:relationship.fills:backward"; "axioval:relationship.voids:backward" }
 local function within(path_: Listing<String>): Selectors.RelatedSelector = new {
   path = path_
   selector = boundary
@@ -182,9 +182,9 @@ root {
           )
           parameters = isTrue("axioval:fire.protected-opening")
           applicability = Common.both(
-            Common.both(opening, within(new Listing { "IfcRelVoidsElement:backward" })),
+            Common.both(opening, within(new Listing { "axioval:relationship.voids:backward" })),
             new Selectors.RelatedSelector {
-              path { "IfcRelFillsElement" }
+              path { "axioval:relationship.fills" }
               selector = door
               quantifier = "none"
             }

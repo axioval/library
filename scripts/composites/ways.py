@@ -541,7 +541,7 @@ CASES = [
     Case(
         "sign-size-by-distance",
         ["hall with sign", "hall with small sign"],
-        {"signs": names("sign *"), "way": path("IfcRelContainedInSpatialStructure"), "factor": {"type": "number", "value": 100}},
+        {"signs": names("sign *"), "way": path("axioval:relationship.containment"), "factor": {"type": "number", "value": 100}},
         fails=["hall with small sign"],
     ),
     Case(

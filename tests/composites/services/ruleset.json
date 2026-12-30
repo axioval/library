@@ -518,7 +518,7 @@
           "way": {
             "type": "stringList",
             "value": [
-              "IfcRelAggregates"
+              "axioval:relationship.aggregation"
             ]
           },
           "members": {
@@ -1244,6 +1244,63 @@
             "type": "quantity",
             "value": 0.03,
             "unit": "m"
+          }
+        }
+      },
+      {
+        "id": "opening-in-use-1",
+        "definitionId": "axioval:template.opening-in-use",
+        "name": {
+          "default": "opening-in-use-1"
+        },
+        "applicability": {
+          "kind": "anyOf",
+          "operands": [
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "opening for pipe in a tight opening"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "door opening"
+              }
+            },
+            {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "unused opening"
+              }
+            }
+          ]
+        },
+        "parameters": {
+          "services": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "pipe in a *"
+              }
+            }
           }
         }
       },

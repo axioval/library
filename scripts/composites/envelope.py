@@ -552,7 +552,7 @@ s.put("IfcSpace", "house inside", s.box((0.3, 9.7), (330.3, 337.7), (0, 3)))
 DENSITIES = rows({"material": "Vapour*", "density": q(900, "kg/m3")}, {"material": "Mineral*", "density": q(50, "kg/m3")}, {"material": "Brick", "density": q(1800, "kg/m3")})
 LAMBDAS = rows({"material": "Vapour*", "lambda": q(0.4, "W/(m·K)")}, {"material": "Mineral*", "lambda": q(0.035, "W/(m·K)")}, {"material": "Brick", "lambda": q(0.8, "W/(m·K)")})
 WALLS = ["wall with the barrier *", "thin wall"]
-SOUND = {"way": path("IfcRelAggregates"), "parts": names("wall of *", "window of *"), "level": reads("level"), "area": reads("area")}
+SOUND = {"way": path("axioval:relationship.aggregation"), "parts": names("wall of *", "window of *"), "level": reads("level"), "area": reads("area")}
 CASES = [
     Case("height-above-surface-limit", ["high curb", "low curb"], {"surfaces": names("flat roof"), "edge": T("top"), "least": q(0.15, "m")}, fails=["low curb"]),
     Case("height-above-surface-limit", ["high curb", "low curb"], {"surfaces": names("flat roof"), "edge": T("top"), "by": MEASURED("extent_x"), "heights": rows({"by": q(0.5, "m"), "height": q(0.05, "m")}, {"height": q(0.15, "m")})}, fails=["low curb"]),
