@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "0.4.0",
+  "id": "cityjson",
+  "name": {
+    "default": "Roles in cityjson"
+  },
+  "models": [
+    {
+      "path": "models/cityjson.city.json"
+    }
+  ],
+  "mappings": [
+    "axioval:mapping.city"
+  ],
+  "expect": {
+    "role-accessible-space": {
+      "failed": [
+        "cityjson:cityjson.city.json/2A2d75YHWVIZmYVlgX8P1_"
+      ]
+    },
+    "role-compartment-boundary": {
+      "failed": [
+        "cityjson:cityjson.city.json/0B87BivPhwnpSegj4k$sO9",
+        "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB"
+      ],
+      "notEvaluated": [
+        "cityjson:cityjson.city.json/0TytyZRo3Immj271XBxMM_"
+      ]
+    },
+    "role-railing": {
+      "failed": [
+        "cityjson:cityjson.city.json/33i5cK4aWR0E3rEd0Nvb$p"
+      ]
+    },
+    "role-slab": {
+      "failed": [
+        "cityjson:cityjson.city.json/0B87BivPhwnpSegj4k$sO9",
+        "cityjson:cityjson.city.json/1EY$36cXrYSR4r647xQ9kF"
+      ],
+      "notEvaluated": [
+        "cityjson:cityjson.city.json/0TytyZRo3Immj271XBxMM_"
+      ]
+    },
+    "role-space": {
+      "failed": [
+        "cityjson:cityjson.city.json/2A2d75YHWVIZmYVlgX8P1_",
+        "cityjson:cityjson.city.json/3wU3SXgUe3kxsnEuGoMOD7"
+      ]
+    },
+    "role-wall": {
+      "failed": [
+        "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB",
+        "cityjson:cityjson.city.json/2aQiDalbMxquNbrNcDxR7g",
+        "cityjson:cityjson.city.json/2w7DIW7LZ1k9atWVQOlVCL"
+      ],
+      "notEvaluated": [
+        "cityjson:cityjson.city.json/0TytyZRo3Immj271XBxMM_"
+      ]
+    },
+    "reads-accessible": {
+      "failed": [
+        "cityjson:cityjson.city.json/2A2d75YHWVIZmYVlgX8P1_"
+      ]
+    },
+    "reads-fire-rating": {
+      "failed": [
+        "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB"
+      ]
+    }
+  }
+}

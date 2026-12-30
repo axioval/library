@@ -2,9 +2,12 @@
 /// and as they should not.
 amends "@mcs/Tests.pkl"
 
+schemaVersion = "0.4.0"
+
 id = "compartments"
 name { default = "A compartment wall with doors and penetrations" }
 models { new { path = "models/compartments.ifc" } }
+mappings { "axioval:mapping.ifc" }
 expect {
   ["boundary-has-fire-rating"] {
     failed {

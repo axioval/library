@@ -1,10 +1,7 @@
-/// What the rulebooks share: texts in two languages, names in IFC, and the
-/// pinned template library.
+/// What the packages share: texts in two languages, selectors by role, and the
+/// pinned template library and vocabulary.
 module axioval.library.Common
 
-import "@ifc/versions/Ifc4.pkl" as ifc4
-import "@ifc/versions/Ifc4x3.pkl" as ifc4x3
-import "@mcs/adapters/Ifc.pkl" as ifc
 import "@mcs/Citations.pkl"
 import "@mcs/Definitions.pkl"
 import "@mcs/Expressions.pkl"
@@ -24,24 +21,19 @@ license = "AGPL-3.0-or-later"
 templates = new RuleSets.PinnedDefinitions {
   id = "axioval:library.templates"
   version = module.version
-  digest = "sha256:18107f549f7d9fa888d0e577ee60fafc40a058deb198a01a90a1349b49812963"
+  digest = "sha256:31d0d0eeac5d7ce3615cdafd8e7d0dc17972db3a0921ab7fbd33266b40915db1"
+}
+
+/// The words the rules use, pinned as the template library is.
+vocabulary = new RuleSets.PinnedDefinitions {
+  id = "axioval:vocabulary"
+  version = module.version
+  digest = "sha256:c8ea001b26f919f767668eb4a808e15630096d16134c5746d2f9865eb11261cb"
 }
 
 function text(en: String, de: String): Types.LocalizedText = new {
   default = en
   translations { ["de"] = de }
-}
-
-/// An entity as IFC4 and IFC4.3 name it.
-function entity(name: String): Listing<Definitions.ExternalName> = new {
-  ifc.entityExternalName(ifc4.entity(name))
-  ifc.entityExternalName(ifc4x3.entity(name))
-}
-
-/// A property, property set or attribute as IFC4 and IFC4.3 name it.
-function named(name: String): Listing<Definitions.ExternalName> = new {
-  ifc.name(ifc4.release, name)
-  ifc.name(ifc4x3.release, name)
 }
 
 /// A place in a source, with a note.
@@ -53,6 +45,9 @@ function cited(id_: String, source: String, places: Listing<Citations.Locator>, 
 }
 
 function type(id: String): Selectors.EntityTypeSelector = new { objectType = id }
+
+/// The objects of a role of the vocabulary, such as `wall`.
+function role(id_: String): Selectors.RoleSelector = new { role = "axioval:role.\(id_)" }
 
 function both(first: Selectors.Selector, second: Selectors.Selector): Selectors.AllOfSelector = new {
   operands { first; second }

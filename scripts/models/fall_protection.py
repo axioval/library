@@ -152,9 +152,9 @@ def unreadable() -> Scene:
 
 
 def test(name: str, title: tuple[str, str], scene: Scene, fails: dict[str, list[str]], open_: dict[str, list[str]]) -> str:
-    lines = [f"/// {title[0]}. Written by `scripts/models/fall_protection.py`.", 'amends "@mcs/Tests.pkl"', ""]
+    lines = [f"/// {title[0]}. Written by `scripts/models/fall_protection.py`.", 'amends "@mcs/Tests.pkl"', "", 'schemaVersion = "0.4.0"', ""]
     lines += [f'id = "{name}"', "name {", f'  default = "{title[0]}"', f'  translations {{ ["de"] = "{title[1]}" }}', "}"]
-    lines += [f'models {{ new {{ path = "models/{name}.ifc" }} }}', "expect {"]
+    lines += [f'models {{ new {{ path = "models/{name}.ifc" }} }}', 'mappings { "axioval:mapping.ifc" }', "expect {"]
     for rule in sorted({*fails, *open_}):
         lines.append(f'  ["{rule}"] {{')
         for key, found in (("failed", fails.get(rule, [])), ("notEvaluated", open_.get(rule, []))):

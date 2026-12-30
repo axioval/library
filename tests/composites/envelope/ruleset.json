@@ -1281,6 +1281,19 @@
           }
         },
         "parameters": {
+          "rooms": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "like",
+              "value": {
+                "type": "string",
+                "value": "room behind *"
+              }
+            }
+          },
           "layers": {
             "type": "table",
             "value": [

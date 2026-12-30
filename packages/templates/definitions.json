@@ -21344,7 +21344,7 @@
                       "function": "sum",
                       "over": {
                         "kind": "measured",
-                        "name": "layers;spaces=IfcSpace"
+                        "name": "layers"
                       },
                       "value": {
                         "kind": "multiply",
@@ -21403,7 +21403,7 @@
                       "function": "sum",
                       "over": {
                         "kind": "measured",
-                        "name": "layers;spaces=IfcSpace"
+                        "name": "layers"
                       },
                       "value": {
                         "kind": "multiply",
@@ -21799,7 +21799,7 @@
                     "function": "sum",
                     "over": {
                       "kind": "measured",
-                      "name": "layers;spaces=IfcSpace"
+                      "name": "layers"
                     },
                     "value": {
                       "kind": "divide",
@@ -22527,6 +22527,22 @@
             }
           ]
         },
+        "rooms": {
+          "id": "rooms",
+          "name": {
+            "default": "Rooms",
+            "translations": {
+              "de": "Räume"
+            }
+          },
+          "description": {
+            "default": "The rooms, which tell what is the inside of the element.",
+            "translations": {
+              "de": "Die Räume; sie sagen, wo die Innenseite des Bauteils ist."
+            }
+          },
+          "kind": "selector"
+        },
         "requirement": {
           "id": "requirement",
           "name": {
@@ -22555,7 +22571,7 @@
                       "function": "any",
                       "over": {
                         "kind": "measured",
-                        "name": "layers;spaces=IfcSpace"
+                        "name": "layers;spaces=@rooms"
                       },
                       "value": {
                         "kind": "coalesce",
@@ -22621,7 +22637,7 @@
                       "function": "any",
                       "over": {
                         "kind": "measured",
-                        "name": "layers;spaces=IfcSpace"
+                        "name": "layers;spaces=@rooms"
                       },
                       "value": {
                         "kind": "coalesce",
@@ -22692,7 +22708,7 @@
                     "function": "max",
                     "over": {
                       "kind": "measured",
-                      "name": "layers;spaces=IfcSpace"
+                      "name": "layers;spaces=@rooms"
                     },
                     "value": {
                       "kind": "if",
@@ -22777,7 +22793,7 @@
                     "function": "min",
                     "over": {
                       "kind": "measured",
-                      "name": "layers;spaces=IfcSpace"
+                      "name": "layers;spaces=@rooms"
                     },
                     "value": {
                       "kind": "if",
@@ -30249,12 +30265,12 @@
             }
           },
           "description": {
-            "default": "The kind of the roofs and gables that add to the height of the wall, such as `IfcRoof`.",
+            "default": "The roofs and gables that add to the height of the wall.",
             "translations": {
-              "de": "Die Art der Dächer und Giebel, die zur Wandhöhe zählen, etwa `IfcRoof`."
+              "de": "Die Dächer und Giebel, die zur Wandhöhe zählen."
             }
           },
-          "kind": "string",
+          "kind": "selector",
           "required": false
         },
         "roof_share": {
@@ -54308,6 +54324,22 @@
       },
       "capability": "axioval:capability.expression",
       "parameters": {
+        "alignments": {
+          "id": "alignments",
+          "name": {
+            "default": "Alignments",
+            "translations": {
+              "de": "Achsen"
+            }
+          },
+          "description": {
+            "default": "The lines the object may belong to.",
+            "translations": {
+              "de": "Die Achsen, zu denen das Objekt gehören kann."
+            }
+          },
+          "kind": "selector"
+        },
         "way": {
           "id": "way",
           "name": {
@@ -54437,7 +54469,7 @@
                                   "operand": {
                                     "kind": "property",
                                     "propertySet": "axioval:measured",
-                                    "property": "alignment_curvature;alignment=IfcAlignment;path=@way"
+                                    "property": "alignment_curvature;alignment=@alignments;path=@way"
                                   }
                                 },
                                 "right": {
@@ -54491,7 +54523,7 @@
                               "operand": {
                                 "kind": "property",
                                 "propertySet": "axioval:measured",
-                                "property": "alignment_gradient;alignment=IfcAlignment;path=@way"
+                                "property": "alignment_gradient;alignment=@alignments;path=@way"
                               }
                             },
                             "right": {
@@ -54520,7 +54552,7 @@
                           "operand": {
                             "kind": "property",
                             "propertySet": "axioval:measured",
-                            "property": "alignment_gradient;alignment=IfcAlignment;path=@way"
+                            "property": "alignment_gradient;alignment=@alignments;path=@way"
                           }
                         },
                         "right": {
@@ -54610,7 +54642,7 @@
                                   "right": {
                                     "kind": "property",
                                     "propertySet": "axioval:measured",
-                                    "property": "body_station;alignment=IfcAlignment;path=@way;end=high",
+                                    "property": "body_station;alignment=@alignments;path=@way;end=high",
                                     "of": "subject"
                                   }
                                 }
@@ -54627,7 +54659,7 @@
                               "right": {
                                 "kind": "property",
                                 "propertySet": "axioval:measured",
-                                "property": "body_station;alignment=IfcAlignment;path=@way;end=low",
+                                "property": "body_station;alignment=@alignments;path=@way;end=low",
                                 "of": "subject"
                               }
                             }
@@ -55440,6 +55472,22 @@
           },
           "kind": "selector"
         },
+        "alignments": {
+          "id": "alignments",
+          "name": {
+            "default": "Alignments",
+            "translations": {
+              "de": "Achsen"
+            }
+          },
+          "description": {
+            "default": "The lines the object may belong to.",
+            "translations": {
+              "de": "Die Achsen, zu denen das Objekt gehören kann."
+            }
+          },
+          "kind": "selector"
+        },
         "way": {
           "id": "way",
           "name": {
@@ -55523,7 +55571,7 @@
               "by": {
                 "kind": "property",
                 "propertySet": "axioval:measured",
-                "property": "station;alignment=IfcAlignment;path=@way"
+                "property": "station;alignment=@alignments;path=@way"
               },
               "value": {
                 "kind": "or",
@@ -55539,14 +55587,14 @@
                           "left": {
                             "kind": "property",
                             "propertySet": "axioval:measured",
-                            "property": "station;alignment=IfcAlignment;path=@way"
+                            "property": "station;alignment=@alignments;path=@way"
                           },
                           "right": {
                             "kind": "previous",
                             "operand": {
                               "kind": "property",
                               "propertySet": "axioval:measured",
-                              "property": "station;alignment=IfcAlignment;path=@way"
+                              "property": "station;alignment=@alignments;path=@way"
                             }
                           }
                         },
@@ -55575,14 +55623,14 @@
                           "left": {
                             "kind": "property",
                             "propertySet": "axioval:measured",
-                            "property": "station;alignment=IfcAlignment;path=@way"
+                            "property": "station;alignment=@alignments;path=@way"
                           },
                           "right": {
                             "kind": "previous",
                             "operand": {
                               "kind": "property",
                               "propertySet": "axioval:measured",
-                              "property": "station;alignment=IfcAlignment;path=@way"
+                              "property": "station;alignment=@alignments;path=@way"
                             }
                           }
                         },
@@ -56273,6 +56321,22 @@
       },
       "capability": "axioval:capability.expression",
       "parameters": {
+        "alignments": {
+          "id": "alignments",
+          "name": {
+            "default": "Alignments",
+            "translations": {
+              "de": "Achsen"
+            }
+          },
+          "description": {
+            "default": "The lines the object may belong to.",
+            "translations": {
+              "de": "Die Achsen, zu denen das Objekt gehören kann."
+            }
+          },
+          "kind": "selector"
+        },
         "way": {
           "id": "way",
           "name": {
@@ -56380,12 +56444,12 @@
                       "left": {
                         "kind": "property",
                         "propertySet": "axioval:measured",
-                        "property": "body_station;alignment=IfcAlignment;path=@way;end=high"
+                        "property": "body_station;alignment=@alignments;path=@way;end=high"
                       },
                       "right": {
                         "kind": "property",
                         "propertySet": "axioval:measured",
-                        "property": "body_station;alignment=IfcAlignment;path=@way;end=low"
+                        "property": "body_station;alignment=@alignments;path=@way;end=low"
                       },
                       "label": "length"
                     },
@@ -56410,7 +56474,7 @@
                     "function": "all",
                     "over": {
                       "kind": "measured",
-                      "name": "alignment_distances;to=@others;alignment=IfcAlignment;path=@way"
+                      "name": "alignment_distances;to=@others;alignment=@alignments;path=@way"
                     },
                     "value": {
                       "kind": "compare",
@@ -56485,6 +56549,22 @@
       },
       "capability": "axioval:capability.expression",
       "parameters": {
+        "alignments": {
+          "id": "alignments",
+          "name": {
+            "default": "Alignments",
+            "translations": {
+              "de": "Achsen"
+            }
+          },
+          "description": {
+            "default": "The lines the object may belong to.",
+            "translations": {
+              "de": "Die Achsen, zu denen das Objekt gehören kann."
+            }
+          },
+          "kind": "selector"
+        },
         "way": {
           "id": "way",
           "name": {
@@ -56659,7 +56739,7 @@
                                   "operand": {
                                     "kind": "property",
                                     "propertySet": "axioval:measured",
-                                    "property": "offset;alignment=IfcAlignment;path=@way"
+                                    "property": "offset;alignment=@alignments;path=@way"
                                   }
                                 },
                                 "right": {
@@ -56686,7 +56766,7 @@
                                   "operand": {
                                     "kind": "property",
                                     "propertySet": "axioval:measured",
-                                    "property": "offset;alignment=IfcAlignment;path=@way"
+                                    "property": "offset;alignment=@alignments;path=@way"
                                   }
                                 },
                                 "right": {
@@ -56709,7 +56789,7 @@
                                 "operand": {
                                   "kind": "property",
                                   "propertySet": "axioval:measured",
-                                  "property": "offset;alignment=IfcAlignment;path=@way"
+                                  "property": "offset;alignment=@alignments;path=@way"
                                 }
                               },
                               "right": {
@@ -56728,7 +56808,7 @@
                                             "operand": {
                                               "kind": "property",
                                               "propertySet": "axioval:measured",
-                                              "property": "alignment_curvature;alignment=IfcAlignment;path=@way"
+                                              "property": "alignment_curvature;alignment=@alignments;path=@way"
                                             }
                                           },
                                           "right": {
@@ -56754,7 +56834,7 @@
                                             "operand": {
                                               "kind": "property",
                                               "propertySet": "axioval:measured",
-                                              "property": "alignment_curvature;alignment=IfcAlignment;path=@way"
+                                              "property": "alignment_curvature;alignment=@alignments;path=@way"
                                             }
                                           }
                                         }
@@ -56798,7 +56878,7 @@
                         "left": {
                           "kind": "property",
                           "propertySet": "axioval:measured",
-                          "property": "height_above_gradient;alignment=IfcAlignment;path=@way"
+                          "property": "height_above_gradient;alignment=@alignments;path=@way"
                         },
                         "right": {
                           "kind": "parameter",
@@ -56824,7 +56904,7 @@
                     "left": {
                       "kind": "property",
                       "propertySet": "axioval:measured",
-                      "property": "height_above_gradient;alignment=IfcAlignment;path=@way"
+                      "property": "height_above_gradient;alignment=@alignments;path=@way"
                     },
                     "right": {
                       "kind": "parameter",

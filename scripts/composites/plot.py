@@ -240,7 +240,7 @@ COMPOSITES = [
             "ground": GROUND,
             "factor": factor("Factor", "Faktor", "The depth for each metre of height.", "Die Tiefe je Meter Höhe."),
             "minimum": length("Least depth", "Kleinste Tiefe", "Whatever the height.", "Wie hoch die Wand auch ist."),
-            "roof": words("Roofs", "Dächer", "The kind of the roofs and gables that add to the height of the wall, such as `IfcRoof`.", "Die Art der Dächer und Giebel, die zur Wandhöhe zählen, etwa `IfcRoof`.", optional=True),
+            "roof": objects("Roofs", "Dächer", "The roofs and gables that add to the height of the wall.", "Die Dächer und Giebel, die zur Wandhöhe zählen.", optional=True),
             "roof_share": factor("Share of the roof", "Anteil des Dachs", "How much of its rise counts, such as a third.", "Wie viel seiner Höhe zählt, etwa ein Drittel.", optional=True),
             "zone": ZONE,
             "kind": KIND,
@@ -481,6 +481,8 @@ s.zone("plot-c", "parcel", (0, 60), (220, 250))
 for name, x, y in (("wall far from the boundary", 8, 230), ("wall near the boundary", 40, 221.5)):
     s.put("IfcWall", name, s.box((x, x + 10), (y, y + 0.3), (0, 8)))
     enclosed(name, x, y, 10, 8, 8)
+# A roof so high that the first wall is near as well, once the roof counts.
+s.put("IfcRoof", "steep roof", s.box((8, 18), (230, 238), (8, 28)))
 
 # A full storey, and one most of which is low.
 for name, x, high, floor in (("full storey", 0, 2.6, 2.0), ("attic", 20, 2.0, 5.0), ("cellar", 40, 2.6, -1.0)):
@@ -540,6 +542,7 @@ CASES = [
     Case("roof-form", ["low gable", "high gable"], {"least": q(30, "deg"), "kind": T("zone"), "most_limit": T("roof_pitch_max"), "direction": q(90, "deg")}, fails=["high gable"]),
     Case("roof-form", ["low gable", "high gable"], {"covering": reads("covering"), "coverings": rows({"covering": "Thatch", "pitch": q(45, "deg")})}, fails=["low gable"]),
     Case("setback-check", ["wall far from the boundary", "wall near the boundary"], {"ground": T("finished"), "factor": N(0.4), "minimum": q(3, "m"), "zone": T("plot-c")}, fails=["wall near the boundary"]),
+    Case("setback-check", ["wall far from the boundary"], {"ground": T("finished"), "factor": N(0.4), "minimum": q(3, "m"), "zone": T("plot-c"), "roof": names("steep roof"), "roof_share": N(1.0)}, fails=["wall far from the boundary"]),
     Case("storey-above-ground", ["full storey", "attic", "cellar"], STOREY | {"counts": YES}, fails=["attic", "cellar"]),
     Case("storey-above-ground", ["full storey", "attic", "cellar"], STOREY | {"counts": NO}, fails=["full storey"]),
     Case("volume-by-level", ["house with a cellar"], {"bodies": names("house with a cellar"), "above": T("finished"), "most": q(210, "m3")}),

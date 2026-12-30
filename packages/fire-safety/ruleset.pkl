@@ -9,7 +9,7 @@ import "@mcs/Values.pkl"
 
 import "../Common.pkl"
 
-schemaVersion = "0.2.0"
+schemaVersion = "0.4.0"
 
 local policy = "axioval:fire-safety.project-policy"
 
@@ -38,17 +38,14 @@ sources {
 }
 
 definitionPackages {
-  "axioval:specification.fire-safety.definitions"
+  Common.vocabulary
   Common.templates
 }
 
-local rating = "axioval:fire.fire-rating"
-local boundary = Common.both(
-  Common.either(Common.type("axioval:fire.wall"), Common.type("axioval:fire.slab")),
-  Common.marked("axioval:fire.compartmentation")
-)
-local door = Common.type("axioval:fire.door")
-local opening = Common.type("axioval:fire.opening")
+local rating = "axioval:property.fire-rating"
+local boundary = Common.role("compartment-boundary")
+local door = Common.role("door")
+local opening = Common.role("opening")
 
 /// From a door to the opening it fills, and on to the element that has it.
 local doorToHost = new Listing { "axioval:relationship.fills:backward"; "axioval:relationship.voids:backward" }
@@ -159,7 +156,7 @@ root {
             "A door in a compartment element closes by itself",
             "Eine Tür in einem brandabschnittsbildenden Bauteil schließt selbst"
           )
-          parameters = isTrue("axioval:fire.self-closing")
+          parameters = isTrue("axioval:property.self-closing")
           applicability = boundaryDoor
           citations { example("Doors") }
           tags { "property" }
@@ -168,8 +165,8 @@ root {
           id = "smoke-door-self-closing"
           definitionId = "axioval:template.property-value-equals"
           name = Common.text("A smoke door closes by itself", "Eine Rauchschutztür schließt selbst")
-          parameters = isTrue("axioval:fire.self-closing")
-          applicability = Common.both(door, Common.marked("axioval:fire.smoke-stop"))
+          parameters = isTrue("axioval:property.self-closing")
+          applicability = Common.role("smoke-door")
           citations { example("Doors") }
           tags { "property" }
         }
@@ -180,7 +177,7 @@ root {
             "An opening without a door in a compartment element is protected",
             "Eine Öffnung ohne Tür in einem brandabschnittsbildenden Bauteil ist geschützt"
           )
-          parameters = isTrue("axioval:fire.protected-opening")
+          parameters = isTrue("axioval:property.protected-opening")
           applicability = Common.both(
             Common.both(opening, within(new Listing { "axioval:relationship.voids:backward" })),
             new Selectors.RelatedSelector {
@@ -211,12 +208,12 @@ root {
           parameters {
             ["requirement"] = Common.atLeast(
               Common.measured(
-                "door_clear_width;from_leaves=passage;overall=axioval:attributes/axioval:fire.overall-width;deduction=0.1"
+                "door_clear_width;from_leaves=passage;overall=axioval:property.overall-width;deduction=0.1"
               ),
               Common.length(0.9)
             )
           }
-          applicability = Common.both(door, Common.marked("axioval:fire.fire-exit"))
+          applicability = Common.role("fire-exit")
           citations { example("Exits") }
           tags { "opening" }
         }

@@ -41,11 +41,12 @@ from kit import (
 )
 
 LINES = objects("Other lines", "Andere Achsen", "The lines it crosses or runs beside.", "Die Achsen, die sie kreuzt oder neben denen sie verläuft.")
+LINES_TO_FIND = objects("Alignments", "Achsen", "The lines the object may belong to.", "Die Achsen, zu denen das Objekt gehören kann.")
 TO_LINE = steps("Path to the line", "Weg zur Achse", "The relationship steps from the object to its line; the one line of the model without it.", "Die Beziehungsschritte vom Objekt zu seiner Achse; ohne Angabe die eine Achse des Modells.", optional=True)
 FROM = length("From", "Von", "The station it begins at; the start of the line without it.", "Die Station, an der es beginnt; ohne Angabe der Anfang der Achse.", optional=True)
 TO = length("To", "Bis", "The station it ends at; the end of the line without it.", "Die Station, an der es endet; ohne Angabe das Ende der Achse.", optional=True)
 #: The line an object belongs to.
-ITS_LINE = "alignment=IfcAlignment;path=@way"
+ITS_LINE = "alignment=@alignments;path=@way"
 PIECES_ALL = "alignment_pieces"
 PIECES = "alignment_pieces;from=@from;to=@to;step=@step"
 #: What the speed asks of the cant: v^2 / (g r), over the gauge.
@@ -118,6 +119,7 @@ COMPOSITES = [
             "Ein Objekt wie eine Weiche, eine Fuge oder eine Haltestelle liegt, wo seine Achse gerade, eben oder steil genug ist, und, wo verlangt, nicht in einem Übergangsbogen.",
         ),
         {
+            "alignments": LINES_TO_FIND,
             "way": TO_LINE,
             "radius": length("Least radius", "Kleinster Radius", "Of the bend it lies in; none on a straight.", "Des Bogens, in dem es liegt; auf einer Geraden keiner.", optional=True),
             "least": factor("Least gradient", "Kleinste Längsneigung", "Rise over run, up or down, such as for a joint off the lowest point.", "Höhe je Länge, auf- oder abwärts, etwa für eine Fuge abseits des Tiefpunkts.", optional=True),
@@ -185,6 +187,7 @@ COMPOSITES = [
         ),
         {
             "objects": objects("Objects", "Objekte", "The objects along the line.", "Die Objekte entlang der Achse."),
+            "alignments": LINES_TO_FIND,
             "way": TO_LINE,
             "least": length("At least", "Mindestens", "From one to the next.", "Von einem zum nächsten.", optional=True),
             "most": length("At most", "Höchstens", "From one to the next.", "Von einem zum nächsten.", optional=True),
@@ -245,6 +248,7 @@ COMPOSITES = [
             "Ein Bahnsteig, ein Streifen, eine Schutzeinrichtung oder eine Bucht ist entlang einer Achse lang genug und beginnt weit genug vor dem, was sie schützt.",
         ),
         {
+            "alignments": LINES_TO_FIND,
             "way": TO_LINE,
             "length": length("Least length", "Kleinste Länge", "Along the line.", "Entlang der Achse.", optional=True),
             "others": objects("Protected", "Geschützt", "What it stands ahead of.", "Wovor es steht.", optional=True),
@@ -261,6 +265,7 @@ COMPOSITES = [
             "Ein Objekt steht in einem Abstand neben einer Achse und in einer Höhe über ihr, jeweils zwischen Grenzen.",
         ),
         {
+            "alignments": LINES_TO_FIND,
             "way": TO_LINE,
             "least": length("Side distance at least", "Seitenabstand mindestens", "To either side.", "Zu jeder Seite.", optional=True),
             "most": length("Side distance at most", "Seitenabstand höchstens", "To either side.", "Zu jeder Seite.", optional=True),
@@ -378,8 +383,13 @@ N = number
 ALONG = path("IfcRelAssignsToProduct:backward")
 
 
+#: The lines objects belong to.
+LINES_USED: list[str] = []
+
+
 def belongs(line: str, *things: str) -> None:
     """Says that objects belong to a line."""
+    LINES_USED.append(line)
     s.relate("IfcRelAssignsToProduct", line, list(things), parts_last=False)
 
 
@@ -451,6 +461,8 @@ for name, radius in (("signal in the clear", 203.0), ("signal too near", 202.0))
 SQUARE = {"lines": names("main road")}
 FIELD = SQUARE | {"bodies": names("hoarding"), "back": q(20, "m"), "reach": q(40, "m"), "low": q(0.8, "m"), "high": q(2.5, "m")}
 PROFILE = {"bodies": names("sign post"), "profile": T("-2:0,2:0,2:4.5,-2:4.5"), "from": q(0, "m"), "to": q(200, "m")}
+AXES = names(*dict.fromkeys(LINES_USED))
+
 CASES = [
     Case("combined-alignment", ["canted road", "flat road"], {"speed": q(25, "m/s"), "deficiency": N(0.08)}, fails=["flat road"]),
     Case("combined-alignment", ["canted road"], {"speed": q(25, "m/s"), "deficiency": N(0.2), "most": N(0.05)}, fails=["canted road"]),
@@ -458,18 +470,18 @@ CASES = [
     Case("alignment-value-limit", ["canted road", "gentle line"], {"limits": rows({"cant_rate": 0.001, "straight_most": q(80, "m")})}, fails=["canted road", "gentle line"]),
     Case("alignment-value-limit", ["canted road"], {"limits": rows({"cant_rate": 0.002, "straight_least": q(40, "m")})}),
     Case("combined-alignment", ["hidden bend", "open bend"], {"speed": q(20, "m/s"), "deficiency": N(0.2), "hidden": {"type": "boolean", "value": False}}, fails=["hidden bend"]),
-    Case("place-along-alignment", ["points *"], {"way": ALONG, "radius": q(400, "m"), "constant": {"type": "boolean", "value": True}}, fails=["points in the transition"]),
-    Case("place-along-alignment", ["points *", "joint at *"], {"way": ALONG, "least": N(0.005)}, fails=["joint at the lowest point"]),
+    Case("place-along-alignment", ["points *"], {"alignments": AXES, "way": ALONG, "radius": q(400, "m"), "constant": {"type": "boolean", "value": True}}, fails=["points in the transition"]),
+    Case("place-along-alignment", ["points *", "joint at *"], {"alignments": AXES, "way": ALONG, "least": N(0.005)}, fails=["joint at the lowest point"]),
     Case("alignment-element-sequence", ["even bends", "uneven bends"], {"jump": N(0.1), "ratio": N(1.5)}, fails=["uneven bends"]),
-    Case("offset-from-alignment", ["signal *"], {"way": ALONG, "bends": rows({"radius": q(250, "m"), "distance": q(2.8, "m")}, {"radius": q(1000, "m"), "distance": q(2.5, "m")})}, fails=["signal too near"]),
-    Case("interval-along-alignment", ["tunnel with exits"], {"objects": names("exit * of tunnel with exits"), "way": ALONG, "most": q(60, "m")}),
-    Case("interval-along-alignment", ["tunnel with a gap"], {"objects": names("exit * of tunnel with a gap"), "way": ALONG, "most": q(60, "m")}, fails=["tunnel with a gap"]),
+    Case("offset-from-alignment", ["signal *"], {"alignments": AXES, "way": ALONG, "bends": rows({"radius": q(250, "m"), "distance": q(2.8, "m")}, {"radius": q(1000, "m"), "distance": q(2.5, "m")})}, fails=["signal too near"]),
+    Case("interval-along-alignment", ["tunnel with exits"], {"objects": names("exit * of tunnel with exits"), "alignments": AXES, "way": ALONG, "most": q(60, "m")}),
+    Case("interval-along-alignment", ["tunnel with a gap"], {"objects": names("exit * of tunnel with a gap"), "alignments": AXES, "way": ALONG, "most": q(60, "m")}, fails=["tunnel with a gap"]),
     Case("width-along-alignment", ["full lane", "narrowed lane"], {"line": names("street"), "least": q(3.4, "m"), "thickness": q(0.15, "m")}, fails=["narrowed lane"]),
     Case("width-along-alignment", ["full lane"], {"line": names("street"), "low": q(-0.1, "m")}, fails=["full lane"]),
     Case("clearance-gauge", ["street", "free street"], PROFILE, fails=["street"]),
-    Case("length-along-alignment", ["works", "truck *"], {"way": ALONG, "length": q(20, "m")}, fails=["truck far ahead", "truck close ahead"]),
-    Case("length-along-alignment", ["truck *"], {"way": ALONG, "others": names("works"), "ahead": q(50, "m")}, fails=["truck close ahead"]),
-    Case("offset-from-alignment", ["lamp *"], {"way": ALONG, "least": q(2, "m"), "low": q(4.5, "m")}, fails=["lamp close to tunnel with exits", "lamp close to tunnel with a gap"]),
+    Case("length-along-alignment", ["works", "truck *"], {"alignments": AXES, "way": ALONG, "length": q(20, "m")}, fails=["truck far ahead", "truck close ahead"]),
+    Case("length-along-alignment", ["truck *"], {"alignments": AXES, "way": ALONG, "others": names("works"), "ahead": q(50, "m")}, fails=["truck close ahead"]),
+    Case("offset-from-alignment", ["lamp *"], {"alignments": AXES, "way": ALONG, "least": q(2, "m"), "low": q(4.5, "m")}, fails=["lamp close to tunnel with exits", "lamp close to tunnel with a gap"]),
     Case("sight-field-free", ["square road", "skew road"], FIELD, fails=["skew road"]),
     Case("sight-distance-along", ["road over a crest", "level road"], {"distance": q(100, "m"), "eye": q(1, "m"), "target": q(0.5, "m")}, fails=["road over a crest"]),
     Case("alignment-crossing", ["square road", "skew road", "low flyover"], SQUARE | {"angle": q(60, "deg"), "height": q(4.7, "m")}, fails=["skew road", "low flyover"]),

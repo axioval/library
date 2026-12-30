@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "0.4.0",
+  "id": "ifc2x3",
+  "name": {
+    "default": "Roles in ifc2x3"
+  },
+  "models": [
+    {
+      "path": "models/ifc2x3.ifc"
+    }
+  ],
+  "mappings": [
+    "axioval:mapping.ifc"
+  ],
+  "expect": {
+    "role-accessible-door": {
+      "failed": [
+        "2FZRP_197ES47Y4m9GzGgv"
+      ]
+    },
+    "role-accessible-space": {
+      "failed": [
+        "2A2d75YHWVIZmYVlgX8P1_"
+      ]
+    },
+    "role-compartment-boundary": {
+      "failed": [
+        "0B87BivPhwnpSegj4k$sO9",
+        "1LsaIi$ocjiYUqYfBOINyB"
+      ],
+      "notEvaluated": [
+        "3U4HXUaPmItEQ5enfOKvZe"
+      ]
+    },
+    "role-door": {
+      "failed": [
+        "2FZRP_197ES47Y4m9GzGgv",
+        "2MmxaLAi9JoXwfvwAYwo7O",
+        "3TIKWZcVtMtCgIN0Ndmg$9",
+        "3nVYczMOKpzHH8p9PwlEo_"
+      ]
+    },
+    "role-fire-exit": {
+      "failed": [
+        "3nVYczMOKpzHH8p9PwlEo_"
+      ]
+    },
+    "role-handrail": {
+      "failed": [
+        "1iIl$xWZO67eeAr9_tbQfm"
+      ]
+    },
+    "role-opening": {
+      "failed": [
+        "37bCL0TSehSmpk$_HIJVCs"
+      ]
+    },
+    "role-railing": {
+      "failed": [
+        "1iIl$xWZO67eeAr9_tbQfm",
+        "33i5cK4aWR0E3rEd0Nvb$p"
+      ]
+    },
+    "role-service": {
+      "failed": [
+        "2fn$2dd14qoES2KQLjFaXk"
+      ]
+    },
+    "role-slab": {
+      "failed": [
+        "0B87BivPhwnpSegj4k$sO9",
+        "1EY$36cXrYSR4r647xQ9kF"
+      ]
+    },
+    "role-smoke-door": {
+      "failed": [
+        "3TIKWZcVtMtCgIN0Ndmg$9"
+      ]
+    },
+    "role-space": {
+      "failed": [
+        "2A2d75YHWVIZmYVlgX8P1_",
+        "3wU3SXgUe3kxsnEuGoMOD7"
+      ]
+    },
+    "role-stair-flight": {
+      "failed": [
+        "2lOOGMDBi8271JJe7ZR55G"
+      ]
+    },
+    "role-wall": {
+      "failed": [
+        "1LsaIi$ocjiYUqYfBOINyB",
+        "2aQiDalbMxquNbrNcDxR7g",
+        "2w7DIW7LZ1k9atWVQOlVCL",
+        "3U4HXUaPmItEQ5enfOKvZe"
+      ]
+    },
+    "role-window": {
+      "failed": [
+        "32xYxoxrAT4dabG1LS9_rw"
+      ]
+    },
+    "reads-accessible": {
+      "failed": [
+        "2A2d75YHWVIZmYVlgX8P1_",
+        "2FZRP_197ES47Y4m9GzGgv"
+      ]
+    },
+    "reads-fire-rating": {
+      "failed": [
+        "1LsaIi$ocjiYUqYfBOINyB"
+      ]
+    },
+    "reads-self-closing": {
+      "failed": [
+        "3TIKWZcVtMtCgIN0Ndmg$9"
+      ]
+    },
+    "reads-protected-opening": {
+      "failed": [
+        "37bCL0TSehSmpk$_HIJVCs"
+      ]
+    },
+    "reads-overall-width": {
+      "failed": [
+        "2FZRP_197ES47Y4m9GzGgv",
+        "2MmxaLAi9JoXwfvwAYwo7O",
+        "3TIKWZcVtMtCgIN0Ndmg$9",
+        "3nVYczMOKpzHH8p9PwlEo_"
+      ]
+    },
+    "reads-opening-area": {
+      "failed": [
+        "37bCL0TSehSmpk$_HIJVCs"
+      ]
+    }
+  }
+}

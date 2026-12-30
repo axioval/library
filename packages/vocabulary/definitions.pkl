@@ -1,0 +1,227 @@
+/// What rules mean by the parts of a building. No word here is one of a format:
+/// how a model states each is told by a mapping.
+amends "@mcs/Definitions.pkl"
+
+import "@mcs/Citations.pkl"
+
+import "../Common.pkl"
+
+schemaVersion = "0.4.0"
+
+package {
+  id = "axioval:vocabulary"
+  version = Common.version
+  name = Common.text("Axioval vocabulary", "Axioval-Vokabular")
+  description = Common.text(
+    "Roles and properties that rules name instead of the classes of a format.",
+    "Rollen und Eigenschaften, die Regeln anstelle der Klassen eines Formats nennen."
+  )
+  repository = Common.repository
+  license = "Apache-2.0"
+  authors { "Axioval contributors" }
+}
+
+local aat = "axioval:source.art-and-architecture-thesaurus"
+
+sources {
+  [aat] {
+    kind = "other"
+    designation = "AAT"
+    title { default = "Art & Architecture Thesaurus" }
+    publisher = "Getty Research Institute"
+    url = "https://www.getty.edu/research/tools/vocabularies/aat/"
+  }
+}
+
+/// The entry of the thesaurus whose meaning a role takes up.
+local function entry(number: String, term: String): Citations.Citation = new {
+  id = "dictionary"
+  sourceId = aat
+  locators { new { kind = "item"; value = "\(number) \(term)" } }
+}
+
+roles {
+  ["axioval:role.wall"] {
+    name = Common.text("Wall", "Wand")
+    description = Common.text(
+      "An upright element that encloses or divides, whether it bears load or not, also a parapet. A railing and a curtain wall's single panel are none.",
+      "Ein aufrechtes Bauteil, das umschließt oder teilt, ob tragend oder nicht, auch eine Brüstung. Ein Geländer und das einzelne Feld einer Vorhangfassade sind keine."
+    )
+    citations { entry("300002469", "walls") }
+    objectKind = "physical"
+  }
+  ["axioval:role.slab"] {
+    name = Common.text("Slab", "Decke")
+    description = Common.text(
+      "A flat element one stands on or that covers a storey: a floor, a base slab, a landing, a flat roof's slab. A covering laid on one is none.",
+      "Ein flächiges Bauteil, auf dem man steht oder das ein Geschoss abdeckt: eine Decke, eine Bodenplatte, ein Podest, die Platte eines Flachdachs. Ein darauf verlegter Belag ist keine."
+    )
+    citations { entry("300001208", "slabs (structural elements)") }
+    objectKind = "slab"
+  }
+  ["axioval:role.opening"] {
+    name = Common.text("Opening", "Öffnung")
+    description = Common.text(
+      "A void made in a wall, a slab or another element, whether something fills it or not. The door in it is none.",
+      "Ein Hohlraum in einer Wand, einer Decke oder einem anderen Bauteil, ob ihn etwas füllt oder nicht. Die Tür darin ist keine."
+    )
+    citations { entry("300002765", "openings (architectural elements)") }
+    objectKind = "void"
+  }
+  ["axioval:role.door"] {
+    name = Common.text("Door", "Tür")
+    description = Common.text(
+      "What closes a way through and opens for people or vehicles: a door, a gate. A hatch or flap for services is none.",
+      "Was einen Durchgang schließt und für Menschen oder Fahrzeuge öffnet: eine Tür, ein Tor. Eine Klappe für Installationen ist keine."
+    )
+    citations { entry("300002803", "doors") }
+    objectKind = "door"
+  }
+  ["axioval:role.fire-exit"] {
+    name = Common.text("Fire exit", "Notausgang")
+    description = Common.text(
+      "A door the model marks as an exit in case of fire. One it says nothing of is taken to be none.",
+      "Eine Tür, die das Modell als Ausgang im Brandfall kennzeichnet. Eine, zu der es nichts angibt, gilt als keiner."
+    )
+    kindOf { "axioval:role.door" }
+    objectKind = "door"
+  }
+  ["axioval:role.smoke-door"] {
+    name = Common.text("Smoke door", "Rauchschutztür")
+    description = Common.text(
+      "A door the model marks as holding back smoke. One it says nothing of is taken to be none.",
+      "Eine Tür, die das Modell als Rauchschutz kennzeichnet. Eine, zu der es nichts angibt, gilt als keine."
+    )
+    kindOf { "axioval:role.door" }
+    objectKind = "door"
+  }
+  ["axioval:role.window"] {
+    name = Common.text("Window", "Fenster")
+    description = Common.text(
+      "What closes an opening and lets light in, whether it opens or not. A glazed door is a door.",
+      "Was eine Öffnung schließt und Licht einlässt, ob es sich öffnen lässt oder nicht. Eine verglaste Tür ist eine Tür."
+    )
+    citations { entry("300002944", "windows") }
+    objectKind = "window"
+  }
+  ["axioval:role.railing"] {
+    name = Common.text("Railing", "Geländer")
+    description = Common.text(
+      "A barrier or rail beside an edge or a stair, a handrail alone included.",
+      "Eine Umwehrung oder ein Lauf an einer Kante oder Treppe, auch ein Handlauf allein."
+    )
+    citations { entry("300002018", "railings (balustrades)") }
+    objectKind = "physical"
+  }
+  ["axioval:role.handrail"] {
+    name = Common.text("Handrail", "Handlauf")
+    description = Common.text(
+      "A railing the model says is a handrail alone, which one holds on to and which keeps nobody from falling. One it says nothing of is taken to guard.",
+      "Ein Geländer, das laut Modell nur ein Handlauf ist: Man hält sich daran fest, es verhindert keinen Absturz. Eines, zu dem es nichts angibt, gilt als Umwehrung."
+    )
+    kindOf { "axioval:role.railing" }
+    citations { entry("300002022", "handrails") }
+    objectKind = "physical"
+  }
+  ["axioval:role.stair-flight"] {
+    name = Common.text("Stair flight", "Treppenlauf")
+    description = Common.text(
+      "An unbroken row of steps between two floors or landings. The whole stair and its landings are none.",
+      "Eine ununterbrochene Folge von Stufen zwischen zwei Geschossen oder Podesten. Die ganze Treppe und ihre Podeste sind keiner."
+    )
+    citations { entry("300003291", "flights (stair components)") }
+    objectKind = "stairFlight"
+  }
+  ["axioval:role.service"] {
+    name = Common.text("Building service", "Haustechnikelement")
+    description = Common.text(
+      "A part of the building services: a pipe, a duct, a cable carrier, and the fittings, devices and equipment they join.",
+      "Ein Teil der Haustechnik: ein Rohr, ein Kanal, ein Kabelträger und die Formstücke, Geräte und Anlagen, die sie verbinden."
+    )
+    objectKind = "physical"
+  }
+  ["axioval:role.space"] {
+    name = Common.text("Space", "Raum")
+    description = Common.text(
+      "A room or another bounded area people use, inside or outside. A zone that groups several is none.",
+      "Ein Raum oder ein anderer begrenzter Bereich, den Menschen nutzen, innen oder außen. Eine Zone, die mehrere zusammenfasst, ist keiner."
+    )
+    objectKind = "space"
+  }
+  ["axioval:role.compartment-boundary"] {
+    name = Common.text("Compartment boundary", "Brandabschnittsgrenze")
+    description = Common.text(
+      "A wall or slab the model marks as bounding a fire compartment. One it says nothing of is taken to be none.",
+      "Eine Wand oder Decke, die das Modell als Grenze eines Brandabschnitts kennzeichnet. Eine, zu der es nichts angibt, gilt als keine."
+    )
+    objectKind = "physical"
+  }
+  ["axioval:role.accessible-space"] {
+    name = Common.text("Accessible space", "Barrierefreier Raum")
+    description = Common.text(
+      "A space the model marks as accessible. One it says nothing of is taken to be none.",
+      "Ein Raum, den das Modell als barrierefrei kennzeichnet. Einer, zu dem es nichts angibt, gilt als keiner."
+    )
+    kindOf { "axioval:role.space" }
+    objectKind = "space"
+  }
+  ["axioval:role.accessible-door"] {
+    name = Common.text("Accessible door", "Barrierefreie Tür")
+    description = Common.text(
+      "A door the model marks as accessible. One it says nothing of is taken to be none.",
+      "Eine Tür, die das Modell als barrierefrei kennzeichnet. Eine, zu der es nichts angibt, gilt als keine."
+    )
+    kindOf { "axioval:role.door" }
+    objectKind = "door"
+  }
+}
+
+properties {
+  ["axioval:property.accessible"] {
+    name = Common.text("Accessible", "Barrierefrei")
+    description = Common.text(
+      "Whether the object is meant to be accessible.",
+      "Ob das Objekt barrierefrei sein soll."
+    )
+    valueKind = "boolean"
+  }
+  ["axioval:property.fire-rating"] {
+    name = Common.text("Fire rating", "Feuerwiderstandsklasse")
+    description = Common.text(
+      "The class of fire resistance as the model writes it, such as `EI 90`.",
+      "Die Klasse des Feuerwiderstands, wie das Modell sie schreibt, etwa `EI 90`."
+    )
+    valueKind = "string"
+  }
+  ["axioval:property.self-closing"] {
+    name = Common.text("Self-closing", "Selbstschließend")
+    description = Common.text("Whether a door closes by itself.", "Ob eine Tür von selbst schließt.")
+    valueKind = "boolean"
+  }
+  ["axioval:property.protected-opening"] {
+    name = Common.text("Protected opening", "Geschützte Öffnung")
+    description = Common.text(
+      "Whether what passes an opening is sealed against fire.",
+      "Ob eine Öffnung gegen Feuer verschlossen ist."
+    )
+    valueKind = "boolean"
+  }
+  ["axioval:property.overall-width"] {
+    name = Common.text("Overall width", "Gesamtbreite")
+    description = Common.text(
+      "The width of a door or window over its frame.",
+      "Die Breite einer Tür oder eines Fensters über den Rahmen."
+    )
+    valueKind = "quantity"
+    unitDimension = "length"
+  }
+  ["axioval:property.opening-area"] {
+    name = Common.text("Stated opening area", "Angegebene Öffnungsfläche")
+    description = Common.text(
+      "The area the model states an opening takes.",
+      "Die Fläche, die eine Öffnung laut Modell einnimmt."
+    )
+    valueKind = "quantity"
+    unitDimension = "area"
+  }
+}

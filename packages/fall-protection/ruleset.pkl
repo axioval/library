@@ -10,7 +10,7 @@ import "@mcs/Values.pkl"
 import "../Common.pkl"
 import "Limits.pkl"
 
-schemaVersion = "0.2.0"
+schemaVersion = "0.4.0"
 
 local policy = "axioval:fall-protection.project-policy"
 
@@ -39,29 +39,22 @@ sources {
 }
 
 definitionPackages {
-  "axioval:specification.fall-protection.definitions"
+  Common.vocabulary
   Common.templates
 }
 
-local slab = Common.type("axioval:fall.slab")
-local railing = Common.type("axioval:fall.railing")
-local flight = Common.type("axioval:fall.flight")
+local slab = Common.role("slab")
+local railing = Common.role("railing")
+local flight = Common.role("stair-flight")
 /// A railing that guards, unlike a handrail alone.
 local guard = Common.both(
   railing,
-  new Selectors.NotSelector {
-    operand = new Selectors.PropertySelector {
-      propertySet = "axioval:attributes"
-      property = "axioval:fall.predefined-type"
-      operator = "equals"
-      value = new Values.StringValue { value = "HANDRAIL" }
-    }
-  }
+  new Selectors.NotSelector { operand = Common.role("handrail") }
 )
 local walkedOn = Common.either(slab, flight)
-local barrier = Common.either(railing, Common.type("axioval:fall.wall"))
+local barrier = Common.either(railing, Common.role("wall"))
 /// What guards a flight: a handrail alone does not.
-local sideGuard = Common.either(guard, Common.type("axioval:fall.wall"))
+local sideGuard = Common.either(guard, Common.role("wall"))
 
 /// How high a guard has to be, by the depth of the fall.
 local heightsByFall = new Values.TableValue {
@@ -212,7 +205,7 @@ root {
         ["barriers"] = picks(railing)
         ["reach"] = new Values.QuantityValue { value = 0.3; unit = "m" }
       }
-      applicability = Common.type("axioval:fall.window")
+      applicability = Common.role("window")
       citations { example("Windows") }
       tags { "geometry" }
     }

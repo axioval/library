@@ -1,0 +1,136 @@
+{
+ "type": "CityJSON",
+ "version": "2.0",
+ "transform": {
+  "scale": [
+   0.001,
+   0.001,
+   0.001
+  ],
+  "translate": [
+   0,
+   0,
+   0
+  ]
+ },
+ "CityObjects": {
+  "building": {
+   "type": "Building",
+   "children": [
+    "2w7DIW7LZ1k9atWVQOlVCL",
+    "1LsaIi$ocjiYUqYfBOINyB",
+    "2aQiDalbMxquNbrNcDxR7g",
+    "2gWZaDG87XngtW6nnUwQz9",
+    "1EY$36cXrYSR4r647xQ9kF",
+    "0B87BivPhwnpSegj4k$sO9",
+    "3wtDdaHX5VNrdZWNd3kYwl",
+    "33i5cK4aWR0E3rEd0Nvb$p",
+    "3wU3SXgUe3kxsnEuGoMOD7",
+    "2A2d75YHWVIZmYVlgX8P1_",
+    "0TytyZRo3Immj271XBxMM_"
+   ]
+  },
+  "2w7DIW7LZ1k9atWVQOlVCL": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "wall"
+   }
+  },
+  "1LsaIi$ocjiYUqYfBOINyB": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "wall",
+    "Compartmentation": true,
+    "FireRating": "REI 90"
+   }
+  },
+  "2aQiDalbMxquNbrNcDxR7g": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "wall",
+    "Compartmentation": false
+   }
+  },
+  "2gWZaDG87XngtW6nnUwQz9": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "curtain wall"
+   }
+  },
+  "1EY$36cXrYSR4r647xQ9kF": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "slab"
+   }
+  },
+  "0B87BivPhwnpSegj4k$sO9": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "slab",
+    "Compartmentation": true
+   }
+  },
+  "3wtDdaHX5VNrdZWNd3kYwl": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "covering"
+   }
+  },
+  "33i5cK4aWR0E3rEd0Nvb$p": {
+   "type": "BuildingInstallation",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "railing"
+   }
+  },
+  "3wU3SXgUe3kxsnEuGoMOD7": {
+   "type": "BuildingRoom",
+   "parents": [
+    "building"
+   ],
+   "attributes": {}
+  },
+  "2A2d75YHWVIZmYVlgX8P1_": {
+   "type": "BuildingRoom",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "HandicapAccessible": true
+   }
+  },
+  "0TytyZRo3Immj271XBxMM_": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "Compartmentation": true
+   }
+  }
+ },
+ "vertices": []
+}

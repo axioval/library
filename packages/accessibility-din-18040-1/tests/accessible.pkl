@@ -1,9 +1,12 @@
 /// For every rule one object that is wide enough and one that is not.
 amends "@mcs/Tests.pkl"
 
+schemaVersion = "0.4.0"
+
 id = "accessible"
 name { default = "Spaces and doors on an accessible route" }
 models { new { path = "models/accessible.ifc" } }
+mappings { "axioval:mapping.ifc" }
 expect {
   ["turning-maneuvering-1500"] {
     failed {

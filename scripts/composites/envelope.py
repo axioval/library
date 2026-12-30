@@ -46,7 +46,8 @@ from kit import (
 AROUND = objects("Around", "Ringsum", "What holds the water back: curbs, walls, parapets.", "Was das Wasser hält: Aufkantungen, Wände, Attiken.", default=NOTHING)
 LAYER = coalesce(f("layer_category"), f("layer_name"), f("material"), "")
 #: The layers of an element, inside first where a room lies on one side of it.
-LAYERS = "layers;spaces=IfcSpace"
+LAYERS = "layers;spaces=@rooms"
+ROOMS = objects("Rooms", "Räume", "The rooms, which tell what is the inside of the element.", "Die Räume; sie sagen, wo die Innenseite des Bauteils ist.")
 SIDE = lookup("layers", "side", layer=LAYER)
 
 
@@ -269,8 +270,8 @@ COMPOSITES = [
             "least": quantity("At least", "Mindestens", "The least mass for each square metre.", "Die kleinste Masse je Quadratmeter.", optional=True),
             "most": quantity("At most", "Höchstens", "The greatest mass for each square metre.", "Die größte Masse je Quadratmeter.", optional=True),
         },
-        implies(defined(P("least")), over("sum", LAYERS, f("thickness") * of_layer("density")).called("mass") >= P("least"))
-        & implies(defined(P("most")), over("sum", LAYERS, f("thickness") * of_layer("density")) <= P("most")),
+        implies(defined(P("least")), over("sum", "layers", f("thickness") * of_layer("density")).called("mass") >= P("least"))
+        & implies(defined(P("most")), over("sum", "layers", f("thickness") * of_layer("density")) <= P("most")),
     ),
     Composite(
         "shading-angle",
@@ -300,7 +301,7 @@ COMPOSITES = [
             "surfaces": quantity("Resistance of the surfaces", "Übergangswiderstände", "Of the inner and the outer surface together, in m2 K/W.", "Der inneren und der äußeren Oberfläche zusammen, in m2 K/W."),
             "limit": quantity("Greatest transmittance", "Größter Durchgang", "In W/(m2 K).", "In W/(m2 K)."),
         },
-        (value(1.0) / (over("sum", LAYERS, f("thickness") / of_layer("lambda")) + P("surfaces"))).called("transmittance") <= P("limit"),
+        (value(1.0) / (over("sum", "layers", f("thickness") / of_layer("lambda")) + P("surfaces"))).called("transmittance") <= P("limit"),
     ),
     Composite(
         "compactness-limit",
@@ -346,6 +347,7 @@ COMPOSITES = [
         ),
         {
             "layers": table("Layers", "Schichten", "Each layer by its category, name or material, and its side: `inner` or `outer`.", "Jede Schicht nach Kategorie, Name oder Material und ihre Seite: `inner` (innen) oder `outer` (außen).", ("layer", "textPattern", True, "Layer", "Schicht"), ("side", "string", True, "Side", "Seite")),
+            "rooms": ROOMS,
         },
         over("any", LAYERS, coalesce(SIDE.eq("inner"), False)).called("an inner layer")
         & over("any", LAYERS, coalesce(SIDE.eq("outer"), False)).called("an outer layer")
@@ -553,6 +555,8 @@ DENSITIES = rows({"material": "Vapour*", "density": q(900, "kg/m3")}, {"material
 LAMBDAS = rows({"material": "Vapour*", "lambda": q(0.4, "W/(m·K)")}, {"material": "Mineral*", "lambda": q(0.035, "W/(m·K)")}, {"material": "Brick", "lambda": q(0.8, "W/(m·K)")})
 WALLS = ["wall with the barrier *", "thin wall"]
 SOUND = {"way": path("axioval:relationship.aggregation"), "parts": names("wall of *", "window of *"), "level": reads("level"), "area": reads("area")}
+BEHIND = names("room behind *")
+
 CASES = [
     Case("height-above-surface-limit", ["high curb", "low curb"], {"surfaces": names("flat roof"), "edge": T("top"), "least": q(0.15, "m")}, fails=["low curb"]),
     Case("height-above-surface-limit", ["high curb", "low curb"], {"surfaces": names("flat roof"), "edge": T("top"), "by": MEASURED("extent_x"), "heights": rows({"by": q(0.5, "m"), "height": q(0.05, "m")}, {"height": q(0.15, "m")})}, fails=["low curb"]),
@@ -574,7 +578,7 @@ CASES = [
     Case("compactness-limit", ["house inside"], {"envelope": names("house * wall", "house * slab", "house glass front"), "compactness": N(1.2)}),
     Case("compactness-limit", ["house inside"], {"envelope": names("house * wall", "house * slab", "house glass front"), "windows": names("house glass front"), "toward": T("south"), "share": N(0.6)}, fails=["house inside"]),
     Case("exposure-class-by-situation", ["footing", "quay wall"], {"situation": reads("situation"), "class": reads("class"), "classes": rows({"situation": "in the ground", "class": "XC2"}, {"situation": "by the sea", "class": "XS*"})}, fails=["quay wall"]),
-    Case("layer-order", ["wall with the barrier *"], {"layers": rows({"layer": "Vapour*", "side": "inner"}, {"layer": "Mineral*", "side": "outer"})}, fails=["wall with the barrier outside"]),
+    Case("layer-order", ["wall with the barrier *"], {"rooms": BEHIND, "layers": rows({"layer": "Vapour*", "side": "inner"}, {"layer": "Mineral*", "side": "outer"})}, fails=["wall with the barrier outside"]),
     Case("line-device-along-edge", ["guarded slab", "half-guarded slab"], {"devices": names("rail on *"), "reach": q(0.1, "m"), "gap": q(0.1, "m"), "share": N(0.95)}, fails=["half-guarded slab"]),
     Case("ponding-depth", ["deep tray", "shallow tray"], {"around": names("rim of *"), "depth": q(0.15, "m")}, fails=["deep tray"]),
     Case("roof-ventilation", ["ventilated roof", "stuffy roof"], {"vents": names("vent at *"), "area": reads("area"), "reach": q(0.6, "m"), "eaves": N(0.001), "ridge": N(0.0005)}, fails=["stuffy roof"]),

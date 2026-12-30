@@ -1,0 +1,127 @@
+/// How city models, CityJSON and CityGML, state the roles and properties of the
+/// vocabulary.
+///
+/// Both formats are read as the same objects under one type system. Most of what a
+/// building is made of they state as faces of the building and not as objects of its
+/// own, so doors, windows and openings have no role here.
+amends "@mcs/Definitions.pkl"
+
+import "@mcs/Expressions.pkl"
+import "@mcs/Selectors.pkl"
+import "@mcs/Values.pkl"
+
+import "../Common.pkl"
+
+schemaVersion = "0.4.0"
+
+package {
+  id = "axioval:mapping.city"
+  version = Common.version
+  name = Common.text("City model mapping", "Zuordnung für Stadtmodelle")
+  description = Common.text(
+    "How CityJSON and CityGML models state the roles and properties of the Axioval vocabulary.",
+    "Wie CityJSON- und CityGML-Modelle die Rollen und Eigenschaften des Axioval-Vokabulars angeben."
+  )
+  repository = Common.repository
+  license = "Apache-2.0"
+  authors { "Axioval contributors" }
+}
+
+local city = "https://www.cityjson.org/schemas/cityobjects"
+local function called(name_: String): Listing<ExternalName> = new {
+  new { typeSystem = city; name = name_ }
+}
+
+objectTypes {
+  ["axioval:city.room"] {
+    name { default = "BuildingRoom" }
+    externalNames = called("BuildingRoom")
+  }
+  ["axioval:city.constructive-element"] {
+    name { default = "BuildingConstructiveElement" }
+    externalNames = called("BuildingConstructiveElement")
+  }
+  ["axioval:city.installation"] {
+    name { default = "BuildingInstallation" }
+    externalNames = called("BuildingInstallation")
+  }
+}
+
+propertySets {
+  ["axioval:city.attributes"] {
+    name { default = "attributes" }
+    externalNames = called("attributes")
+  }
+}
+
+properties {
+  ["axioval:city.class"] {
+    name { default = "class" }
+    valueKind = "string"
+    externalNames = called("class")
+  }
+  // The standards have no attribute for these. Converters from IFC keep them under
+  // the names IFC gives them.
+  ["axioval:city.compartmentation"] {
+    name { default = "Compartmentation" }
+    valueKind = "boolean"
+    externalNames = called("Compartmentation")
+  }
+  ["axioval:city.handicap-accessible"] {
+    name { default = "HandicapAccessible" }
+    valueKind = "boolean"
+    externalNames = called("HandicapAccessible")
+  }
+  ["axioval:city.fire-rating"] {
+    name { default = "FireRating" }
+    valueKind = "string"
+    externalNames = called("FireRating")
+  }
+}
+
+local function ofType(id_: String): Selectors.EntityTypeSelector = Common.type("axioval:city.\(id_)")
+local function reads(id_: String): Expressions.PropertyExpression = new {
+  propertySet = "axioval:city.attributes"
+  property = "axioval:city.\(id_)"
+}
+local function says(id_: String): Selectors.PropertySelector = (Common.marked("axioval:city.\(id_)")) {
+  propertySet = "axioval:city.attributes"
+}
+/// An element of a class, by its English name. One without a class may be any.
+local function classed(type_: String, class_: String): Selectors.CertainSelector = new {
+  operand = Common.both(
+    ofType(type_),
+    new Selectors.PropertySelector {
+      propertySet = "axioval:city.attributes"
+      property = "axioval:city.class"
+      operator = "equals"
+      value = new Values.StringValue { value = class_ }
+      caseSensitive = false
+      trim = true
+    }
+  )
+}
+
+mappings {
+  new {
+    typeSystems { city }
+    roles {
+      ["axioval:role.space"] { selector = ofType("room") }
+      ["axioval:role.accessible-space"] {
+        selector = Common.both(ofType("room"), says("handicap-accessible"))
+      }
+      ["axioval:role.wall"] { selector = classed("constructive-element", "wall") }
+      ["axioval:role.slab"] { selector = classed("constructive-element", "slab") }
+      ["axioval:role.railing"] { selector = classed("installation", "railing") }
+      ["axioval:role.compartment-boundary"] {
+        selector = Common.both(
+          Common.either(Common.role("wall"), Common.role("slab")), says("compartmentation")
+        )
+      }
+    }
+    properties {
+      ["axioval:property.accessible"] { expression = reads("handicap-accessible") }
+      ["axioval:property.fire-rating"] { expression = reads("fire-rating") }
+    }
+  }
+}

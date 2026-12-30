@@ -1,6 +1,6 @@
 /// Movement areas, widths and doors after DIN 18040-1.
 ///
-/// The rules look at what a model marks as accessible (`HandicapAccessible`),
+/// The rules look at what a model marks as accessible,
 /// and at what a project assigns to a case by classification.
 amends "@mcs/RuleSets.pkl"
 
@@ -10,7 +10,7 @@ import "@mcs/Values.pkl"
 
 import "../Common.pkl"
 
-schemaVersion = "0.2.0"
+schemaVersion = "0.4.0"
 
 local din = "urn:din:18040-1:2010-10"
 local profile = "axioval:accessibility.project-profile"
@@ -53,13 +53,12 @@ sources {
 }
 
 definitionPackages {
-  "axioval:specification.accessibility-din-18040-1.definitions"
+  Common.vocabulary
   Common.templates
 }
 
-local space = Common.type("axioval:accessibility.space")
-local door = Common.type("axioval:accessibility.door")
-local accessible = Common.marked("axioval:accessibility.handicap-accessible")
+local space = Common.role("space")
+local door = Common.role("door")
 local function assigned(code: String): Selectors.Selector =
   Common.classified("DIN 18040-1:2010-10 / Axioval applicability profile", code)
 
@@ -112,8 +111,9 @@ root {
             "Ein barrierefreier Raum enthält eine freie Fläche von 1,50 m × 1,50 m."
           )
           parameters = square(1.5)
-          applicability = Common.both(
-            space, Common.either(accessible, assigned("movement-area.turning-maneuvering"))
+          applicability = Common.either(
+            Common.role("accessible-space"),
+            Common.both(space, assigned("movement-area.turning-maneuvering"))
           )
           parameterCitations = squareCitations
           tags { "din-18040-1"; "4.3.2"; "geometry" }
@@ -190,12 +190,14 @@ root {
           parameters {
             ["requirement"] = Common.atLeast(
               Common.measured(
-                "door_clear_width;from_leaves=passage;overall=axioval:attributes/axioval:accessibility.overall-width;deduction=0.1"
+                "door_clear_width;from_leaves=passage;overall=axioval:property.overall-width;deduction=0.1"
               ),
               Common.length(0.9)
             )
           }
-          applicability = Common.both(door, Common.either(accessible, assigned("accessible-door")))
+          applicability = Common.either(
+            Common.role("accessible-door"), Common.both(door, assigned("accessible-door"))
+          )
           citations {
             Common.cited(
               "frame", profile,
@@ -229,12 +231,12 @@ root {
             "An accessible door says so", "Eine barrierefreie Tür ist gekennzeichnet"
           )
           description = Common.text(
-            "A door a project assigns to an accessible route states HandicapAccessible.",
-            "Eine Tür, die ein Projekt einem barrierefreien Weg zuordnet, gibt HandicapAccessible an."
+            "A door a project assigns to an accessible route is marked as accessible.",
+            "Eine Tür, die ein Projekt einem barrierefreien Weg zuordnet, ist als barrierefrei gekennzeichnet."
           )
           parameters {
             ["property"] = new Values.PropertyReferenceValue {
-              property = "axioval:accessibility.handicap-accessible"
+              property = "axioval:property.accessible"
             }
             ["expected"] = new Values.BooleanValue { value = true }
           }

@@ -773,6 +773,59 @@
         }
       },
       {
+        "id": "setback-check-2",
+        "definitionId": "axioval:template.setback-check",
+        "name": {
+          "default": "setback-check-2"
+        },
+        "applicability": {
+          "kind": "property",
+          "propertySet": "axioval:attributes",
+          "property": "axioval:test.name",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "wall far from the boundary"
+          }
+        },
+        "parameters": {
+          "ground": {
+            "type": "string",
+            "value": "finished"
+          },
+          "factor": {
+            "type": "number",
+            "value": 0.4
+          },
+          "minimum": {
+            "type": "quantity",
+            "value": 3,
+            "unit": "m"
+          },
+          "zone": {
+            "type": "string",
+            "value": "plot-c"
+          },
+          "roof": {
+            "type": "selector",
+            "value": {
+              "kind": "property",
+              "propertySet": "axioval:attributes",
+              "property": "axioval:test.name",
+              "operator": "equals",
+              "value": {
+                "type": "string",
+                "value": "steep roof"
+              }
+            }
+          },
+          "roof_share": {
+            "type": "number",
+            "value": 1.0
+          }
+        }
+      },
+      {
         "id": "storey-above-ground-1",
         "definitionId": "axioval:template.storey-above-ground",
         "name": {

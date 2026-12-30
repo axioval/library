@@ -21,8 +21,8 @@ degrees, and expect the same answers of all three. Where the body of a railing c
 read, the rule stays open and says so. A railing the model draws no body for at all
 counts as not there.
 
-The rules do not see a cover laid over an opening, a net, or a guard that is no
-`IfcRailing` or `IfcWall`. The fall below a window is taken as the height of its storey
+The rules do not see a cover laid over an opening, a net, or a guard the model
+states neither as a railing nor as a wall. The fall below a window is taken as the height of its storey
 above the ground, which lies at height 0 of the model unless `Limits.pkl` says
 otherwise.
 
@@ -49,7 +49,7 @@ um 33,7 Grad gedreht und erwarten von allen dreien dieselben Antworten. Wo sich 
 Körper eines Geländers nicht lesen lässt, bleibt die Regel offen und sagt es. Ein
 Geländer, für das das Modell gar keinen Körper zeichnet, gilt als nicht vorhanden.
 
-Eine über eine Öffnung gelegte Abdeckung, ein Netz oder eine Umwehrung, die weder
-`IfcRailing` noch `IfcWall` ist, sehen die Regeln nicht. Als Absturz unter einem Fenster
+Eine über eine Öffnung gelegte Abdeckung, ein Netz oder eine Umwehrung, die das
+Modell weder als Geländer noch als Wand angibt, sehen die Regeln nicht. Als Absturz unter einem Fenster
 gilt die Höhe seines Geschosses über dem Gelände, das auf Höhe 0 des Modells liegt,
 sofern `Limits.pkl` nichts anderes angibt.

@@ -10,7 +10,7 @@ import "@mcs/Values.pkl"
 
 import "../Common.pkl"
 
-schemaVersion = "0.2.0"
+schemaVersion = "0.4.0"
 
 local policy = "axioval:opening-coordination.project-policy"
 
@@ -39,13 +39,13 @@ sources {
 }
 
 definitionPackages {
-  "axioval:specification.openings-penetrations.definitions"
+  Common.vocabulary
   Common.templates
 }
 
-local service = Common.type("axioval:openings.service")
-local opening = Common.type("axioval:openings.opening")
-local host = Common.either(Common.type("axioval:openings.wall"), Common.type("axioval:openings.slab"))
+local service = Common.role("service")
+local opening = Common.role("opening")
+local host = Common.either(Common.role("wall"), Common.role("slab"))
 
 local function example(section: String): Citations.Citation = Common.cited(
   "example", policy,
@@ -135,10 +135,7 @@ root {
         "Compared to one percent in the middle of a wall extruded upwards, where the model states an area.",
         "Auf ein Prozent in der Mitte einer nach oben extrudierten Wand verglichen, wo das Modell eine Fläche angibt."
       )
-      local stated = new Expressions.PropertyExpression {
-        property = "axioval:openings.area"
-        propertySet = "axioval:openings.quantities"
-      }
+      local stated = Common.reads("axioval:property.opening-area")
       local function times(factor: Number): Expressions.Expression = new Expressions.MultiplyExpression {
         left = Common.measured("opening_section_area;host_path=axioval:relationship.voids:backward;length_axis=profile-x;height_axis=extrusion")
         right = new Expressions.LiteralExpression { value = Common.number(factor) }
@@ -156,13 +153,12 @@ root {
         operands {
           opening
           new Selectors.PropertySelector {
-            property = "axioval:openings.area"
-            propertySet = "axioval:openings.quantities"
+            property = "axioval:property.opening-area"
             operator = "exists"
           }
           new Selectors.RelatedSelector {
             path { "axioval:relationship.voids:backward" }
-            selector = Common.type("axioval:openings.wall")
+            selector = Common.role("wall")
           }
         }
       }

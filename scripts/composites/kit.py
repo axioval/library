@@ -799,7 +799,8 @@ class Scene:
             "#12=IFCSIUNIT(*,.TIMEUNIT.,$,.SECOND.);",
             "#14=IFCDERIVEDUNITELEMENT(#6,3);",
             "#15=IFCDERIVEDUNITELEMENT(#12,-1);",
-            "#16=IFCDERIVEDUNIT((#14,#15),.VOLUMETRICFLOWRATEUNIT.,$,$);",
+            # Units have a name since IFC4.3.
+            f"#16=IFCDERIVEDUNIT((#14,#15),.VOLUMETRICFLOWRATEUNIT.,${',$' if self.schema.startswith('IFC4X3') else ''});",
             "#10=IFCUNITASSIGNMENT((#6,#7,#8,#9,#12,#16));",
             f"#11=IFCPROJECT('{guid(self.name)}',$,'{self.name}',$,$,$,$,(#5),#10);",
             *self._frame(),

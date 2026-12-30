@@ -305,6 +305,64 @@
           }
         },
         "parameters": {
+          "alignments": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with exits"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with a gap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "free street"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "sagging line"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "siding"
+                  }
+                }
+              ]
+            }
+          },
           "way": {
             "type": "stringList",
             "value": [
@@ -354,6 +412,64 @@
           ]
         },
         "parameters": {
+          "alignments": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with exits"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with a gap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "free street"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "sagging line"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "siding"
+                  }
+                }
+              ]
+            }
+          },
           "way": {
             "type": "stringList",
             "value": [
@@ -425,6 +541,64 @@
           }
         },
         "parameters": {
+          "alignments": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with exits"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with a gap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "free street"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "sagging line"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "siding"
+                  }
+                }
+              ]
+            }
+          },
           "way": {
             "type": "stringList",
             "value": [
@@ -492,6 +666,64 @@
               }
             }
           },
+          "alignments": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with exits"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with a gap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "free street"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "sagging line"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "siding"
+                  }
+                }
+              ]
+            }
+          },
           "way": {
             "type": "stringList",
             "value": [
@@ -533,6 +765,64 @@
                 "type": "string",
                 "value": "exit * of tunnel with a gap"
               }
+            }
+          },
+          "alignments": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with exits"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with a gap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "free street"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "sagging line"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "siding"
+                  }
+                }
+              ]
             }
           },
           "way": {
@@ -735,6 +1025,64 @@
           ]
         },
         "parameters": {
+          "alignments": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with exits"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with a gap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "free street"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "sagging line"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "siding"
+                  }
+                }
+              ]
+            }
+          },
           "way": {
             "type": "stringList",
             "value": [
@@ -765,6 +1113,64 @@
           }
         },
         "parameters": {
+          "alignments": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with exits"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with a gap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "free street"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "sagging line"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "siding"
+                  }
+                }
+              ]
+            }
+          },
           "way": {
             "type": "stringList",
             "value": [
@@ -808,6 +1214,64 @@
           }
         },
         "parameters": {
+          "alignments": {
+            "type": "selector",
+            "value": {
+              "kind": "anyOf",
+              "operands": [
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with exits"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "tunnel with a gap"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "free street"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "sagging line"
+                  }
+                },
+                {
+                  "kind": "property",
+                  "propertySet": "axioval:attributes",
+                  "property": "axioval:test.name",
+                  "operator": "equals",
+                  "value": {
+                    "type": "string",
+                    "value": "siding"
+                  }
+                }
+              ]
+            }
+          },
           "way": {
             "type": "stringList",
             "value": [

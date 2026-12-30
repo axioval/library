@@ -1,0 +1,169 @@
+/// How IFC2x3, IFC4 and IFC4.3 state the roles and properties of the vocabulary.
+amends "@mcs/Definitions.pkl"
+
+import "@mcs/Expressions.pkl"
+import "@mcs/Selectors.pkl"
+import "@mcs/adapters/Ifc.pkl" as ifc
+import "@ifc/versions/Ifc2x3.pkl" as ifc2x3
+import "@ifc/versions/Ifc4.pkl" as ifc4
+import "@ifc/versions/Ifc4x3.pkl" as ifc4x3
+import "@mcs/Values.pkl"
+
+import "../Common.pkl"
+
+schemaVersion = "0.4.0"
+
+package {
+  id = "axioval:mapping.ifc"
+  version = Common.version
+  name = Common.text("IFC mapping", "IFC-Zuordnung")
+  description = Common.text(
+    "How IFC models state the roles and properties of the Axioval vocabulary.",
+    "Wie IFC-Modelle die Rollen und Eigenschaften des Axioval-Vokabulars angeben."
+  )
+  repository = Common.repository
+  license = "Apache-2.0"
+  authors { "Axioval contributors" }
+}
+
+/// Every release calls these alike.
+local classes = new Mapping<String, String> {
+  ["wall"] = "IfcWall"
+  ["slab"] = "IfcSlab"
+  ["opening"] = "IfcOpeningElement"
+  ["door"] = "IfcDoor"
+  ["window"] = "IfcWindow"
+  ["railing"] = "IfcRailing"
+  ["stair-flight"] = "IfcStairFlight"
+  ["service"] = "IfcDistributionElement"
+  ["space"] = "IfcSpace"
+}
+
+objectTypes {
+  for (id_, class_ in classes) {
+    ["axioval:ifc.\(id_)"] {
+      name { default = class_ }
+      externalNames {
+        ifc.entityExternalName(ifc2x3.entityByName(class_))
+        ifc.entityExternalName(ifc4.entityByName(class_))
+        ifc.entityExternalName(ifc4x3.entityByName(class_))
+      }
+    }
+  }
+}
+
+local function everywhere(name_: String): Listing<ExternalName> = new {
+  ifc.name(ifc2x3.release, name_)
+  ifc.name(ifc4.release, name_)
+  ifc.name(ifc4x3.release, name_)
+}
+
+local truths = new Mapping<String, String> {
+  ["handicap-accessible"] = "HandicapAccessible"
+  ["compartmentation"] = "Compartmentation"
+  ["fire-exit"] = "FireExit"
+  ["smoke-stop"] = "SmokeStop"
+  ["self-closing"] = "SelfClosing"
+  ["protected-opening"] = "ProtectedOpening"
+}
+
+properties {
+  for (id_, name_ in truths) {
+    ["axioval:ifc.\(id_)"] {
+      name { default = name_ }
+      valueKind = "boolean"
+      externalNames = everywhere(name_)
+    }
+  }
+  ["axioval:ifc.fire-rating"] {
+    name { default = "FireRating" }
+    valueKind = "string"
+    externalNames = everywhere("FireRating")
+  }
+  ["axioval:ifc.predefined-type"] {
+    name { default = "PredefinedType" }
+    valueKind = "string"
+    externalNames = everywhere("PredefinedType")
+  }
+  ["axioval:ifc.overall-width"] {
+    name { default = "OverallWidth" }
+    valueKind = "quantity"
+    unitDimension = "length"
+    externalNames = everywhere("OverallWidth")
+  }
+  ["axioval:ifc.area"] {
+    name { default = "Area" }
+    valueKind = "quantity"
+    unitDimension = "area"
+    externalNames = everywhere("Area")
+  }
+}
+
+propertySets {
+  ["axioval:ifc.opening-quantities"] {
+    name { default = "Qto_OpeningElementBaseQuantities" }
+    externalNames = everywhere("Qto_OpeningElementBaseQuantities")
+  }
+}
+
+local function ofClass(id_: String): Selectors.EntityTypeSelector = Common.type("axioval:ifc.\(id_)")
+local function role(id_: String): Selectors.RoleSelector = Common.role(id_)
+/// In any property set, since models state these in sets of their own as well as in
+/// `Pset_…Common`.
+local function says(id_: String): Selectors.PropertySelector = Common.marked("axioval:ifc.\(id_)")
+local function reads(id_: String): Expressions.PropertyExpression = Common.reads("axioval:ifc.\(id_)")
+
+mappings {
+  new {
+    typeSystems {
+      ifc2x3.release.externalTypeSystem
+      ifc4.release.externalTypeSystem
+      ifc4x3.release.externalTypeSystem
+    }
+    roles {
+      for (id_, _ in classes) {
+        ["axioval:role.\(id_)"] { selector = ofClass(id_) }
+      }
+      ["axioval:role.handrail"] {
+        selector = Common.both(
+          role("railing"),
+          new Selectors.PropertySelector {
+            propertySet = "axioval:attributes"
+            property = "axioval:ifc.predefined-type"
+            operator = "equals"
+            value = new Values.StringValue { value = "HANDRAIL" }
+          }
+        )
+      }
+      ["axioval:role.fire-exit"] { selector = Common.both(role("door"), says("fire-exit")) }
+      ["axioval:role.smoke-door"] { selector = Common.both(role("door"), says("smoke-stop")) }
+      ["axioval:role.compartment-boundary"] {
+        selector = Common.both(Common.either(role("wall"), role("slab")), says("compartmentation"))
+      }
+      ["axioval:role.accessible-space"] {
+        selector = Common.both(role("space"), says("handicap-accessible"))
+      }
+      ["axioval:role.accessible-door"] {
+        selector = Common.both(role("door"), says("handicap-accessible"))
+      }
+    }
+    properties {
+      ["axioval:property.accessible"] { expression = reads("handicap-accessible") }
+      ["axioval:property.fire-rating"] { expression = reads("fire-rating") }
+      ["axioval:property.self-closing"] { expression = reads("self-closing") }
+      ["axioval:property.protected-opening"] { expression = reads("protected-opening") }
+      ["axioval:property.overall-width"] {
+        expression = new Expressions.PropertyExpression {
+          propertySet = "axioval:attributes"
+          property = "axioval:ifc.overall-width"
+        }
+      }
+      ["axioval:property.opening-area"] {
+        expression = new Expressions.PropertyExpression {
+          propertySet = "axioval:ifc.opening-quantities"
+          property = "axioval:ifc.area"
+        }
+      }
+    }
+  }
+}

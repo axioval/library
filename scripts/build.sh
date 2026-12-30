@@ -16,6 +16,7 @@ if [[ -n "${1:-}" && -n "${MCS_REVISION:-}${ENGINE_REVISION:-}" ]]; then
   echo "scripts/tools.env names unreleased tools; a release needs released ones" >&2
   exit 1
 fi
+axioval="${AXIOVAL:-axioval}"
 mkdir -p .tools
 if [[ -n "${MCS:-}" ]]; then
   mcs="$MCS"
@@ -29,6 +30,16 @@ elif [[ -n "${MCS_REVISION:-}" ]]; then
     git -C "$source" checkout --quiet FETCH_HEAD
     "$source/scripts/release.sh" ".tools/$MCS_REVISION" >/dev/null
   fi
+  # Its Pkl package is no more published than the tool. Pkl looks in its cache
+  # before it asks the web, and holds what it finds to the lock file.
+  for metadata in ".tools/$MCS_REVISION"/axioval.mcs@*; do
+    name="$(basename "$metadata")"
+    case "$name" in *.zip | *.sha256) continue ;; esac
+    cached="$HOME/.pkl/cache/package-2/axioval.github.io/mcs/$name"
+    mkdir -p "$cached"
+    cp -f "$metadata" "$cached/$name.json"
+    cp -f "$metadata.zip" "$cached/$name.zip"
+  done
 else
   mcs=".tools/mcs-$MCS_VERSION.pyz"
   if [[ ! -f "$mcs" ]]; then
@@ -54,22 +65,40 @@ python3 scripts/templates.py .tools/checks.json "$version" --check
 # Each composite finds what it should and nothing else.
 python3 scripts/composites/build.py --check
 python3 scripts/models/fall_protection.py --check
+python3 scripts/models/roles.py --check
 for ruleset in tests/composites/*/ruleset.json; do
   subject="$(dirname "$ruleset")"
-  "${AXIOVAL:-axioval}" test "$ruleset" \
+  "$axioval" test "$ruleset" \
     --definitions packages/templates/definitions.json \
     --definitions "$subject/definitions.json"
 done
 
 rm -rf dist
 mkdir dist
-python3 "$mcs" pack packages/templates "dist/templates-$version.mcs" >/dev/null
+# What the rulebooks use and the mappings state comes first.
+for name in templates vocabulary; do
+  python3 "$mcs" pack "packages/$name" "dist/$name-$version.mcs" >/dev/null
+done
+shared=(--definitions "dist/templates-$version.mcs" --definitions "dist/vocabulary-$version.mcs")
+mappings=()
+for folder in packages/mapping-*/; do
+  name="$(basename "$folder")"
+  python3 "$mcs" pack "packages/$name" "dist/$name-$version.mcs" >/dev/null
+  mappings+=(--definitions "dist/$name-$version.mcs")
+done
+
+# Each mapping recognises the same small building.
+for ruleset in tests/roles/*/ruleset.json; do
+  "$axioval" test "$ruleset" "${shared[@]}" "${mappings[@]}"
+done
+
 for manifest in packages/*/axioval.json; do
   name="$(basename "$(dirname "$manifest")")"
-  if [[ "$name" != templates ]]; then
-    python3 "$mcs" pack "packages/$name" "dist/$name-$version.mcs" \
-      --definitions "dist/templates-$version.mcs" >/dev/null
-    echo "$name: compiled, tests passed"
-  fi
+  [[ -f "dist/$name-$version.mcs" ]] && continue
+  python3 "$mcs" pack "packages/$name" "dist/$name-$version.mcs" \
+    "${shared[@]}" "${mappings[@]}" >/dev/null
+  # A rulebook names roles and properties, never a word of a format.
+  "$axioval" validate --neutral --ruleset "dist/$name-$version.mcs" "${shared[@]}"
+  echo "$name: compiled, tests passed"
 done
 (cd dist && sha256sum ./*.mcs | sed 's# \./# #' > SHA256SUMS && cat SHA256SUMS)

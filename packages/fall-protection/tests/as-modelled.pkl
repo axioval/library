@@ -1,12 +1,15 @@
 /// Floors, stairs and windows as modelled. Written by `scripts/models/fall_protection.py`.
 amends "@mcs/Tests.pkl"
 
+schemaVersion = "0.4.0"
+
 id = "as-modelled"
 name {
   default = "Floors, stairs and windows as modelled"
   translations { ["de"] = "Decken, Treppen und Fenster wie modelliert" }
 }
 models { new { path = "models/as-modelled.ifc" } }
+mappings { "axioval:mapping.ifc" }
 expect {
   ["flight-side-guarded"] {
     failed {

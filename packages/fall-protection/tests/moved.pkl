@@ -1,12 +1,15 @@
 /// The same building far from the origin. Written by `scripts/models/fall_protection.py`.
 amends "@mcs/Tests.pkl"
 
+schemaVersion = "0.4.0"
+
 id = "moved"
 name {
   default = "The same building far from the origin"
   translations { ["de"] = "Dasselbe Gebäude weit vom Ursprung" }
 }
 models { new { path = "models/moved.ifc" } }
+mappings { "axioval:mapping.ifc" }
 expect {
   ["flight-side-guarded"] {
     failed {

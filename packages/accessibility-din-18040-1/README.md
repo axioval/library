@@ -12,9 +12,10 @@ has not been compared, so these rules make no statement about it.
 | `meeting-two-wheelchairs-1800` | spaces assigned to this case | a free area of 1.80 m by 1.80 m |
 | `straight-route-1200` | spaces assigned to this case | a width of 1.20 m |
 | `accessible-door-clear-opening-900` | doors marked accessible, or assigned | a clear width of 0.90 m |
-| `accessible-door-intent` | doors assigned to an accessible route | `HandicapAccessible` |
+| `accessible-door-intent` | doors assigned to an accessible route | to be marked accessible |
 
-Marked accessible means `HandicapAccessible` in the model. Whether people meet or
+What counts as marked is told by the mapping supplied with the model; in IFC it is
+`HandicapAccessible`. Whether people meet or
 turn somewhere is not in a model, so those cases are assigned by a classification
 in the system `DIN 18040-1:2010-10 / Axioval applicability profile`:
 `movement-area.turning-maneuvering`, `movement-area.meeting-wheelchair-person`,
@@ -33,7 +34,8 @@ Technische Baubestimmungen (MVV TB 2025/1) mit Datum nennt. Nach dem Verzeichnis
 Verlags, gelesen am 2026-12-29, ist sie durch DIN 18040-1:2027-01 ersetzt. Deren Text
 wurde nicht verglichen; zu ihr sagen diese Regeln nichts aus.
 
-Als barrierefrei gilt, was im Modell `HandicapAccessible` trägt. Ob sich Menschen
+Was als barrierefrei gekennzeichnet gilt, sagt die Zuordnung, die mit dem Modell
+angegeben wird; in IFC ist es `HandicapAccessible`. Ob sich Menschen
 begegnen oder wenden, steht in keinem Modell; diese Fälle ordnet ein Projekt über
 die oben genannten Klassifikationscodes zu. Die Maße verweisen auf die Abschnitte
 4.3.2 und 4.3.3.2 der DIN 18040-1:2010-10. Die Höhe von 2,00 m und der Abzug von

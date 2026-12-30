@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "0.4.0",
+  "id": "citygml",
+  "name": {
+    "default": "Roles in citygml"
+  },
+  "models": [
+    {
+      "path": "models/citygml.gml"
+    }
+  ],
+  "mappings": [
+    "axioval:mapping.city"
+  ],
+  "expect": {
+    "role-accessible-space": {
+      "notEvaluated": [
+        "citygml:citygml.gml/_2A2d75YHWVIZmYVlgX8P1_"
+      ]
+    },
+    "role-compartment-boundary": {
+      "notEvaluated": [
+        "citygml:citygml.gml/_0B87BivPhwnpSegj4k-sO9",
+        "citygml:citygml.gml/_0TytyZRo3Immj271XBxMM_",
+        "citygml:citygml.gml/_1LsaIi-ocjiYUqYfBOINyB",
+        "citygml:citygml.gml/_2aQiDalbMxquNbrNcDxR7g"
+      ]
+    },
+    "role-railing": {
+      "failed": [
+        "citygml:citygml.gml/_33i5cK4aWR0E3rEd0Nvb-p"
+      ]
+    },
+    "role-slab": {
+      "failed": [
+        "citygml:citygml.gml/_0B87BivPhwnpSegj4k-sO9",
+        "citygml:citygml.gml/_1EY-36cXrYSR4r647xQ9kF"
+      ],
+      "notEvaluated": [
+        "citygml:citygml.gml/_0TytyZRo3Immj271XBxMM_"
+      ]
+    },
+    "role-space": {
+      "failed": [
+        "citygml:citygml.gml/_2A2d75YHWVIZmYVlgX8P1_",
+        "citygml:citygml.gml/_3wU3SXgUe3kxsnEuGoMOD7"
+      ]
+    },
+    "role-wall": {
+      "failed": [
+        "citygml:citygml.gml/_1LsaIi-ocjiYUqYfBOINyB",
+        "citygml:citygml.gml/_2aQiDalbMxquNbrNcDxR7g",
+        "citygml:citygml.gml/_2w7DIW7LZ1k9atWVQOlVCL"
+      ],
+      "notEvaluated": [
+        "citygml:citygml.gml/_0TytyZRo3Immj271XBxMM_"
+      ]
+    },
+    "reads-accessible": {
+      "notEvaluated": [
+        "citygml:citygml.gml/_2A2d75YHWVIZmYVlgX8P1_"
+      ]
+    },
+    "reads-fire-rating": {
+      "failed": [
+        "citygml:citygml.gml/_1LsaIi-ocjiYUqYfBOINyB"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+/// The walls of a building in a city model, which has no doors and openings of its own.
+amends "@mcs/Tests.pkl"
+
+schemaVersion = "0.4.0"
+
+id = "city-model"
+name {
+  default = "Walls of a building in a city model"
+  translations { ["de"] = "Wände eines Gebäudes in einem Stadtmodell" }
+}
+models { new { path = "models/district.city.json" } }
+mappings { "axioval:mapping.city" }
+expect {
+  ["boundary-has-fire-rating"] { failed { "cityjson:district.city.json/unrated-wall" } }
+  // No mapping gives a city model doors or openings.
+  for (rule in new Listing {
+    "boundary-door-has-fire-rating"
+    "boundary-door-rating"
+    "boundary-door-self-closing"
+    "boundary-opening-protected"
+    "example-exit-width-900"
+    "smoke-door-self-closing"
+  }) {
+    [rule] { notEvaluated { "models/district.city.json" } }
+  }
+}
