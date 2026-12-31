@@ -174,6 +174,103 @@ roles {
     kindOf { "axioval:role.door" }
     objectKind = "door"
   }
+  ["axioval:role.column"] {
+    name = Common.text("Column", "Stütze")
+    description = Common.text(
+      "An upright, slender element that carries load down, whatever its section: a column, a post of a frame. A wall, a pile in the ground and a railing's post are none.",
+      "Ein aufrechtes, schlankes Bauteil, das Last nach unten trägt, gleich mit welchem Querschnitt: eine Stütze, ein Stiel eines Rahmens. Eine Wand, ein Pfahl im Boden und ein Geländerpfosten sind keine."
+    )
+    objectKind = "physical"
+  }
+  ["axioval:role.beam"] {
+    name = Common.text("Beam", "Träger")
+    description = Common.text(
+      "A lying or slightly sloping, slender element that carries load across a span: a beam, a joist, a lintel. A slab, a brace and a rail are none.",
+      "Ein liegendes oder leicht geneigtes, schlankes Bauteil, das Last über eine Spannweite trägt: ein Balken, ein Unterzug, ein Sturz. Eine Decke, eine Aussteifung und ein Holm sind keiner."
+    )
+    objectKind = "physical"
+  }
+  ["axioval:role.footing"] {
+    name = Common.text("Footing", "Fundament")
+    description = Common.text(
+      "A part of the foundation that spreads load onto the ground: a strip, a pad, a pile cap. A pile, and a base slab one stands on, are none.",
+      "Ein Teil der Gründung, der Last auf den Boden verteilt: ein Streifen, ein Einzelfundament, eine Pfahlkopfplatte. Ein Pfahl und eine Bodenplatte, auf der man steht, sind keines."
+    )
+    objectKind = "physical"
+  }
+  ["axioval:role.stair"] {
+    name = Common.text("Stair", "Treppe")
+    description = Common.text(
+      "A whole stair from one floor to another, with its flights and landings or as a single body. One flight of it is none.",
+      "Eine ganze Treppe von einem Geschoss zum anderen, mit ihren Läufen und Podesten oder als ein Körper. Ein einzelner Lauf ist keine."
+    )
+    objectKind = "stair"
+  }
+  ["axioval:role.ramp"] {
+    name = Common.text("Ramp", "Rampe")
+    description = Common.text(
+      "A whole ramp for people or vehicles, with its flights and landings or as a single body. One flight of it is none.",
+      "Eine ganze Rampe für Menschen oder Fahrzeuge, mit ihren Läufen und Podesten oder als ein Körper. Ein einzelner Lauf ist keine."
+    )
+    objectKind = "ramp"
+  }
+  ["axioval:role.ramp-flight"] {
+    name = Common.text("Ramp flight", "Rampenlauf")
+    description = Common.text(
+      "An unbroken sloping stretch between two floors or landings. The whole ramp and its landings are none.",
+      "Ein ununterbrochenes geneigtes Stück zwischen zwei Geschossen oder Podesten. Die ganze Rampe und ihre Podeste sind keiner."
+    )
+    objectKind = "rampFlight"
+  }
+  ["axioval:role.covering"] {
+    name = Common.text("Covering", "Belag oder Bekleidung")
+    description = Common.text(
+      "A layer laid on or hung from another element: a floor finish, a cladding, a suspended ceiling, a skirting, an insulation. The element that carries it is none.",
+      "Eine Schicht, die auf einem anderen Bauteil liegt oder daran hängt: ein Bodenbelag, eine Bekleidung, eine abgehängte Decke, eine Sockelleiste, eine Dämmung. Das Bauteil, das sie trägt, ist keine."
+    )
+    objectKind = "physical"
+  }
+  ["axioval:role.service-run"] {
+    name = Common.text("Duct, pipe or cable run", "Kanal, Rohr oder Kabelstrecke")
+    description = Common.text(
+      "A length of duct, pipe or cable, or of what carries cables, between two other parts of the services. A bend, a valve and a device are none.",
+      "Ein Stück Kanal, Rohr oder Kabel, oder ein Stück Kabelträger, zwischen zwei anderen Teilen der Haustechnik. Ein Bogen, ein Ventil und ein Gerät sind keines."
+    )
+    kindOf { "axioval:role.service" }
+    objectKind = "physical"
+  }
+  ["axioval:role.service-fitting"] {
+    name = Common.text("Fitting", "Formstück")
+    description = Common.text(
+      "What joins lengths of duct, pipe or cable carrier, or changes their direction or size: a bend, a branch, a reducer, a junction box. A valve, a damper and a device are none.",
+      "Was Stücke von Kanälen, Rohren oder Kabelträgern verbindet oder ihre Richtung oder Größe ändert: ein Bogen, ein Abzweig, ein Übergang, eine Abzweigdose. Ein Ventil, eine Klappe und ein Gerät sind keines."
+    )
+    kindOf { "axioval:role.service" }
+    objectKind = "physical"
+  }
+  ["axioval:role.earthworks-fill"] {
+    name = Common.text("Earthworks fill", "Erdauftrag")
+    description = Common.text(
+      "Ground placed and shaped by the works: an embankment, a backfill, a layer of subgrade. A cut and the ground as it was found are none.",
+      "Boden, den die Bauarbeiten einbringen und formen: ein Damm, eine Hinterfüllung, eine Schicht des Unterbaus. Ein Abtrag und der vorgefundene Boden sind keiner."
+    )
+    objectKind = "physical"
+  }
+  ["axioval:role.storey"] {
+    name = Common.text("Storey", "Geschoss")
+    description = Common.text(
+      "A level of a building with what stands on it. A part of a level, a space and a zone are none.",
+      "Eine Ebene eines Gebäudes mit allem, was auf ihr steht. Ein Teil einer Ebene, ein Raum und eine Zone sind keines."
+    )
+    objectKind = "storey"
+  }
+  ["axioval:role.building"] {
+    name = Common.text("Building", "Gebäude")
+    description = Common.text(
+      "A building as a whole. A part or wing the model states as one, the site and a storey are none.",
+      "Ein Gebäude als Ganzes. Ein Teil oder Flügel, den das Modell als solchen angibt, das Grundstück und ein Geschoss sind keines."
+    )
+  }
 }
 
 properties {
@@ -223,5 +320,64 @@ properties {
     )
     valueKind = "quantity"
     unitDimension = "area"
+  }
+  ["axioval:property.overall-height"] {
+    name = Common.text("Overall height", "Gesamthöhe")
+    description = Common.text(
+      "The height of a door or window over its frame.",
+      "Die Höhe einer Tür oder eines Fensters über den Rahmen."
+    )
+    valueKind = "quantity"
+    unitDimension = "length"
+  }
+  ["axioval:property.external"] {
+    name = Common.text("External", "Außenliegend")
+    description = Common.text(
+      "Whether the element faces the outside of the building.",
+      "Ob das Bauteil an die Außenseite des Gebäudes grenzt."
+    )
+    valueKind = "boolean"
+  }
+  ["axioval:property.thickness"] {
+    name = Common.text("Stated thickness", "Angegebene Dicke")
+    description = Common.text(
+      "The thickness the model states for a wall, through it, or for a slab, from its underside to its top.",
+      "Die Dicke, die das Modell für eine Wand angibt, quer durch sie, oder für eine Decke, von der Unterseite bis zur Oberseite."
+    )
+    valueKind = "quantity"
+    unitDimension = "length"
+  }
+  ["axioval:property.exposure-class"] {
+    name = Common.text("Exposure class", "Expositionsklasse")
+    description = Common.text(
+      "The classes of exposure of a concrete element as the model writes them, such as `XC4, XF1`.",
+      "Die Expositionsklassen eines Betonbauteils, wie das Modell sie schreibt, etwa `XC4, XF1`."
+    )
+    valueKind = "string"
+  }
+  ["axioval:property.nominal-cover"] {
+    name = Common.text("Nominal cover", "Nennmaß der Betondeckung")
+    description = Common.text(
+      "The concrete cover of the reinforcement to be built, with what is allowed for deviation.",
+      "Die auszuführende Betondeckung der Bewehrung, mit dem Vorhaltemaß."
+    )
+    valueKind = "quantity"
+    unitDimension = "length"
+  }
+  ["axioval:property.prestressed"] {
+    name = Common.text("Prestressed", "Vorgespannt")
+    description = Common.text(
+      "Whether a concrete element is prestressed, before or after its concrete hardens.",
+      "Ob ein Betonbauteil vorgespannt ist, vor oder nach dem Erhärten des Betons."
+    )
+    valueKind = "boolean"
+  }
+  ["axioval:property.soil-class"] {
+    name = Common.text("Soil class", "Bodenklasse")
+    description = Common.text(
+      "The class or group of a soil as the model writes it, in the system the project uses.",
+      "Die Klasse oder Gruppe eines Bodens, wie das Modell sie schreibt, nach der Einteilung des Projekts."
+    )
+    valueKind = "string"
   }
 }

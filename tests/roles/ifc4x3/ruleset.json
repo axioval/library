@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "0.4.0",
+  "package": {
+    "id": "axioval:test.roles.ifc4x3",
+    "name": {
+      "default": "Test of the mappings"
+    },
+    "version": "0.0.0",
+    "authors": []
+  },
+  "definitionPackages": [
+    "axioval:library.templates",
+    "axioval:vocabulary"
+  ],
+  "root": {
+    "id": "roles",
+    "name": {
+      "default": "Roles"
+    },
+    "rules": [
+      {
+        "id": "role-earthworks-fill",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-earthworks-fill"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.earthworks-fill"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

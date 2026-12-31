@@ -29,7 +29,7 @@ HAS: dict[str, list[str]] = {
     "curtain wall": [],
     "slab": ["slab"],
     "compartment slab": ["slab", "compartment-boundary"],
-    "covering": [],
+    "covering": ["covering"],
     "railing": ["railing"],
     "room": ["space"],
     "accessible room": ["space", "accessible-space"],
@@ -41,8 +41,19 @@ HAS: dict[str, list[str]] = {
     "window": ["window"],
     "handrail": ["railing", "handrail"],
     "stair flight": ["stair-flight"],
-    "stair": [],
-    "pipe": ["service"],
+    "stair": ["stair"],
+    "ramp flight": ["ramp-flight"],
+    "ramp": ["ramp"],
+    "column": ["column"],
+    "beam": ["beam"],
+    "footing": ["footing"],
+    "fill": ["earthworks-fill"],
+    "pipe": ["service", "service-run"],
+    "bend": ["service", "service-fitting"],
+    "boiler": ["service"],
+    "storey": ["storey"],
+    "building": ["building"],
+    "wing": [],
     "chair": [],
     "wall that answers with a word": ["wall"],
     "element without a class": [],
@@ -50,16 +61,24 @@ HAS: dict[str, list[str]] = {
 #: A city model states these as faces of the building, or not at all.
 ONLY_IFC = {
     "opening", "door", "accessible door", "fire exit", "smoke door", "window", "handrail",
-    "stair flight", "stair", "pipe", "chair", "wall that answers with a word",
+    "stair flight", "stair", "ramp flight", "ramp", "footing", "fill", "pipe", "bend", "boiler", "chair",
+    "wall that answers with a word",
 }  # fmt: skip
-#: IFC has no element whose class is left out.
-ONLY_CITY = {"element without a class"}
-CITY_ROLES = {"wall", "slab", "railing", "space", "accessible-space", "compartment-boundary"}
-ROLES = sorted({role for roles in HAS.values() for role in roles})
+#: IFC has no element whose class is left out, and says of a part of a building that it is one
+#: by an attribute.
+ONLY_CITY = {"element without a class", "wing"}
+CITY_ROLES = {
+    "wall", "slab", "column", "beam", "railing", "space", "accessible-space", "compartment-boundary", "storey", "building",
+}  # fmt: skip
+#: Has a class since IFC4.3.
+ONLY_IFC4X3 = "earthworks-fill"
+ROLES = sorted({role for roles in HAS.values() for role in roles} - {ONLY_IFC4X3})
+#: What is no physical element. A city model has a building as a body.
+NOT_PHYSICAL = {"room", "accessible room", "opening", "storey"}
 
 #: What cannot be told, by the format: the roles left open.
 OPEN_IFC = {"wall that answers with a word": ["compartment-boundary"]}
-OPEN_CITYJSON = {"element without a class": ["wall", "slab", "compartment-boundary"]}
+OPEN_CITYJSON = {"element without a class": ["wall", "slab", "column", "beam", "compartment-boundary"]}
 
 #: CityGML states no truth values, so a mark there is a number and cannot be read as one.
 OPEN_CITYGML = OPEN_CITYJSON | {
@@ -71,6 +90,8 @@ OPEN_CITYGML = OPEN_CITYJSON | {
 
 #: What objects state, by the names IFC has for it.
 STATES: dict[str, dict[str, Any]] = {
+    "wall": {"IsExternal": True},
+    "column": {"ExposureClass": "XC4, XF1", "ConcreteCover": ("IFCPOSITIVELENGTHMEASURE", 0.035)},
     "compartment wall": {"Compartmentation": True, "FireRating": "REI 90"},
     "wall said to bound nothing": {"Compartmentation": False},
     "compartment slab": {"Compartmentation": True},
@@ -89,9 +110,15 @@ READS: dict[str, tuple[dict[str, Any], list[str]]] = {
     "self-closing": ({"type": "boolean", "value": True}, ["smoke door"]),
     "protected-opening": ({"type": "boolean", "value": True}, ["opening"]),
     "overall-width": ({"type": "quantity", "value": 1.01, "unit": "m"}, ["door", "accessible door", "fire exit", "smoke door"]),
+    "overall-height": ({"type": "quantity", "value": 2.1, "unit": "m"}, ["door", "accessible door", "fire exit", "smoke door"]),
+    "external": ({"type": "boolean", "value": True}, ["wall"]),
+    "exposure-class": ({"type": "string", "value": "XC4, XF1"}, ["column"]),
+    "nominal-cover": ({"type": "quantity", "value": 0.035, "unit": "m"}, ["column"]),
+    "thickness": ({"type": "quantity", "value": 0.24, "unit": "m"}, ["wall", "slab"]),
     "opening-area": ({"type": "quantity", "value": 2.25, "unit": "m2"}, ["opening"]),
 }
 CITY_READS = {"accessible", "fire-rating"}
+CITY_STATES = {"Compartmentation", "FireRating", "HandicapAccessible"}
 
 IFC = {"ifc2x3": "IFC2X3", "ifc4": "IFC4", "ifc4x3": "IFC4X3_ADD2"}
 #: The class of each object, and what follows its body in each release.
@@ -104,7 +131,17 @@ CLASSES = {
     "handrail": ("IfcRailing", "$,.HANDRAIL.", "$,.HANDRAIL."),
     "stair flight": ("IfcStairFlight", "$,$,$,$,$", "$,$,$,$,$,$"),
     "stair": ("IfcStair", "$,.STRAIGHT_RUN_STAIR.", "$,.STRAIGHT_RUN_STAIR."),
+    "ramp flight": ("IfcRampFlight", "$", "$,$"),
+    "ramp": ("IfcRamp", "$,.STRAIGHT_RUN_RAMP.", "$,.STRAIGHT_RUN_RAMP."),
+    "column": ("IfcColumn", "$", "$,$"),
+    "beam": ("IfcBeam", "$", "$,$"),
+    "footing": ("IfcFooting", "$,.STRIP_FOOTING.", "$,.STRIP_FOOTING."),
+    "fill": ("IfcEarthworksFill", "", "$,.EMBANKMENT."),
     "pipe": ("IfcFlowSegment", "$", "$"),
+    "bend": ("IfcFlowFitting", "$", "$"),
+    "boiler": ("IfcEnergyConversionDevice", "$", "$"),
+    "storey": ("IfcBuildingStorey", "$,.ELEMENT.,0.", "$,.ELEMENT.,0."),
+    "building": ("IfcBuilding", "$,.ELEMENT.,$,$,$", "$,.ELEMENT.,$,$,$"),
     "chair": ("IfcFurnishingElement", "$", "$"),
 }
 
@@ -124,15 +161,24 @@ def described(name: str) -> tuple[str, str, str]:
 def ifc(release: str) -> tuple[str, dict[str, str]]:
     scene = kit.Scene("roles", schema=IFC[release])
     for name in HAS:
-        if name in ONLY_CITY:
+        if name in ONLY_CITY or (name == "fill" and release != "ifc4x3"):
             continue
         kind, old, new = described(name)
         scene.put(kind, name, None, old if release == "ifc2x3" else new)
         if name in STATES:
             scene.states(name, **STATES[name])
-    area = scene.add("IFCQUANTITYAREA('Area',$,$,2.25" + ("" if release == "ifc2x3" else ",$") + ")")
-    whole = scene.add(f"IFCELEMENTQUANTITY('{scene.guid('quantities')}',$,'Qto_OpeningElementBaseQuantities',$,$,(#{area}))")
-    scene.add(f"IFCRELDEFINESBYPROPERTIES('{scene.guid('takes')}',$,$,$,(#{scene.ids['opening']}),#{whole})")
+    end = ")" if release == "ifc2x3" else ",$)"
+    # What goes through a slab is its depth; its width lies in its plane.
+    for name, of, quantities in (
+        ("opening", "OpeningElement", [("AREA", "Area", 2.25)]),
+        ("wall", "Wall", [("LENGTH", "Width", 0.24)]),
+        ("slab", "Slab", [("LENGTH", "Width", 5.0), ("LENGTH", "Depth", 0.24)]),
+    ):
+        taken = [scene.add(f"IFCQUANTITY{kind}('{called}',$,$,{much}{end}") for kind, called, much in quantities]
+        listed = ",".join(f"#{one}" for one in taken)
+        suffix = "" if name == "opening" else f" of {name}"
+        whole = scene.add(f"IFCELEMENTQUANTITY('{scene.guid('quantities' + suffix)}',$,'Qto_{of}BaseQuantities',$,$,({listed}))")
+        scene.add(f"IFCRELDEFINESBYPROPERTIES('{scene.guid('takes' + suffix)}',$,$,$,(#{scene.ids[name]}),#{whole})")
     return scene.write(), {name: scene.guid(name) for name in scene.ids}
 
 
@@ -140,6 +186,8 @@ def placed(name: str) -> tuple[str, str | None]:
     """The type and class of an object of a city model."""
     if "room" in name:
         return "BuildingRoom", None
+    if name in ("storey", "building", "wing"):
+        return {"storey": "BuildingStorey", "building": "Building", "wing": "BuildingPart"}[name], None
     if name == "railing":
         return "BuildingInstallation", "railing"
     if name == "element without a class":
@@ -148,11 +196,13 @@ def placed(name: str) -> tuple[str, str | None]:
 
 
 def city_objects() -> list[tuple[str, str, dict[str, Any]]]:
+    """What the building holds."""
     objects = []
     for name in HAS:
-        if name not in ONLY_IFC:
+        if name not in ONLY_IFC | {"building"}:
             kind, of = placed(name)
-            objects.append((name, kind, ({"class": of} if of else {}) | STATES.get(name, {})))
+            states = {key: of for key, of in STATES.get(name, {}).items() if key in CITY_STATES}
+            objects.append((name, kind, ({"class": of} if of else {}) | states))
     return objects
 
 
@@ -166,7 +216,7 @@ def cityjson() -> tuple[str, dict[str, str]]:
         | {ids[name]: {"type": kind, "parents": ["building"], "attributes": states} for name, kind, states in city_objects()},
         "vertices": [],
     }
-    return json.dumps(document, indent=1) + "\n", ids
+    return json.dumps(document, indent=1) + "\n", ids | {"building": "building"}
 
 
 def citygml() -> tuple[str, dict[str, str]]:
@@ -175,6 +225,8 @@ def citygml() -> tuple[str, dict[str, str]]:
     parts = []
     for name, kind, states in city_objects():
         inside = kind[0].lower() + kind[1:]
+        if kind == "BuildingStorey":
+            inside, kind = "buildingSubdivision", "Storey"
         prefix = "bldg"
         generic = "".join(
             f"<c:genericAttribute><gen:{'Int' if isinstance(of, bool) else 'String'}Attribute><gen:name>{key}</gen:name>"
@@ -191,7 +243,7 @@ def citygml() -> tuple[str, dict[str, str]]:
         ' xmlns:gml="http://www.opengis.net/gml/3.2">\n<c:cityObjectMember><bldg:Building gml:id="building">\n'
         + "".join(parts)
         + "</bldg:Building></c:cityObjectMember>\n</c:CityModel>\n"
-    ), ids
+    ), ids | {"building": "building"}
 
 
 #: Holds for nothing, so that a rule finds every object it applies to.
@@ -204,6 +256,15 @@ NEVER = {
         "right": {"kind": "literal", "value": {"type": "integer", "value": 1}},
     },
 }
+
+
+#: A rule for the neutral kind every element has, whatever its role.
+KIND = "kind-physical"
+
+
+def rules_of(roles: list[str]) -> set[str]:
+    """What is checked beside the roles: not for the one role of IFC4.3 alone."""
+    return {KIND} if len(roles) > 1 else set()
 
 
 def package(suffix: str = "") -> dict[str, Any]:
@@ -225,6 +286,8 @@ def ruleset(roles: list[str], reads: list[str], suffix: str) -> dict[str, Any]:
         rule(f"reads-{name}", {"kind": "property", "property": f"axioval:property.{name}", "operator": "equals", "value": READS[name][0]})
         for name in reads
     ]
+    if KIND in rules_of(roles):
+        rules.append(rule(KIND, {"kind": "objectKind", "objectKind": "physical"}))
     return {
         "schemaVersion": FORMAT,
         "package": package(suffix),
@@ -246,6 +309,8 @@ def test(identity: str, path: str, mapping: str, ids: dict[str, str], undecided:
         }
         for name in reads
     }
+    if KIND in rules_of(roles):
+        expect[KIND] = {"failed": sorted(of for name, of in ids.items() if name not in NOT_PHYSICAL | ({"building"} if mapping.endswith("ifc") else set()))}
     return {
         "schemaVersion": FORMAT,
         "id": identity,
@@ -267,6 +332,12 @@ def files() -> dict[Path, str]:
         model, ids = ifc(release)
         found[TESTS / f"ifc/tests/models/{release}.ifc"] = model
         found[TESTS / f"ifc/tests/{release}.json"] = written(test(release, f"{release}.ifc", "axioval:mapping.ifc", ids, OPEN_IFC, *of_ifc))
+    # A role a release has no class for is not evaluated in its models at all.
+    fill = ([ONLY_IFC4X3], [])
+    model, ids = ifc("ifc4x3")
+    found[TESTS / "ifc4x3/ruleset.json"] = written(ruleset(*fill, ".ifc4x3"))
+    found[TESTS / "ifc4x3/tests/models/ifc4x3.ifc"] = model
+    found[TESTS / "ifc4x3/tests/ifc4x3.json"] = written(test("ifc4x3", "ifc4x3.ifc", "axioval:mapping.ifc", ids, {}, *fill))
     for name, end, make, undecided in (("cityjson", "city.json", cityjson, OPEN_CITYJSON), ("citygml", "gml", citygml, OPEN_CITYGML)):
         model, ids = make()
         # An object of a city model is named within its file.

@@ -18,6 +18,27 @@
         "citygml:citygml.gml/_2A2d75YHWVIZmYVlgX8P1_"
       ]
     },
+    "role-beam": {
+      "failed": [
+        "citygml:citygml.gml/_3-qYOLjpuuymhXjUQHoPbV"
+      ],
+      "notEvaluated": [
+        "citygml:citygml.gml/_0TytyZRo3Immj271XBxMM_"
+      ]
+    },
+    "role-building": {
+      "failed": [
+        "citygml:citygml.gml/building"
+      ]
+    },
+    "role-column": {
+      "failed": [
+        "citygml:citygml.gml/_3zaiH1LhTnvlaCJVvBr4wa"
+      ],
+      "notEvaluated": [
+        "citygml:citygml.gml/_0TytyZRo3Immj271XBxMM_"
+      ]
+    },
     "role-compartment-boundary": {
       "notEvaluated": [
         "citygml:citygml.gml/_0B87BivPhwnpSegj4k-sO9",
@@ -46,6 +67,11 @@
         "citygml:citygml.gml/_3wU3SXgUe3kxsnEuGoMOD7"
       ]
     },
+    "role-storey": {
+      "failed": [
+        "citygml:citygml.gml/_2xoF743SslFAGR13ne_ujm"
+      ]
+    },
     "role-wall": {
       "failed": [
         "citygml:citygml.gml/_1LsaIi-ocjiYUqYfBOINyB",
@@ -64,6 +90,23 @@
     "reads-fire-rating": {
       "failed": [
         "citygml:citygml.gml/_1LsaIi-ocjiYUqYfBOINyB"
+      ]
+    },
+    "kind-physical": {
+      "failed": [
+        "citygml:citygml.gml/_0B87BivPhwnpSegj4k-sO9",
+        "citygml:citygml.gml/_0TytyZRo3Immj271XBxMM_",
+        "citygml:citygml.gml/_1EY-36cXrYSR4r647xQ9kF",
+        "citygml:citygml.gml/_1LsaIi-ocjiYUqYfBOINyB",
+        "citygml:citygml.gml/_2aQiDalbMxquNbrNcDxR7g",
+        "citygml:citygml.gml/_2gWZaDG87XngtW6nnUwQz9",
+        "citygml:citygml.gml/_2w7DIW7LZ1k9atWVQOlVCL",
+        "citygml:citygml.gml/_3-qYOLjpuuymhXjUQHoPbV",
+        "citygml:citygml.gml/_33i5cK4aWR0E3rEd0Nvb-p",
+        "citygml:citygml.gml/_3IpBwUtqWijr9ldnsrBmTA",
+        "citygml:citygml.gml/_3wtDdaHX5VNrdZWNd3kYwl",
+        "citygml:citygml.gml/_3zaiH1LhTnvlaCJVvBr4wa",
+        "citygml:citygml.gml/building"
       ]
     }
   }

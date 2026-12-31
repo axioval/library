@@ -10,7 +10,8 @@ axioval check --model district.city.json --mapping mapping-city-0.4.0.mcs …
 | Role | Recognised by |
 | --- | --- |
 | space | `BuildingRoom` |
-| wall, slab | a `BuildingConstructiveElement` of the class `wall` or `slab` |
+| building, storey | `Building`, `BuildingStorey`; a `BuildingPart` is no building |
+| wall, slab, column, beam | a `BuildingConstructiveElement` of the class `wall`, `slab`, `column` or `beam` |
 | railing | a `BuildingInstallation` of the class `railing` |
 | compartment boundary, accessible space | the attributes `Compartmentation` and `HandicapAccessible` |
 
@@ -28,9 +29,11 @@ Not stated, and so not evaluated in a city model:
 | --- | --- |
 | door, window, accessible door, fire exit, smoke door | faces of the building, no objects of their own |
 | opening, protected opening, opening area | no object; a wall's faces show the hole |
-| handrail, stair flight | no class of either tells them from a railing or a stair |
-| service | installations and equipment have no common class |
-| self-closing, overall width | properties of doors |
+| handrail, stair, ramp and their flights | no class of either tells them from a railing or from one another |
+| footing, covering, earthworks fill | no common word for them |
+| service, runs and fittings | installations and equipment have no common class |
+| self-closing, overall width and height | properties of doors |
+| external, thickness, exposure class, nominal cover, prestressed, soil class | no attribute for them |
 
 ## Deutsch
 

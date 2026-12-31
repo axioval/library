@@ -53,6 +53,108 @@
         }
       },
       {
+        "id": "role-beam",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-beam"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.beam"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-building",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-building"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.building"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-column",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-column"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.column"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "role-compartment-boundary",
         "definitionId": "axioval:template.expression",
         "name": {
@@ -189,6 +291,40 @@
         }
       },
       {
+        "id": "role-storey",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-storey"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.storey"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "role-wall",
         "definitionId": "axioval:template.expression",
         "name": {
@@ -275,6 +411,40 @@
             "type": "string",
             "value": "REI 90"
           }
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "kind-physical",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "kind-physical"
+        },
+        "applicability": {
+          "kind": "objectKind",
+          "objectKind": "physical"
         },
         "parameters": {
           "requirement": {

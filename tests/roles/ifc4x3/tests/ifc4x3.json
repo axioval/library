@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0.4.0",
+  "id": "ifc4x3",
+  "name": {
+    "default": "Roles in ifc4x3"
+  },
+  "models": [
+    {
+      "path": "models/ifc4x3.ifc"
+    }
+  ],
+  "mappings": [
+    "axioval:mapping.ifc"
+  ],
+  "expect": {
+    "role-earthworks-fill": {
+      "failed": [
+        "3kWrWEKJUUvuQCSHgdKSdh"
+      ]
+    }
+  }
+}

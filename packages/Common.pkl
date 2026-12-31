@@ -28,7 +28,7 @@ templates = new RuleSets.PinnedDefinitions {
 vocabulary = new RuleSets.PinnedDefinitions {
   id = "axioval:vocabulary"
   version = module.version
-  digest = "sha256:c8ea001b26f919f767668eb4a808e15630096d16134c5746d2f9865eb11261cb"
+  digest = "sha256:cbf33b40e4ff5f0727c13778dadc51aaad53c7f6185420bf841baf903dcf7ae1"
 }
 
 function text(en: String, de: String): Types.LocalizedText = new {

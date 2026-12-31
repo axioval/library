@@ -18,6 +18,27 @@
         "cityjson:cityjson.city.json/2A2d75YHWVIZmYVlgX8P1_"
       ]
     },
+    "role-beam": {
+      "failed": [
+        "cityjson:cityjson.city.json/3$qYOLjpuuymhXjUQHoPbV"
+      ],
+      "notEvaluated": [
+        "cityjson:cityjson.city.json/0TytyZRo3Immj271XBxMM_"
+      ]
+    },
+    "role-building": {
+      "failed": [
+        "cityjson:cityjson.city.json/building"
+      ]
+    },
+    "role-column": {
+      "failed": [
+        "cityjson:cityjson.city.json/3zaiH1LhTnvlaCJVvBr4wa"
+      ],
+      "notEvaluated": [
+        "cityjson:cityjson.city.json/0TytyZRo3Immj271XBxMM_"
+      ]
+    },
     "role-compartment-boundary": {
       "failed": [
         "cityjson:cityjson.city.json/0B87BivPhwnpSegj4k$sO9",
@@ -47,6 +68,11 @@
         "cityjson:cityjson.city.json/3wU3SXgUe3kxsnEuGoMOD7"
       ]
     },
+    "role-storey": {
+      "failed": [
+        "cityjson:cityjson.city.json/2xoF743SslFAGR13ne_ujm"
+      ]
+    },
     "role-wall": {
       "failed": [
         "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB",
@@ -65,6 +91,23 @@
     "reads-fire-rating": {
       "failed": [
         "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB"
+      ]
+    },
+    "kind-physical": {
+      "failed": [
+        "cityjson:cityjson.city.json/0B87BivPhwnpSegj4k$sO9",
+        "cityjson:cityjson.city.json/0TytyZRo3Immj271XBxMM_",
+        "cityjson:cityjson.city.json/1EY$36cXrYSR4r647xQ9kF",
+        "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB",
+        "cityjson:cityjson.city.json/2aQiDalbMxquNbrNcDxR7g",
+        "cityjson:cityjson.city.json/2gWZaDG87XngtW6nnUwQz9",
+        "cityjson:cityjson.city.json/2w7DIW7LZ1k9atWVQOlVCL",
+        "cityjson:cityjson.city.json/3$qYOLjpuuymhXjUQHoPbV",
+        "cityjson:cityjson.city.json/33i5cK4aWR0E3rEd0Nvb$p",
+        "cityjson:cityjson.city.json/3IpBwUtqWijr9ldnsrBmTA",
+        "cityjson:cityjson.city.json/3wtDdaHX5VNrdZWNd3kYwl",
+        "cityjson:cityjson.city.json/3zaiH1LhTnvlaCJVvBr4wa",
+        "cityjson:cityjson.city.json/building"
       ]
     }
   }

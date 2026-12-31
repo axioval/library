@@ -37,6 +37,17 @@ local classes = new Mapping<String, String> {
   ["stair-flight"] = "IfcStairFlight"
   ["service"] = "IfcDistributionElement"
   ["space"] = "IfcSpace"
+  ["column"] = "IfcColumn"
+  ["beam"] = "IfcBeam"
+  ["footing"] = "IfcFooting"
+  ["stair"] = "IfcStair"
+  ["ramp"] = "IfcRamp"
+  ["ramp-flight"] = "IfcRampFlight"
+  ["covering"] = "IfcCovering"
+  ["service-run"] = "IfcFlowSegment"
+  ["service-fitting"] = "IfcFlowFitting"
+  ["storey"] = "IfcBuildingStorey"
+  ["building"] = "IfcBuilding"
 }
 
 objectTypes {
@@ -49,6 +60,10 @@ objectTypes {
         ifc.entityExternalName(ifc4x3.entityByName(class_))
       }
     }
+  }
+  ["axioval:ifc.earthworks-fill"] {
+    name { default = "IfcEarthworksFill" }
+    externalNames { ifc.entityExternalName(ifc4x3.entityByName("IfcEarthworksFill")) }
   }
 }
 
@@ -65,6 +80,21 @@ local truths = new Mapping<String, String> {
   ["smoke-stop"] = "SmokeStop"
   ["self-closing"] = "SelfClosing"
   ["protected-opening"] = "ProtectedOpening"
+  ["external"] = "IsExternal"
+}
+
+local words = new Mapping<String, String> {
+  ["fire-rating"] = "FireRating"
+  ["predefined-type"] = "PredefinedType"
+  ["exposure-class"] = "ExposureClass"
+}
+
+local lengths = new Mapping<String, String> {
+  ["overall-width"] = "OverallWidth"
+  ["overall-height"] = "OverallHeight"
+  ["width"] = "Width"
+  ["depth"] = "Depth"
+  ["concrete-cover"] = "ConcreteCover"
 }
 
 properties {
@@ -75,21 +105,20 @@ properties {
       externalNames = everywhere(name_)
     }
   }
-  ["axioval:ifc.fire-rating"] {
-    name { default = "FireRating" }
-    valueKind = "string"
-    externalNames = everywhere("FireRating")
+  for (id_, name_ in words) {
+    ["axioval:ifc.\(id_)"] {
+      name { default = name_ }
+      valueKind = "string"
+      externalNames = everywhere(name_)
+    }
   }
-  ["axioval:ifc.predefined-type"] {
-    name { default = "PredefinedType" }
-    valueKind = "string"
-    externalNames = everywhere("PredefinedType")
-  }
-  ["axioval:ifc.overall-width"] {
-    name { default = "OverallWidth" }
-    valueKind = "quantity"
-    unitDimension = "length"
-    externalNames = everywhere("OverallWidth")
+  for (id_, name_ in lengths) {
+    ["axioval:ifc.\(id_)"] {
+      name { default = name_ }
+      valueKind = "quantity"
+      unitDimension = "length"
+      externalNames = everywhere(name_)
+    }
   }
   ["axioval:ifc.area"] {
     name { default = "Area" }
@@ -104,6 +133,14 @@ propertySets {
     name { default = "Qto_OpeningElementBaseQuantities" }
     externalNames = everywhere("Qto_OpeningElementBaseQuantities")
   }
+  ["axioval:ifc.wall-quantities"] {
+    name { default = "Qto_WallBaseQuantities" }
+    externalNames = everywhere("Qto_WallBaseQuantities")
+  }
+  ["axioval:ifc.slab-quantities"] {
+    name { default = "Qto_SlabBaseQuantities" }
+    externalNames = everywhere("Qto_SlabBaseQuantities")
+  }
 }
 
 local function ofClass(id_: String): Selectors.EntityTypeSelector = Common.type("axioval:ifc.\(id_)")
@@ -112,6 +149,10 @@ local function role(id_: String): Selectors.RoleSelector = Common.role(id_)
 /// `Pset_…Common`.
 local function says(id_: String): Selectors.PropertySelector = Common.marked("axioval:ifc.\(id_)")
 local function reads(id_: String): Expressions.PropertyExpression = Common.reads("axioval:ifc.\(id_)")
+local function readsOf(set: String, id_: String): Expressions.PropertyExpression = new {
+  propertySet = set
+  property = "axioval:ifc.\(id_)"
+}
 
 mappings {
   new {
@@ -153,17 +194,31 @@ mappings {
       ["axioval:property.self-closing"] { expression = reads("self-closing") }
       ["axioval:property.protected-opening"] { expression = reads("protected-opening") }
       ["axioval:property.overall-width"] {
-        expression = new Expressions.PropertyExpression {
-          propertySet = "axioval:attributes"
-          property = "axioval:ifc.overall-width"
+        expression = readsOf("axioval:attributes", "overall-width")
+      }
+      ["axioval:property.overall-height"] {
+        expression = readsOf("axioval:attributes", "overall-height")
+      }
+      ["axioval:property.external"] { expression = reads("external") }
+      // A wall's `Width` and a slab's `Depth` go through it. The sets tell the two apart.
+      ["axioval:property.thickness"] {
+        expression = new Expressions.CoalesceExpression {
+          operands {
+            readsOf("axioval:ifc.wall-quantities", "width")
+            readsOf("axioval:ifc.slab-quantities", "depth")
+          }
         }
       }
+      ["axioval:property.exposure-class"] { expression = reads("exposure-class") }
+      ["axioval:property.nominal-cover"] { expression = reads("concrete-cover") }
       ["axioval:property.opening-area"] {
-        expression = new Expressions.PropertyExpression {
-          propertySet = "axioval:ifc.opening-quantities"
-          property = "axioval:ifc.area"
-        }
+        expression = readsOf("axioval:ifc.opening-quantities", "area")
       }
     }
+  }
+  // Earlier releases have no class for earthworks.
+  new {
+    typeSystems { ifc4x3.release.externalTypeSystem }
+    roles { ["axioval:role.earthworks-fill"] { selector = ofClass("earthworks-fill") } }
   }
 }

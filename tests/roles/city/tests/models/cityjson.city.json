@@ -27,6 +27,10 @@
     "33i5cK4aWR0E3rEd0Nvb$p",
     "3wU3SXgUe3kxsnEuGoMOD7",
     "2A2d75YHWVIZmYVlgX8P1_",
+    "3zaiH1LhTnvlaCJVvBr4wa",
+    "3$qYOLjpuuymhXjUQHoPbV",
+    "2xoF743SslFAGR13ne_ujm",
+    "3IpBwUtqWijr9ldnsrBmTA",
     "0TytyZRo3Immj271XBxMM_"
    ]
   },
@@ -121,6 +125,38 @@
    "attributes": {
     "HandicapAccessible": true
    }
+  },
+  "3zaiH1LhTnvlaCJVvBr4wa": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "column"
+   }
+  },
+  "3$qYOLjpuuymhXjUQHoPbV": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "beam"
+   }
+  },
+  "2xoF743SslFAGR13ne_ujm": {
+   "type": "BuildingStorey",
+   "parents": [
+    "building"
+   ],
+   "attributes": {}
+  },
+  "3IpBwUtqWijr9ldnsrBmTA": {
+   "type": "BuildingPart",
+   "parents": [
+    "building"
+   ],
+   "attributes": {}
   },
   "0TytyZRo3Immj271XBxMM_": {
    "type": "BuildingConstructiveElement",

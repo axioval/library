@@ -41,6 +41,15 @@ objectTypes {
     name { default = "BuildingConstructiveElement" }
     externalNames = called("BuildingConstructiveElement")
   }
+  // A part of a building is a class of its own.
+  ["axioval:city.building"] {
+    name { default = "Building" }
+    externalNames = called("Building")
+  }
+  ["axioval:city.storey"] {
+    name { default = "BuildingStorey" }
+    externalNames = called("BuildingStorey")
+  }
   ["axioval:city.installation"] {
     name { default = "BuildingInstallation" }
     externalNames = called("BuildingInstallation")
@@ -112,6 +121,10 @@ mappings {
       }
       ["axioval:role.wall"] { selector = classed("constructive-element", "wall") }
       ["axioval:role.slab"] { selector = classed("constructive-element", "slab") }
+      ["axioval:role.column"] { selector = classed("constructive-element", "column") }
+      ["axioval:role.beam"] { selector = classed("constructive-element", "beam") }
+      ["axioval:role.building"] { selector = ofType("building") }
+      ["axioval:role.storey"] { selector = ofType("storey") }
       ["axioval:role.railing"] { selector = classed("installation", "railing") }
       ["axioval:role.compartment-boundary"] {
         selector = Common.both(

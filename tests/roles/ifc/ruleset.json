@@ -87,6 +87,108 @@
         }
       },
       {
+        "id": "role-beam",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-beam"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.beam"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-building",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-building"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.building"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-column",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-column"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.column"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "role-compartment-boundary",
         "definitionId": "axioval:template.expression",
         "name": {
@@ -95,6 +197,40 @@
         "applicability": {
           "kind": "role",
           "role": "axioval:role.compartment-boundary"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-covering",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-covering"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.covering"
         },
         "parameters": {
           "requirement": {
@@ -163,6 +299,40 @@
         "applicability": {
           "kind": "role",
           "role": "axioval:role.fire-exit"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-footing",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-footing"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.footing"
         },
         "parameters": {
           "requirement": {
@@ -291,6 +461,74 @@
         }
       },
       {
+        "id": "role-ramp",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-ramp"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.ramp"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-ramp-flight",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-ramp-flight"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.ramp-flight"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "role-service",
         "definitionId": "axioval:template.expression",
         "name": {
@@ -299,6 +537,74 @@
         "applicability": {
           "kind": "role",
           "role": "axioval:role.service"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-service-fitting",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-service-fitting"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.service-fitting"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-service-run",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-service-run"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.service-run"
         },
         "parameters": {
           "requirement": {
@@ -427,6 +733,40 @@
         }
       },
       {
+        "id": "role-stair",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-stair"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.stair"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "role-stair-flight",
         "definitionId": "axioval:template.expression",
         "name": {
@@ -435,6 +775,40 @@
         "applicability": {
           "kind": "role",
           "role": "axioval:role.stair-flight"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "role-storey",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "role-storey"
+        },
+        "applicability": {
+          "kind": "role",
+          "role": "axioval:role.storey"
         },
         "parameters": {
           "requirement": {
@@ -725,6 +1099,204 @@
         }
       },
       {
+        "id": "reads-overall-height",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "reads-overall-height"
+        },
+        "applicability": {
+          "kind": "property",
+          "property": "axioval:property.overall-height",
+          "operator": "equals",
+          "value": {
+            "type": "quantity",
+            "value": 2.1,
+            "unit": "m"
+          }
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "reads-external",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "reads-external"
+        },
+        "applicability": {
+          "kind": "property",
+          "property": "axioval:property.external",
+          "operator": "equals",
+          "value": {
+            "type": "boolean",
+            "value": true
+          }
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "reads-exposure-class",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "reads-exposure-class"
+        },
+        "applicability": {
+          "kind": "property",
+          "property": "axioval:property.exposure-class",
+          "operator": "equals",
+          "value": {
+            "type": "string",
+            "value": "XC4, XF1"
+          }
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "reads-nominal-cover",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "reads-nominal-cover"
+        },
+        "applicability": {
+          "kind": "property",
+          "property": "axioval:property.nominal-cover",
+          "operator": "equals",
+          "value": {
+            "type": "quantity",
+            "value": 0.035,
+            "unit": "m"
+          }
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "reads-thickness",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "reads-thickness"
+        },
+        "applicability": {
+          "kind": "property",
+          "property": "axioval:property.thickness",
+          "operator": "equals",
+          "value": {
+            "type": "quantity",
+            "value": 0.24,
+            "unit": "m"
+          }
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "reads-opening-area",
         "definitionId": "axioval:template.expression",
         "name": {
@@ -739,6 +1311,40 @@
             "value": 2.25,
             "unit": "m2"
           }
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "kind-physical",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "kind-physical"
+        },
+        "applicability": {
+          "kind": "objectKind",
+          "objectKind": "physical"
         },
         "parameters": {
           "requirement": {
