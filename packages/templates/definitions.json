@@ -8,7 +8,7 @@
         "de": "Axioval-Vorlagenbibliothek"
       }
     },
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": {
       "default": "One rule template for every check of the Axioval engine, and composites made of its measurements.",
       "translations": {

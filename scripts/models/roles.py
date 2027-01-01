@@ -27,6 +27,9 @@ HAS: dict[str, list[str]] = {
     "compartment wall": ["wall", "compartment-boundary"],
     "wall said to bound nothing": ["wall"],
     "curtain wall": [],
+    "wall with a dash for its rating": ["wall"],
+    "wall whose rating nobody set": ["wall"],
+    "wall rated none": ["wall"],
     "slab": ["slab"],
     "compartment slab": ["slab", "compartment-boundary"],
     "covering": ["covering"],
@@ -98,6 +101,9 @@ STATES: dict[str, dict[str, Any]] = {
     "accessible room": {"HandicapAccessible": True},
     "element without a class": {"Compartmentation": True},
     "wall that answers with a word": {"Compartmentation": "perhaps"},
+    "wall with a dash for its rating": {"FireRating": "-", "ExposureClass": " n/a "},
+    "wall whose rating nobody set": {"FireRating": "Unbestimmt", "ExposureClass": "NOTDEFINED"},
+    "wall rated none": {"FireRating": "none", "ExposureClass": "keine"},
     "opening": {"ProtectedOpening": True},
     "accessible door": {"HandicapAccessible": True},
     "fire exit": {"FireExit": True},
@@ -117,6 +123,8 @@ READS: dict[str, tuple[dict[str, Any], list[str]]] = {
     "thickness": ({"type": "quantity", "value": 0.24, "unit": "m"}, ["wall", "slab"]),
     "opening-area": ({"type": "quantity", "value": 2.25, "unit": "m2"}, ["opening"]),
 }
+#: Who states a text at all: a placeholder is none.
+TEXTS = {"fire-rating": ["compartment wall", "wall rated none"], "exposure-class": ["column", "wall rated none"]}
 CITY_READS = {"accessible", "fire-rating"}
 CITY_STATES = {"Compartmentation", "FireRating", "HandicapAccessible"}
 
@@ -286,6 +294,10 @@ def ruleset(roles: list[str], reads: list[str], suffix: str) -> dict[str, Any]:
         rule(f"reads-{name}", {"kind": "property", "property": f"axioval:property.{name}", "operator": "equals", "value": READS[name][0]})
         for name in reads
     ]
+    rules += [
+        rule(f"states-{name}", {"kind": "property", "property": f"axioval:property.{name}", "operator": "exists"})
+        for name in reads if name in TEXTS
+    ]
     if KIND in rules_of(roles):
         rules.append(rule(KIND, {"kind": "objectKind", "objectKind": "physical"}))
     return {
@@ -308,6 +320,9 @@ def test(identity: str, path: str, mapping: str, ids: dict[str, str], undecided:
             "notEvaluated": sorted(ids[one] for one, left in undecided.items() if f"reads-{name}" in left),
         }
         for name in reads
+    } | {
+        f"states-{name}": {"failed": sorted(ids[one] for one in TEXTS[name] if one in ids)}
+        for name in reads if name in TEXTS
     }
     if KIND in rules_of(roles):
         expect[KIND] = {"failed": sorted(of for name, of in ids.items() if name not in NOT_PHYSICAL | ({"building"} if mapping.endswith("ifc") else set()))}

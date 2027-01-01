@@ -21,6 +21,9 @@
     "1LsaIi$ocjiYUqYfBOINyB",
     "2aQiDalbMxquNbrNcDxR7g",
     "2gWZaDG87XngtW6nnUwQz9",
+    "3eix4z8tLgiCqYxjAqN$yB",
+    "08H8tKxY8e8qcP57wGHmkz",
+    "1QdcE1MLXBb1gTnaB71Iif",
     "1EY$36cXrYSR4r647xQ9kF",
     "0B87BivPhwnpSegj4k$sO9",
     "3wtDdaHX5VNrdZWNd3kYwl",
@@ -71,6 +74,36 @@
    ],
    "attributes": {
     "class": "curtain wall"
+   }
+  },
+  "3eix4z8tLgiCqYxjAqN$yB": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "wall",
+    "FireRating": "-"
+   }
+  },
+  "08H8tKxY8e8qcP57wGHmkz": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "wall",
+    "FireRating": "Unbestimmt"
+   }
+  },
+  "1QdcE1MLXBb1gTnaB71Iif": {
+   "type": "BuildingConstructiveElement",
+   "parents": [
+    "building"
+   ],
+   "attributes": {
+    "class": "wall",
+    "FireRating": "none"
    }
   },
   "1EY$36cXrYSR4r647xQ9kF": {

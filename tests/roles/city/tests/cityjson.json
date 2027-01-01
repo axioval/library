@@ -75,9 +75,12 @@
     },
     "role-wall": {
       "failed": [
+        "cityjson:cityjson.city.json/08H8tKxY8e8qcP57wGHmkz",
         "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB",
+        "cityjson:cityjson.city.json/1QdcE1MLXBb1gTnaB71Iif",
         "cityjson:cityjson.city.json/2aQiDalbMxquNbrNcDxR7g",
-        "cityjson:cityjson.city.json/2w7DIW7LZ1k9atWVQOlVCL"
+        "cityjson:cityjson.city.json/2w7DIW7LZ1k9atWVQOlVCL",
+        "cityjson:cityjson.city.json/3eix4z8tLgiCqYxjAqN$yB"
       ],
       "notEvaluated": [
         "cityjson:cityjson.city.json/0TytyZRo3Immj271XBxMM_"
@@ -93,18 +96,27 @@
         "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB"
       ]
     },
+    "states-fire-rating": {
+      "failed": [
+        "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB",
+        "cityjson:cityjson.city.json/1QdcE1MLXBb1gTnaB71Iif"
+      ]
+    },
     "kind-physical": {
       "failed": [
+        "cityjson:cityjson.city.json/08H8tKxY8e8qcP57wGHmkz",
         "cityjson:cityjson.city.json/0B87BivPhwnpSegj4k$sO9",
         "cityjson:cityjson.city.json/0TytyZRo3Immj271XBxMM_",
         "cityjson:cityjson.city.json/1EY$36cXrYSR4r647xQ9kF",
         "cityjson:cityjson.city.json/1LsaIi$ocjiYUqYfBOINyB",
+        "cityjson:cityjson.city.json/1QdcE1MLXBb1gTnaB71Iif",
         "cityjson:cityjson.city.json/2aQiDalbMxquNbrNcDxR7g",
         "cityjson:cityjson.city.json/2gWZaDG87XngtW6nnUwQz9",
         "cityjson:cityjson.city.json/2w7DIW7LZ1k9atWVQOlVCL",
         "cityjson:cityjson.city.json/3$qYOLjpuuymhXjUQHoPbV",
         "cityjson:cityjson.city.json/33i5cK4aWR0E3rEd0Nvb$p",
         "cityjson:cityjson.city.json/3IpBwUtqWijr9ldnsrBmTA",
+        "cityjson:cityjson.city.json/3eix4z8tLgiCqYxjAqN$yB",
         "cityjson:cityjson.city.json/3wtDdaHX5VNrdZWNd3kYwl",
         "cityjson:cityjson.city.json/3zaiH1LhTnvlaCJVvBr4wa",
         "cityjson:cityjson.city.json/building"

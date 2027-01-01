@@ -1,0 +1,26 @@
+/// The same walls and doors in a model that marks no compartment, exit or smoke door: it
+/// does not pass for a building without any.
+amends "@mcs/Tests.pkl"
+
+schemaVersion = "0.4.0"
+
+id = "unmarked"
+name {
+  default = "A model that says nothing of compartments and exits"
+  translations { ["de"] = "Ein Modell, das nichts zu Brandabschnitten und Ausgängen sagt" }
+}
+models { new { path = "models/unmarked.ifc" } }
+mappings { "axioval:mapping.ifc" }
+expect {
+  for (rule in new Listing {
+    "boundary-has-fire-rating"
+    "boundary-door-has-fire-rating"
+    "boundary-door-rating"
+    "boundary-door-self-closing"
+    "boundary-opening-protected"
+    "example-exit-width-900"
+    "smoke-door-self-closing"
+  }) {
+    [rule] { notEvaluated { "models/unmarked.ifc" } }
+  }
+}

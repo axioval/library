@@ -147,10 +147,13 @@
     },
     "role-wall": {
       "failed": [
+        "08H8tKxY8e8qcP57wGHmkz",
         "1LsaIi$ocjiYUqYfBOINyB",
+        "1QdcE1MLXBb1gTnaB71Iif",
         "2aQiDalbMxquNbrNcDxR7g",
         "2w7DIW7LZ1k9atWVQOlVCL",
-        "3U4HXUaPmItEQ5enfOKvZe"
+        "3U4HXUaPmItEQ5enfOKvZe",
+        "3eix4z8tLgiCqYxjAqN$yB"
       ]
     },
     "role-window": {
@@ -221,13 +224,27 @@
         "37bCL0TSehSmpk$_HIJVCs"
       ]
     },
+    "states-fire-rating": {
+      "failed": [
+        "1LsaIi$ocjiYUqYfBOINyB",
+        "1QdcE1MLXBb1gTnaB71Iif"
+      ]
+    },
+    "states-exposure-class": {
+      "failed": [
+        "1QdcE1MLXBb1gTnaB71Iif",
+        "3zaiH1LhTnvlaCJVvBr4wa"
+      ]
+    },
     "kind-physical": {
       "failed": [
+        "08H8tKxY8e8qcP57wGHmkz",
         "0B87BivPhwnpSegj4k$sO9",
         "0YILlDdh123os$85P6QD85",
         "1EY$36cXrYSR4r647xQ9kF",
         "1HLIB5B1_iZ$XXMCa7aecV",
         "1LsaIi$ocjiYUqYfBOINyB",
+        "1QdcE1MLXBb1gTnaB71Iif",
         "1iIl$xWZO67eeAr9_tbQfm",
         "1qGCgU8HZI4uaah4ab4aLr",
         "2FZRP_197ES47Y4m9GzGgv",
@@ -245,6 +262,7 @@
         "38CIZseC$yvOigPWRxMcA6",
         "3TIKWZcVtMtCgIN0Ndmg$9",
         "3U4HXUaPmItEQ5enfOKvZe",
+        "3eix4z8tLgiCqYxjAqN$yB",
         "3gNRy9xSdxL1YpPLSz4BPl",
         "3nVYczMOKpzHH8p9PwlEo_",
         "3wtDdaHX5VNrdZWNd3kYwl",

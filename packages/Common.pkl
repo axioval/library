@@ -11,7 +11,7 @@ import "@mcs/Types.pkl"
 import "@mcs/Values.pkl"
 
 /// The version of every package here.
-version = "0.4.0"
+version = "0.4.1"
 
 repository = "https://github.com/axioval/library"
 license = "AGPL-3.0-or-later"
@@ -21,14 +21,14 @@ license = "AGPL-3.0-or-later"
 templates = new RuleSets.PinnedDefinitions {
   id = "axioval:library.templates"
   version = module.version
-  digest = "sha256:31d0d0eeac5d7ce3615cdafd8e7d0dc17972db3a0921ab7fbd33266b40915db1"
+  digest = "sha256:fc82832dffec12cbdf5f13ae7cd874f75817b721cb4402c3a3557be4bdedb618"
 }
 
 /// The words the rules use, pinned as the template library is.
 vocabulary = new RuleSets.PinnedDefinitions {
   id = "axioval:vocabulary"
   version = module.version
-  digest = "sha256:cbf33b40e4ff5f0727c13778dadc51aaad53c7f6185420bf841baf903dcf7ae1"
+  digest = "sha256:2776bf7ef061e7ae36584b4dfa801f5869143749499e7590c7b0b2a7423f30e6"
 }
 
 function text(en: String, de: String): Types.LocalizedText = new {
@@ -72,6 +72,25 @@ function classified(system_: String, code_: String): Selectors.ClassificationSel
 function number(value_: Number): Values.NumberValue = new { value = value_ }
 
 function reads(property_: String): Expressions.PropertyExpression = new { property = property_ }
+
+/// What authoring tools write where nobody entered a value, as the whole text and in any
+/// case: nothing, only signs, or words that say so. `none` and `keine` are statements.
+const placeholder = "(?i)\\s*(?:[-–—_.?*/<>]*|<?(?:n\\.? ?/?a\\.?|k\\. ?a\\.?|(?:not|un)[ -]?(?:defined|set|specified|known|assigned)|null|nil|tbd|unbestimmt|unbekannt|undefiniert|(?:nicht|un) ?(?:definiert|festgelegt|angegeben|bekannt)|(?:noch )?offen|ohne angabe|keine angaben?)>?)\\s*"
+
+/// A text the model states, and nothing where it has a placeholder.
+function stated(value_: Expressions.Expression): Expressions.IfExpression = new {
+  branches {
+    new {
+      `when` = new Expressions.CompareExpression {
+        left = value_
+        operator = "matches"
+        right = new Expressions.LiteralExpression { value = new Values.StringValue { value = placeholder } }
+      }
+      then = new Expressions.NullExpression {}
+    }
+  }
+  `else` = value_
+}
 
 function measured(call: String): Expressions.PropertyExpression = new {
   propertySet = "axioval:measured"

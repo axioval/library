@@ -11,7 +11,8 @@ Architecture Thesaurus and cite it.
 
 Some roles rest on a mark in the model, such as an accessible door or a compartment
 boundary. An object the model says nothing of is taken not to have such a role: most
-models mark only what has it. A mark that cannot be read leaves the role open.
+models mark only what has it. A mark that cannot be read leaves the role open. Where a
+model marks nothing at all, a rule on the role is not evaluated in it.
 
 A rule that means every physical element, such as whatever stands in the way of a
 wheelchair, needs no role: the selector `objectKind` picks the objects of a neutral kind
@@ -28,7 +29,8 @@ sagt, was dazu zählt und was nicht.
 
 Einige Rollen beruhen auf einer Kennzeichnung im Modell, etwa die barrierefreie Tür
 oder die Brandabschnittsgrenze. Ein Objekt, zu dem das Modell nichts angibt, gilt als
-nicht gekennzeichnet; eine Angabe, die nicht lesbar ist, lässt die Rolle offen. Eine
+nicht gekennzeichnet; eine Angabe, die nicht lesbar ist, lässt die Rolle offen.
+Kennzeichnet ein Modell gar nichts, wird eine Regel zu der Rolle in ihm nicht ausgewertet. Eine
 Regel, die jedes Bauteil meint, braucht keine Rolle: Der Selektor `objectKind` wählt die
 Objekte einer neutralen Art in jedem Format. Eine
 neue Version ergänzt Rollen oder erklärt sie besser. Die Bedeutung einer Rolle ändert

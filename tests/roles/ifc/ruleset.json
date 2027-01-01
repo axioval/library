@@ -1337,6 +1337,76 @@
         }
       },
       {
+        "id": "states-fire-rating",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "states-fire-rating"
+        },
+        "applicability": {
+          "kind": "property",
+          "property": "axioval:property.fire-rating",
+          "operator": "exists"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "states-exposure-class",
+        "definitionId": "axioval:template.expression",
+        "name": {
+          "default": "states-exposure-class"
+        },
+        "applicability": {
+          "kind": "property",
+          "property": "axioval:property.exposure-class",
+          "operator": "exists"
+        },
+        "parameters": {
+          "requirement": {
+            "type": "expression",
+            "value": {
+              "kind": "compare",
+              "operator": "greaterThan",
+              "left": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": {
+                  "type": "integer",
+                  "value": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "kind-physical",
         "definitionId": "axioval:template.expression",
         "name": {

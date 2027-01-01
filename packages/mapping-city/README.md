@@ -4,7 +4,7 @@ How CityJSON and CityGML models state the roles and properties of the
 [vocabulary](../vocabulary/). The engine reads both as the same objects.
 
 ```bash
-axioval check --model district.city.json --mapping mapping-city-0.4.0.mcs …
+axioval check --model district.city.json --mapping mapping-city-0.4.1.mcs …
 ```
 
 | Role | Recognised by |
@@ -18,7 +18,8 @@ axioval check --model district.city.json --mapping mapping-city-0.4.0.mcs …
 The standards leave the values of `class` to each project; these are the English
 words. An element without a class may be anything, so its role stays open. Neither
 standard has an attribute for fire rating, compartments or access. The mapping reads
-them under the names that converters from IFC keep.
+them under the names that converters from IFC keep. A fire rating that is a placeholder,
+such as `-`, is read as not stated; the [IFC mapping](../mapping-ifc/) lists them.
 
 Generic attributes of CityGML know no truth values. A mark stated there as a number
 or a word cannot be read as one, and leaves the role open.

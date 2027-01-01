@@ -190,7 +190,7 @@ mappings {
     }
     properties {
       ["axioval:property.accessible"] { expression = reads("handicap-accessible") }
-      ["axioval:property.fire-rating"] { expression = reads("fire-rating") }
+      ["axioval:property.fire-rating"] { expression = Common.stated(reads("fire-rating")) }
       ["axioval:property.self-closing"] { expression = reads("self-closing") }
       ["axioval:property.protected-opening"] { expression = reads("protected-opening") }
       ["axioval:property.overall-width"] {
@@ -209,7 +209,7 @@ mappings {
           }
         }
       }
-      ["axioval:property.exposure-class"] { expression = reads("exposure-class") }
+      ["axioval:property.exposure-class"] { expression = Common.stated(reads("exposure-class")) }
       ["axioval:property.nominal-cover"] { expression = reads("concrete-cover") }
       ["axioval:property.opening-area"] {
         expression = readsOf("axioval:ifc.opening-quantities", "area")

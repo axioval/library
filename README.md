@@ -23,11 +23,11 @@ the vocabulary by version and digest. None is a statement of what any law requir
 Take the archives from a [release](https://github.com/axioval/library/releases):
 
 ```bash
-axioval check --model building.ifc --ruleset fire-safety-0.4.0.mcs \
-  --definitions templates-0.4.0.mcs --definitions vocabulary-0.4.0.mcs \
-  --mapping mapping-ifc-0.4.0.mcs
-axioval roles --model building.ifc --definitions vocabulary-0.4.0.mcs \
-  --mapping mapping-ifc-0.4.0.mcs
+axioval check --model building.ifc --ruleset fire-safety-0.4.1.mcs \
+  --definitions templates-0.4.1.mcs --definitions vocabulary-0.4.1.mcs \
+  --mapping mapping-ifc-0.4.1.mcs
+axioval roles --model building.ifc --definitions vocabulary-0.4.1.mcs \
+  --mapping mapping-ifc-0.4.1.mcs
 ```
 
 The rulebooks name no format, so the mapping goes with the model. The second command

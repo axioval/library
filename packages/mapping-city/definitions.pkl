@@ -134,7 +134,7 @@ mappings {
     }
     properties {
       ["axioval:property.accessible"] { expression = reads("handicap-accessible") }
-      ["axioval:property.fire-rating"] { expression = reads("fire-rating") }
+      ["axioval:property.fire-rating"] { expression = Common.stated(reads("fire-rating")) }
     }
   }
 }

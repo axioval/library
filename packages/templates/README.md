@@ -20,7 +20,7 @@ the library by id, version and digest:
 ```pkl
 new RuleSets.PinnedDefinitions {
   id = "axioval:library.templates"
-  version = "0.4.0"
+  version = "0.4.1"
   digest = "sha256:..."  // printed by `mcs.pyz check`
 }
 ```
