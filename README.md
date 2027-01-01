@@ -35,7 +35,7 @@ shows what it recognises: look there first, since a rule on a role that nothing 
 finds nothing. For a model that names things its own way, supply a mapping of your own
 after the published one, with `--mapping` again.
 
-They need the engine 0.14.0 or later: `cargo install axioval-cli`.
+They need the engine 0.15.0 or later: `cargo install axioval-cli`.
 
 ## Work on them
 
